@@ -28,9 +28,9 @@ MIND_SECTION = "Ⅳ-导图线"
 # Ⅴ 经文线的「线名」：经文页从 Ⅴ-经文线/ 来，同样是根目录里独立的线文件夹。
 # 它是全站经文的专页——一卦一页，每篇两栏并排对读。
 JINGWEN_SECTION = "Ⅴ-经文线"
-# Ⅶ 可视化线：不是内容线，没有 md 目录，落地页由 build_vis_index() 直接生成。
-# 它只做两件事——体系鸟瞰（六线怎么咬合）与一山穿透（点山直达六线落点），
-# 全部数据从 ALL_GUA / 各页 slug 派生，绝不另存第二份内容。
+# Ⅶ 可视化线：不是第六份讲义，而是一张可交互的八卦罗盘。
+# 先后天八卦切换、洛书/先天数、阴阳、方位、象意、二十四山、节气与卦爻辞，
+# 集中在一页里查阅；站内入口从各页 slug 派生，正文仍只在原线里。
 VIS_SECTION = "Ⅶ-可视化线"
 # 经文的唯一来源。Ⅴ-经文线/*.md 投影到 Ⅱ 卦山线、Ⅲ 作业线、Ⅳ 导图线三处，
 # 三处内容必须一致，所以只此一份 md，别处不要另写。
@@ -55,12 +55,12 @@ VENDOR_SRC = os.path.join(ROOT, "_工具", "vendor")
 # 顺序即导航顺序：Ⅰ 课程线 → Ⅱ 卦山线 → Ⅲ 作业线 → Ⅳ 导图线 → Ⅴ 经文线 → 附录
 SECTIONS = [
     ("Ⅰ-课程线", "Ⅰ", "课程线", "理法 · 技法 · 案例", "#2c6a7c"),
-    ("Ⅱ-卦山线", "Ⅱ", "卦山线", "坎 · 坤 · 震 · 巽 · 乾 十五山", "#8a6a3a"),
+    ("Ⅱ-卦山线", "Ⅱ", "卦山线", "坎 · 坤 · 震 · 巽 · 乾 · 兑 十八山", "#8a6a3a"),
     ("Ⅲ-作业线", "Ⅲ", "作业线", "回答原文 · 老师解答", "#7a4a52"),
     (MIND_SECTION, "Ⅳ", "导图线", "骨架 · 脉络 · 一卦一图", "#3f6b7a"),
     (JINGWEN_SECTION, "Ⅴ", "经文线", "我的经文 · 老师经文", "#5c4a72"),
     ("Ⅵ-技法线", "Ⅵ", "技法线", "兼山 · 对宫 · 飘转 · 深挖", "#8d5b34"),
-    (VIS_SECTION, "Ⅶ", "可视化线", "体系鸟瞰 · 一山穿透", "#4a6b8a"),
+    (VIS_SECTION, "Ⅶ", "可视化线", "先天后天 · 一卦全象", "#4a6b8a"),
     ("附录", "附", "附录", "技法 · 术语 · 速查", "#5a6068"),
 ]
 
@@ -171,6 +171,25 @@ def render_md(md, base_title=""):
             continue
         if in_code:
             code_buf.append(raw)
+            i += 1
+            continue
+
+        # 正文配图（已经画出来的）：整行 ![图 X-Y｜标题](图片/xxx.svg)
+        # 仍包 figure + figcaption，保留 #fig-X-Y 锚点与图号，替换掉原来的提示词卡。
+        # 只认整行图片；行内小图仍走 inline()。
+        mi = re.fullmatch(r"!\[([^\]]+)\]\((?!fig:)([^)]+)\)", s)
+        if mi:
+            flush_para(); close_lists(); close_quote()
+            label, src = mi.group(1).strip(), mi.group(2).strip()
+            mid = re.search(r"图\s*(\d+-\d+)", label)
+            fid = mid.group(1) if mid else re.sub(r"\W+", "-", label).strip("-")[:20]
+            out.append(
+                f'<figure class="fig-real" id="fig-{html.escape(fid)}">'
+                f'<a class="fig-zoom" href="{html.escape(src, quote=True)}" '
+                f'aria-label="放大查看：{html.escape(label, quote=True)}">'
+                f'<img src="{html.escape(src, quote=True)}" alt="{html.escape(label, quote=True)}" loading="lazy"></a>'
+                f'<figcaption>{inline(label)}</figcaption></figure>'
+            )
             i += 1
             continue
 
@@ -506,164 +525,533 @@ def extract_title(md, fallback):
 VIS_JS = r"""
 (function(){
   var data = window.__VIS_DATA__;
-  var svg = document.getElementById('visNet');
-  var panel = document.getElementById('visPanel');
-  var tip = document.getElementById('visTip');
-  if(!data || !svg || !panel || !window.d3) return;
-  var d3v = window.d3;
-  var W = 760, H = 640, cx = 380, cy = 322;
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!data) return;
+  var svg = document.getElementById('baguaCompass');
+  var panel = document.getElementById('baguaPanel');
+  var cards = [].slice.call(document.querySelectorAll('[data-gua-card]'));
+  if(!svg || !panel) return;
+  var NS = 'http://www.w3.org/2000/svg';
+  var cx = 540, cy = 540;
+  var current = '坎', currentShan = '';
+  var guaByName = {}, shanByName = {};
+  data.guas.forEach(function(g){ guaByName[g.g] = g; });
+  data.shans.forEach(function(s){ shanByName[s.name] = s; });
 
-  var byId = {};
-  data.nodes.forEach(function(n){ byId[n.id] = n; });
-  var pos = {};
-  // 内环：六条线，均布
-  var lineNodes = data.nodes.filter(function(n){ return n.type === 'line'; });
-  lineNodes.forEach(function(n, i){
-    var a = -Math.PI / 2 + i * (2 * Math.PI / lineNodes.length);
-    pos[n.id] = {x: cx + Math.cos(a) * 96, y: cy + Math.sin(a) * 96};
-  });
-  // 中环：五卦，起于正上，顺时针
-  var guaNodes = data.nodes.filter(function(n){ return n.type === 'gua'; });
-  guaNodes.forEach(function(n, i){
-    var a = -Math.PI / 2 + i * (2 * Math.PI / guaNodes.length);
-    pos[n.id] = {x: cx + Math.cos(a) * 208, y: cy + Math.sin(a) * 208};
-  });
-  // 外环：每卦的三山，围绕本卦小幅展开
-  guaNodes.forEach(function(g, i){
-    var ga = -Math.PI / 2 + i * (2 * Math.PI / guaNodes.length);
-    var kids = data.nodes.filter(function(n){ return n.type === 'shan' && n.gua === g.name; });
-    kids.forEach(function(n, j){
-      var spread = (j - (kids.length - 1) / 2) * 0.34;
-      var a = ga + spread;
-      pos[n.id] = {x: cx + Math.cos(a) * 318, y: cy + Math.sin(a) * 318};
-    });
-  });
-
-  var root = d3v.select(svg);
-  var gLinks = root.append('g').attr('class', 'v-links');
-  var gNodes = root.append('g').attr('class', 'v-nodes');
-
-  gLinks.selectAll('line').data(data.links).enter().append('line')
-    .attr('x1', function(l){ return pos[l.s].x; })
-    .attr('y1', function(l){ return pos[l.s].y; })
-    .attr('x2', function(l){ return pos[l.t].x; })
-    .attr('y2', function(l){ return pos[l.t].y; })
-    .attr('stroke', function(l){ return l.color; })
-    .attr('class', 'v-link');
-
-  var node = gNodes.selectAll('g').data(data.nodes).enter().append('g')
-    .attr('class', function(n){ return 'v-node v-' + n.type; })
-    .attr('transform', function(n){ return 'translate(' + pos[n.id].x + ',' + pos[n.id].y + ')'; })
-    .attr('data-id', function(n){ return n.id; })
-    .attr('tabindex', function(n){ return n.type === 'shan' || n.type === 'line' ? 0 : null; })
-    .attr('role', function(n){ return n.type === 'shan' || n.type === 'line' ? 'button' : null; });
-
-  node.each(function(n){
-    var g = d3v.select(this);
-    if(n.type === 'line'){
-      g.append('circle').attr('r', 27).attr('class', 'v-disc')
-        .style('fill', '#eef1ee').style('stroke', '#9aa3a0');
-      g.append('text').attr('class', 'v-line-n').text(n.name);
-      g.append('text').attr('class', 'v-line-s').attr('y', 17).text(n.label);
-    } else if(n.type === 'gua'){
-      g.append('circle').attr('r', 33).attr('class', 'v-disc')
-        .style('fill', n.color).style('stroke', n.color);
-      g.append('text').attr('class', 'v-gua-n').text(n.name);
-      g.append('text').attr('class', 'v-gua-s').attr('y', 17).text(n.badge);
-    } else {
-      g.append('circle').attr('r', 22).attr('class', 'v-disc')
-        .style('fill', '#fbfaf6').style('stroke', n.color);
-      g.append('text').attr('class', 'v-shan-n').style('fill', n.color).text(n.name);
-      g.append('text').attr('class', 'v-shan-s').attr('y', 15).text(n.badge);
+  function el(tag, attrs, text){
+    var n = document.createElementNS(NS, tag);
+    for(var k in attrs){
+      if(attrs[k] !== null && attrs[k] !== undefined) n.setAttribute(k, attrs[k]);
     }
+    if(text !== undefined && text !== null) n.textContent = text;
+    return n;
+  }
+  function polar(r, deg){
+    var a = deg * Math.PI / 180;
+    return {x: cx + r * Math.sin(a), y: cy - r * Math.cos(a)};
+  }
+  function sectorPath(r1, r2, a1, a2){
+    var o1 = polar(r2, a1), o2 = polar(r2, a2);
+    var i2 = polar(r1, a2), i1 = polar(r1, a1);
+    return 'M' + o1.x.toFixed(2) + ' ' + o1.y.toFixed(2)
+      + 'A' + r2 + ' ' + r2 + ' 0 0 1 ' + o2.x.toFixed(2) + ' ' + o2.y.toFixed(2)
+      + 'L' + i2.x.toFixed(2) + ' ' + i2.y.toFixed(2)
+      + 'A' + r1 + ' ' + r1 + ' 0 0 0 ' + i1.x.toFixed(2) + ' ' + i1.y.toFixed(2) + 'Z';
+  }
+  function triNode(g, x, y, scale, color){
+    var wrap = el('g', {
+      'class': 'bc-tri',
+      transform: 'translate(' + (x - 15 * scale).toFixed(2) + ' ' + (y - 18 * scale).toFixed(2) + ') scale(' + scale + ')',
+      fill: color
+    });
+    g.yaoRows.forEach(function(yang, i){
+      var yy = 4 + i * 10;
+      wrap.appendChild(el('rect', {x:2, y:yy, width: yang ? 26 : 11, height:3.4, rx:1.4}));
+      if(!yang) wrap.appendChild(el('rect', {x:17, y:yy, width:11, height:3.4, rx:1.4}));
+    });
+    return wrap;
+  }
+  function triHTML(g, color){
+    var parts = g.yaoRows.map(function(yang, i){
+      var y = 4 + i * 10;
+      return '<rect x="2" y="' + y + '" width="' + (yang ? 26 : 11) + '" height="3.4" rx="1.4"/>'
+        + (yang ? '' : '<rect x="17" y="' + y + '" width="11" height="3.4" rx="1.4"/>');
+    }).join('');
+    return '<svg class="bp-tri" viewBox="0 0 30 36" fill="' + color + '" aria-hidden="true">' + parts + '</svg>';
+  }
+  function mix(a, b, ratio){
+    var x = a.replace('#',''), y = b.replace('#','');
+    var out = '#';
+    for(var i = 0; i < 3; i++){
+      var av = parseInt(x.substr(i*2, 2), 16), bv = parseInt(y.substr(i*2, 2), 16);
+      out += ('0' + Math.round(av * (1 - ratio) + bv * ratio).toString(16)).slice(-2);
+    }
+    return out;
+  }
+  function clickable(node, fn){
+    node.setAttribute('tabindex', '0');
+    node.setAttribute('role', 'button');
+    node.addEventListener('click', fn);
+    node.addEventListener('keydown', function(ev){
+      if(ev.key === 'Enter' || ev.key === ' '){ ev.preventDefault(); fn(); }
+    });
+  }
+
+  // 一圈一类：每格一个扇区，文字落在扇区中心角度 + 半径中点，绝不压边线。
+  function ring(root, cfg, handlers, focusGua, focusShan){
+    cfg.items.forEach(function(it){
+      var gua = guaByName[it.gua];
+      var on = it.gua === focusGua;
+      var shanOn = !!it.shan && it.shan === focusShan;
+      var half = cfg.seg / 2;
+      var grp = el('g', {
+        'class': 'bc-cell' + (on ? ' is-on' : '') + (shanOn ? ' is-shan-on' : ''),
+        'data-gua': it.gua,
+        'data-shan': it.shan || ''
+      });
+      grp.appendChild(el('path', {
+        d: sectorPath(cfg.r1, cfg.r2, it.a - half, it.a + half),
+        fill: shanOn ? gua.color : mix(cfg.paper, gua.color, on ? .44 : cfg.tint),
+        stroke: on ? gua.color : cfg.stroke,
+        'stroke-opacity': on ? 1 : .45,
+        'stroke-width': on ? 1.5 : .6
+      }));
+      var p = polar((cfg.r1 + cfg.r2) / 2, it.a);
+      if(cfg.key === 'yao'){
+        grp.appendChild(triNode(gua, p.x, p.y, .62, (on || shanOn) ? '#ffffff' : gua.color));
+      }else{
+        grp.appendChild(el('text', {
+          x: p.x.toFixed(2), y: p.y.toFixed(2),
+          'text-anchor': 'middle', 'dominant-baseline': 'central',
+          'font-family': cfg.song ? '"Songti SC",serif' : 'system-ui,sans-serif',
+          'font-size': cfg.size,
+          'fill': shanOn ? '#ffffff' : (on ? gua.color : cfg.color),
+          'font-weight': (on || shanOn) ? 700 : (cfg.weight || 500)
+        }, it.label));
+      }
+      clickable(grp, function(){
+        if(handlers && handlers.pick) handlers.pick(it);
+        else if(it.shan) pickShan(it.shan); else pickGua(it.gua);
+      });
+      root.appendChild(grp);
+    });
+  }
+
+  function centerText(root, g, hint){
+    var box = el('g', {'class':'bc-core'});
+    box.appendChild(el('circle', {cx:cx, cy:cy, r:96, fill:'#f8f7f1', stroke:'#e6e3d8', 'stroke-width':1}));
+    box.appendChild(el('circle', {cx:cx, cy:cy, r:83, fill:'none', stroke:'#efece3', 'stroke-width':1}));
+    box.appendChild(el('text', {x:cx, y:cy - 32, 'text-anchor':'middle', 'dominant-baseline':'central', 'font-family':'"Songti SC",serif', 'font-size':20, fill:'#12181b', 'letter-spacing':3}, '八卦罗盘'));
+    box.appendChild(el('text', {x:cx, y:cy - 5, 'text-anchor':'middle', 'dominant-baseline':'central', 'font-family':'system-ui,sans-serif', 'font-size':13, fill:g.color, 'font-weight':600}, g.g + '卦 · ' + g.xiang + g.de));
+    box.appendChild(el('text', {x:cx, y:cy + 20, 'text-anchor':'middle', 'dominant-baseline':'central', 'font-family':'system-ui,sans-serif', 'font-size':10.5, fill:'#8a6a3a'}, '先天' + g.xianFang + '　后天' + g.houFang));
+    box.appendChild(el('text', {x:cx, y:cy + 45, 'text-anchor':'middle', 'dominant-baseline':'central', 'font-family':'system-ui,sans-serif', 'font-size':9.5, fill:'#8a9499'}, hint || '点任一圈，看一卦全象'));
+    root.appendChild(box);
+  }
+
+  function drawInto(target, handlers, focusGua, focusShan, hint){
+    while(target.firstChild) target.removeChild(target.firstChild);
+    var root = el('g', {'class':'bc-root'});
+    target.appendChild(root);
+    root.appendChild(el('circle', {cx:cx, cy:cy, r:500, fill:'#fbfaf5'}));
+    for(var d = 0; d < 360; d += 3){
+      var major = d % 15 === 0;
+      var p1 = polar(major ? 490 : 494, d), p2 = polar(500, d);
+      root.appendChild(el('line', {x1:p1.x.toFixed(1), y1:p1.y.toFixed(1), x2:p2.x.toFixed(1), y2:p2.y.toFixed(1), stroke:'#d8d4c6', 'stroke-width':major ? 1 : .6}));
+    }
+    [['南',0], ['西',90], ['北',180], ['东',270]].forEach(function(item){
+      var p = polar(519, item[1]);
+      root.appendChild(el('text', {x:p.x.toFixed(1), y:p.y.toFixed(1), 'text-anchor':'middle', 'dominant-baseline':'central', 'font-family':'"Songti SC",serif', 'font-size':14, fill:'#a67c3d'}, item[0]));
+    });
+
+    var shanItems = data.shans.map(function(s){ return {a:s.angle, label:s.name, shan:s.name, gua:s.gua}; });
+    var jieItems  = data.shans.map(function(s){ return {a:s.angle, label:s.jieqi, shan:s.name, gua:s.gua}; });
+    var mapGua = function(fn){ return data.guas.map(fn); };
+    var houItems  = mapGua(function(g){ return {a:g.pos.hou, label:g.g, gua:g.g}; });
+    var houNumI   = mapGua(function(g){ return {a:g.pos.hou, label:g.hxLabel, gua:g.g}; });
+    var xianItems = mapGua(function(g){ return {a:g.pos.xian, label:g.g, gua:g.g}; });
+    var xianNumI  = mapGua(function(g){ return {a:g.pos.xian, label:g.xxCn, gua:g.g}; });
+    var houFangI  = mapGua(function(g){ return {a:g.pos.hou, label:g.houFang, gua:g.g}; });
+    var xianFangI = mapGua(function(g){ return {a:g.pos.xian, label:g.xianFang, gua:g.g}; });
+    var leiItems  = mapGua(function(g){ return {a:g.pos.hou, label:g.xiang + g.de, gua:g.g}; });
+    var yaoItems  = mapGua(function(g){ return {a:g.pos.hou, label:'', gua:g.g}; });
+
+    var ringCfg = [
+      {key:'shan',    r1:440, r2:490, seg:15, items:shanItems,  size:18, song:true,  paper:'#faf6ec', tint:.10, stroke:'#ded2b6', color:'#4a4030', weight:600},
+      {key:'jieqi',   r1:408, r2:440, seg:15, items:jieItems,   size:9,             paper:'#f1f1e8', tint:.05, stroke:'#e2e3d5', color:'#5d7169'},
+      {key:'hou',     r1:358, r2:408, seg:45, items:houItems,   size:25, song:true,  paper:'#faf5e9', tint:.14, stroke:'#ddd0b4', color:'#4a4030', weight:600},
+      {key:'houNum',  r1:328, r2:358, seg:45, items:houNumI,    size:15, song:true,  paper:'#f0eee2', tint:.07, stroke:'#e0dfd0', color:'#8a6a3a'},
+      {key:'xian',    r1:278, r2:328, seg:45, items:xianItems,  size:25, song:true,  paper:'#faf5e9', tint:.14, stroke:'#ddd0b4', color:'#4a4030', weight:600},
+      {key:'xianNum', r1:248, r2:278, seg:45, items:xianNumI,   size:15, song:true,  paper:'#f0eee2', tint:.07, stroke:'#e0dfd0', color:'#8a6a3a'},
+      {key:'houFang', r1:218, r2:248, seg:45, items:houFangI,   size:11,            paper:'#f8f4e8', tint:.09, stroke:'#e0d9c6', color:'#6f5a3f'},
+      {key:'xianFang',r1:188, r2:218, seg:45, items:xianFangI,  size:11,            paper:'#eef0ea', tint:.06, stroke:'#dce1d6', color:'#5c6b5c'},
+      {key:'lei',     r1:158, r2:188, seg:45, items:leiItems,   size:12, song:true,  paper:'#faf5e9', tint:.11, stroke:'#ddd4c0', color:'#5d5346'},
+      {key:'yao',     r1:108, r2:158, seg:45, items:yaoItems,                paper:'#eef0ea', tint:.06, stroke:'#dce1d6'}
+    ];
+    ringCfg.forEach(function(cfg){ ring(root, cfg, handlers, focusGua, focusShan); });
+    centerText(root, guaByName[focusGua] || guaByName[current], hint);
+  }
+
+  function draw(){
+    drawInto(svg, null, current, currentShan);
+  }
+
+  function renderPanel(shanName){
+    var g = guaByName[current], s = shanName ? shanByName[shanName] : null;
+    var facts = [
+      ['先天数', g.xxCn], ['洛书数', g.hxLabel],
+      ['先天位', g.xianFang], ['后天位', g.houFang],
+      ['阴阳', g.yinYang], ['五行', g.wuXing],
+      ['节气', s ? s.jieqi : g.jieqi], ['所统三山', g.shanList.join('')]
+    ];
+    var factHTML = facts.map(function(f){
+      return '<div class="bp-fact"><span>' + f[0] + '</span><b>' + f[1] + '</b></div>';
+    }).join('');
+    var shanHTML = g.shanList.map(function(name){
+      var sh = shanByName[name];
+      var links = '';
+      if(sh.href) links += '<a href="' + sh.href + '">本山</a>';
+      if(sh.jwHref) links += '<a href="' + sh.jwHref + '">经文</a>';
+      if(sh.liuHref) links += '<a href="' + sh.liuHref + '">技法</a>';
+      return '<div class="bp-shan' + (s && s.name === name ? ' is-on' : '') + '" data-shan="' + name + '">'
+        + '<span class="bp-shan-jq">' + sh.jieqi + '</span>'
+        + '<b>' + name + '山</b>'
+        + '<em>' + sh.image + '</em>'
+        + '<span class="bp-shan-links">' + (links || '<i>暂未开讲</i>') + '</span></div>';
+    }).join('');
+    panel.innerHTML =
+      (g.studied ? '' : '<p class="bp-pending">本卦暂未开讲，下面只列盘面定位与通行类象，不作本课断语。</p>')
+      + '<div class="bp-head">' + triHTML(g, g.color)
+      + '<div class="bp-title"><span class="bp-kicker">' + (s ? s.name + '山' : '先后天同盘') + '</span>'
+      + '<h2>' + g.g + '卦 · ' + g.xiang + g.de + '</h2>'
+      + '<p>' + (s ? s.name + '山 · ' + s.jieqi + ' · ' + s.image
+        : g.xiang + '为象，' + g.de + '为德；先天在' + g.xianFang + '，后天在' + g.houFang)
+      + '</p></div></div>'
+      + '<div class="bp-facts">' + factHTML + '</div>'
+      + '<div class="bp-block"><h3>卦辞与爻辞</h3>'
+      + '<p class="bp-quote">' + g.ci + '</p>'
+      + '<p class="bp-yao">爻辞举要：' + g.yaoCi + '</p>'
+      + '<p class="bp-yao">爻象：' + g.yaoPattern + '（自下而上）</p></div>'
+      + '<div class="bp-block"><h3>类象</h3><p>' + g.lei + '</p></div>'
+      + '<div class="bp-block"><h3>性情</h3><p>' + g.xing + '</p></div>'
+      + '<div class="bp-block"><h3>所统三山</h3><div class="bp-shans">' + shanHTML + '</div></div>';
+  }
+
+  function syncCards(){
+    cards.forEach(function(c){ c.classList.toggle('on', c.getAttribute('data-gua-card') === current); });
+  }
+  function pickGua(name){
+    if(!guaByName[name]) return;
+    current = name; currentShan = '';
+    draw(); renderPanel(); syncCards();
+  }
+  function pickShan(name){
+    var s = shanByName[name];
+    if(!s) return;
+    current = s.gua; currentShan = name;
+    draw(); renderPanel(name); syncCards();
+  }
+
+  cards.forEach(function(c){
+    c.addEventListener('click', function(){ pickGua(c.getAttribute('data-gua-card')); });
   });
+  draw(); renderPanel(); syncCards();
 
-  var center = gNodes.append('g').attr('class', 'v-center')
-    .attr('transform', 'translate(' + cx + ',' + cy + ')');
-  center.append('circle').attr('r', 46).attr('class', 'v-core');
-  center.append('text').attr('class', 'v-core-t').attr('y', -4).text('六线一体');
-  center.append('text').attr('class', 'v-core-s').attr('y', 15).text('点山看落点');
+  // ---------- 递进视图：九层同颗粒度卡片墙 ----------
+  var allLayers = data.layers || [];
+  var layers = allLayers;
+  var route = 'all', routeKey = '';
+  var viewBtns = [].slice.call(document.querySelectorAll('[data-view-btn]'));
+  var views = [].slice.call(document.querySelectorAll('.vis-view'));
+  var rail = document.getElementById('stepRail');
+  var board = document.getElementById('stepBoard');
+  var printHead = document.getElementById('printHead');
+  var printLayerBtn = document.getElementById('printLayer');
+  var printAllBtn = document.getElementById('printAll');
+  var overviewSvg = document.getElementById('overviewCompass');
+  var ovTitle = document.getElementById('ovTitle');
+  var ovDesc = document.getElementById('ovDesc');
+  var ovPicker = document.getElementById('ovPicker');
+  var curLayer = 0;
+  try { curLayer = parseInt(localStorage.getItem('vis-step-layer') || '0', 10) || 0; } catch(e){}
+  if(curLayer < 0 || curLayer >= layers.length) curLayer = 0;
 
-  function showTip(n, evt){
-    if(!tip) return;
-    tip.textContent = n.type === 'shan' ? (n.name + '山 · ' + n.note)
-      : n.type === 'gua' ? (n.name + '卦 · ' + n.note) : (n.name + ' ' + n.label);
-    tip.hidden = false;
-    var box = svg.getBoundingClientRect();
-    var px = (pos[n.id].x / W) * box.width + box.left;
-    var py = (pos[n.id].y / H) * box.height + box.top;
-    var host = svg.parentNode.getBoundingClientRect();
-    tip.style.left = Math.max(8, Math.min(px - host.left, host.width - tip.offsetWidth - 8)) + 'px';
-    tip.style.top = Math.max(8, py - host.top - tip.offsetHeight - 14) + 'px';
-  }
-  function hideTip(){ if(tip) tip.hidden = true; }
-
-  function focus(n){
-    root.classed('v-focused', true);
-    var keep = {};
-    keep[n.id] = 1;
-    (n.type === 'gua' ? data.nodes.filter(function(x){ return x.gua === n.name; }) : []).forEach(function(x){ keep[x.id] = 1; });
-    data.links.forEach(function(l){
-      if(l.s === n.id || l.t === n.id || keep[l.s] || keep[l.t]) return;
-    });
-    node.classed('v-dim', function(x){ return !keep[x.id]; });
-    gLinks.selectAll('line').classed('v-dim', function(l){ return !keep[l.s] && !keep[l.t]; });
-    node.classed('v-pick', function(x){ return x.id === n.id; });
-  }
-  function clearFocus(){
-    root.classed('v-focused', false);
-    node.classed('v-dim', false).classed('v-pick', false);
-    gLinks.selectAll('line').classed('v-dim', false);
-  }
-
-  function renderShan(n){
-    var rows = n.targets.map(function(t){
-      return '<a class="vp-row" href="' + t.href + '">'
-        + '<span class="vp-n">' + t.n + '</span>'
-        + '<span class="vp-body"><b>' + t.t + '</b><em>' + t.d + '</em></span>'
-        + '<span class="vp-go" aria-hidden="true">→</span></a>';
-    }).join('');
-    panel.innerHTML = '<div class="vp-head"><span class="vp-badge" style="background:' + n.color + '">' + n.badge + '</span>'
-      + '<div><h2>' + n.name + '山</h2><p>' + n.gua + '卦 · ' + n.note + '</p></div></div>'
-      + '<p class="vp-label">在六条线里的落点</p><div class="vp-rows">' + rows + '</div>';
-  }
-  function renderGua(n){
-    var kids = data.nodes.filter(function(x){ return x.type === 'shan' && x.gua === n.name; });
-    var rows = kids.map(function(s){
-      return '<button type="button" class="vp-row vp-btn" data-go="' + s.id + '">'
-        + '<span class="vp-n" style="color:' + n.color + '">' + s.badge + '</span>'
-        + '<span class="vp-body"><b>' + s.name + '山</b><em>' + s.note + '</em></span>'
-        + '<span class="vp-go" aria-hidden="true">→</span></button>';
-    }).join('');
-    panel.innerHTML = '<div class="vp-head"><span class="vp-badge" style="background:' + n.color + '">' + n.name + '</span>'
-      + '<div><h2>' + n.name + '卦 · ' + n.badge + '</h2><p>' + n.note + '　统 ' + kids.length + ' 山</p></div></div>'
-      + '<p class="vp-label">这一卦统哪三山（点山看六线落点）</p><div class="vp-rows">' + rows + '</div>';
-    [].slice.call(panel.querySelectorAll('[data-go]')).forEach(function(b){
-      b.addEventListener('click', function(){
-        var s = byId[b.getAttribute('data-go')];
-        focus(s); renderShan(s);
-      });
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
     });
   }
-
-  // d3 v7 事件回调签名是 (event, datum)，第一个参数是事件不是数据。
-  node.on('mouseenter', function(ev, n){ focus(n); showTip(n); })
-      .on('mouseleave', function(){ clearFocus(); hideTip(); })
-      .on('click', function(ev, n){
-        if(n.type === 'shan'){ focus(n); renderShan(n); }
-        else if(n.type === 'gua'){ focus(n); renderGua(n); }
-        else if(n.type === 'line' && n.href){ window.location.href = n.href; }
-      })
-      .on('keydown', function(ev, n){
-        if(ev.key === 'Enter' || ev.key === ' '){
-          ev.preventDefault();
-          if(n.type === 'shan'){ focus(n); renderShan(n); }
-          else if(n.type === 'gua'){ focus(n); renderGua(n); }
-          else if(n.href){ window.location.href = n.href; }
-        }
-      });
+  function cardHTML(c, i){
+    var fs = c.fields.map(function(f){
+      return '<div class="sc-f"><span>' + esc(f[0]) + '</span><b>' + esc(f[1]) + '</b></div>';
+    }).join('');
+    var links = (c.links || []).map(function(l){
+      return '<a href="' + esc(l[1]) + '">' + esc(l[0]) + '</a>';
+    }).join('');
+    return '<article class="step-card" style="--gc:' + esc(c.tone) + ';--i:' + i + '">'
+      + '<header><span class="sc-meta">' + esc(c.meta) + '</span>'
+      + '<h3>' + esc(c.title) + '</h3>'
+      + (c.note ? '<span class="sc-note">' + esc(c.note) + '</span>' : '')
+      + '</header><div class="sc-fields">' + fs + '</div>'
+      + '<footer class="sc-links">' + links + '</footer></article>';
+  }
+  function studied(g){ return !!(g && g.studied); }
+  function pendingNote(name, kind){
+    return (ovDesc ? (ovDesc.textContent = name + (kind === 'gua' ? '卦' : '山') + '暂未开讲，先看整体盘；已讲六卦可以逐卦、逐山剥开。') : null);
+  }
+  function filterLayers(pred, key){
+    return allLayers.map(function(L, i){
+      return {
+        id: L.id + '-' + key, no: L.no, name: L.name, unit: L.unit, desc: L.desc,
+        cards: L.cards.filter(pred)
+      };
+    }).filter(function(L){ return L.cards.length > 0; });
+  }
+  function guaLayers(gname){
+    var g = guaByName[gname];
+    if(!g) return [];
+    var trio = g.shanList;
+    return filterLayers(function(c){
+      if(c.owner === gname) return true;
+      if(c.owners && c.owners.indexOf(gname) >= 0) return true;
+      return (c.owners || [c.owner]).some(function(n){ return trio.indexOf(n) >= 0; });
+    }, 'gua-' + gname);
+  }
+  function shanLayers(sname){
+    var s = shanByName[sname];
+    if(!s) return [];
+    return filterLayers(function(c){
+      return c.owner === sname || (c.owners && c.owners.indexOf(sname) >= 0);
+    }, 'shan-' + sname);
+  }
+  function renderOverview(){
+    if(!overviewSvg) return;
+    var fg = route === 'gua' ? routeKey : (route === 'shan' ? shanByName[routeKey].gua : current);
+    var fs = route === 'shan' ? routeKey : '';
+    drawInto(overviewSvg, {
+      pick: function(it){
+        if(it.shan) setRoute('shan', it.shan);
+        else setRoute('gua', it.gua);
+      }
+    }, fg, fs, '点卦走卦 · 点山走山');
+  }
+  function renderPicker(){
+    if(!ovPicker) return;
+    if(route === 'all'){
+      ovPicker.innerHTML = '<div class="ov-pick-t">三条路</div>'
+        + '<p class="ov-pick-note">点上方盘里的卦或山，或点下面的清单，进入单独的剥茧。</p>'
+        + '<div class="ov-gua-list">' + data.guas.map(function(g){
+            return '<button type="button" class="ov-gua' + (studied(g) ? ' has' : ' no') + '" data-o-gua="' + g.g + '"'
+              + (studied(g) ? '' : ' disabled title="暂未开讲"') + ' style="--gc:' + g.color + '">'
+              + g.g + '<em>' + (studied(g) ? '已讲' : '暂未开讲') + '</em></button>';
+          }).join('') + '</div>';
+      return;
+    }
+    if(route === 'gua'){
+      var g = guaByName[routeKey];
+      ovPicker.innerHTML = '<div class="ov-pick-t">' + g.g + '卦 · 所统三山</div>'
+        + '<div class="ov-shan-list">' + g.shanList.map(function(n){
+            var s = shanByName[n];
+            return '<button type="button" class="ov-shan' + (s.href ? '' : ' dim') + '" data-o-shan="' + n + '"'
+              + (s.href ? '' : ' disabled title="暂未开讲"') + '>'
+              + '<b>' + n + '山</b><em>' + (s.href ? (s.image || '') : '暂未开讲') + '</em></button>';
+          }).join('') + '</div>'
+        + '<button type="button" class="ov-back" data-o-back>← 回整体盘</button>';
+      return;
+    }
+    var s0 = shanByName[routeKey];
+    ovPicker.innerHTML = '<div class="ov-pick-t">' + s0.name + '山</div>'
+      + '<p class="ov-pick-note">' + s0.gua + '卦所统 · ' + s0.jieqi + ' · ' + (s0.image || '') + '</p>'
+      + (s0.href ? '<div class="ov-links"><a href="' + s0.href + '">卦山正文</a>'
+          + (s0.jwHref ? '<a href="' + s0.jwHref + '">经文</a>' : '')
+          + (s0.liuHref ? '<a href="' + s0.liuHref + '">技法</a>' : '') + '</div>' : '')
+      + '<button type="button" class="ov-back" data-o-back>← 回整体盘</button>';
+  }
+  function setRoute(r, key){
+    if(r !== 'all' && !key) return;
+    if(r === 'gua' && !studied(guaByName[key])){ pendingNote(key, 'gua'); return; }
+    if(r === 'shan' && !(shanByName[key] && shanByName[key].studied)){ pendingNote(key, 'shan'); return; }
+    route = r; routeKey = key || '';
+    if(r === 'gua') layers = guaLayers(key);
+    else if(r === 'shan') layers = shanLayers(key);
+    else layers = allLayers;
+    curLayer = 0;
+    try { localStorage.setItem('vis-step-layer', '0'); } catch(e){}
+    [].slice.call(document.querySelectorAll('[data-route]')).forEach(function(b){
+      var on = b.getAttribute('data-route') === r;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    if(ovTitle) ovTitle.textContent = r === 'gua' ? key + '卦 · 一卦剥到底'
+      : r === 'shan' ? key + '山 · 一山剥到底' : '八卦与二十四山，同盘并见';
+    if(ovDesc) ovDesc.textContent = r === 'gua'
+      ? '从这一卦的体，剥到所统三山的象、砂水与技法。'
+      : r === 'shan' ? '从这一山的定位，剥到类象、砂水、兼山、对宫、飘转与深挖。'
+      : '点盘上的卦，走卦的剥茧；点盘上的山，走山的剥茧。六卦已讲山可直接进入。';
+    renderOverview(); renderPicker(); buildStage(); syncTurn(); renderRail(); applyState();
+    var ov = document.getElementById('peelOverview');
+    if(ov) ov.scrollIntoView({block:'start', behavior:'smooth'});
+  }
+  function layerHTML(L, i){
+    var cards = L.cards.map(function(c, ci){ return cardHTML(c, ci); }).join('');
+    var turn = '<div class="step-turn">'
+      + '<button type="button" class="turn-page" data-turn="prev"' + (i === 0 ? ' disabled' : '') + '>← 合上这层</button>'
+      + '<span class="step-count"><b>' + L.no + '</b> / ' + String(layers.length).padStart(2, '0')
+      + ' · 已剥 ' + i + '</span>'
+      + '<button type="button" class="turn-page" data-turn="next"' + (i === layers.length - 1 ? ' disabled' : '') + '>剥开下一层 →</button>'
+      + '</div>';
+    return '<section class="step-layer" data-idx="' + i + '" data-layer="' + esc(L.id) + '">'
+      + '<button type="button" class="peel-summary" data-peel-to="' + i + '" style="--depth:' + i + '">'
+      + '<i>' + L.no + '</i><b>' + esc(L.name) + '</b><em>' + L.cards.length + '卡</em>'
+      + '<span class="peel-hint"></span></button>'
+      + '<header class="step-layer-h"><span class="eyebrow">第 ' + L.no + ' 层 · ' + esc(L.unit) + '</span>'
+      + '<h3>' + esc(L.name) + '</h3><p>' + esc(L.desc) + '</p></header>'
+      + '<div class="step-cards">' + cards + '</div>' + turn + '</section>';
+  }
+  function buildStage(){
+    if(!board) return;
+    board.innerHTML = layers.map(layerHTML).join('');
+  }
+  function nodeAt(i){ return board ? board.querySelector('.step-layer[data-idx="' + i + '"]') : null; }
+  function applyState(){
+    if(!board) return;
+    [].slice.call(board.querySelectorAll('.step-layer')).forEach(function(n){
+      var i = parseInt(n.getAttribute('data-idx'), 10);
+      n.classList.toggle('is-peeled', i < curLayer);
+      n.classList.toggle('is-current', i === curLayer);
+      n.classList.toggle('is-buried', i > curLayer);
+      n.setAttribute('aria-hidden', i === curLayer ? 'false' : 'true');
+      var hint = n.querySelector('.peel-hint');
+      if(hint) hint.textContent = i < curLayer ? '已剥 · 点此回看' : '';
+    });
+    if(printHead && layers[curLayer]) printHead.textContent = '金锁玉关 · 递进卡片 · ' + layers[curLayer].name;
+  }
+  function renderRail(){
+    if(!rail) return;
+    rail.innerHTML = layers.map(function(L, i){
+      return '<button type="button" class="step-tab' + (i === curLayer ? ' on' : '') + '" data-step="' + i + '">'
+        + '<i>' + L.no + '</i><span>' + esc(L.name) + '</span><em>' + L.cards.length + '卡</em></button>';
+    }).join('');
+    var track = document.getElementById('peelTrack');
+    if(track){
+      track.innerHTML = layers.map(function(L, i){
+        var cls = i < curLayer ? 'done' : i === curLayer ? 'now' : 'todo';
+        return '<span class="peel-unit ' + cls + '" title="第 ' + L.no + ' 层 · ' + esc(L.name) + '">' + L.no + '</span>';
+      }).join('');
+    }
+    var done = document.getElementById('peelDone'), now = document.getElementById('peelNow'), left = document.getElementById('peelLeft');
+    if(done) done.textContent = curLayer;
+    if(now) now.textContent = curLayer + 1;
+    if(left) left.textContent = layers.length - curLayer - 1;
+  }
+  function syncTurn(){
+    var p = document.getElementById('prevLayer'), n = document.getElementById('nextLayer');
+    if(p) p.disabled = curLayer <= 0;
+    if(n) n.disabled = curLayer >= layers.length - 1;
+  }
+  function gotoLayer(i, animate){
+    if(!layers[i] || i === curLayer) return;
+    var dir = i > curLayer ? 1 : -1;
+    var oldN = nodeAt(curLayer), newN = nodeAt(i);
+    if(animate && oldN && newN){
+      oldN.classList.add(dir > 0 ? 'peeling-up' : 'burying-down');
+      newN.classList.add('unveiling');
+      setTimeout(function(){
+        oldN.classList.remove('peeling-up', 'burying-down');
+        newN.classList.remove('unveiling');
+      }, 640);
+    }
+    curLayer = i;
+    try { localStorage.setItem('vis-step-layer', String(i)); } catch(e){}
+    syncTurn(); renderRail(); applyState();
+    if(animate && board) board.scrollIntoView({block:'start', behavior:'smooth'});
+  }
+  function renderBoard(all){
+    if(!board) return;
+    board.classList.toggle('print-all', !!all);
+    applyState();
+  }
+  function setView(name){
+    var stepPane = document.getElementById('stepsView');
+    var wasOff = !stepPane || !stepPane.classList.contains('is-on');
+    views.forEach(function(v){ v.classList.toggle('is-on', v.getAttribute('data-view') === name); });
+    viewBtns.forEach(function(b){
+      var on = b.getAttribute('data-view-btn') === name;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    if(name === 'steps' && wasOff){
+      applyState();
+      if(board) board.scrollIntoView({block:'start', behavior:'smooth'});
+    }
+  }
+  viewBtns.forEach(function(b){
+    b.addEventListener('click', function(){ setView(b.getAttribute('data-view-btn')); });
+  });
+  var routesEl = document.getElementById('peelRoutes');
+  if(routesEl) routesEl.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('[data-route]') : null;
+    if(!b) return;
+    var r = b.getAttribute('data-route');
+    if(r === 'all') setRoute('all', '');
+    else if(r === 'gua') setRoute('gua', current);
+    else setRoute('shan', currentShan || guaByName[current].shanList[0]);
+  });
+  if(ovPicker) ovPicker.addEventListener('click', function(e){
+    var t = e.target;
+    if(t.closest && t.closest('[data-o-back]')){ setRoute('all', ''); return; }
+    var g = t.closest ? t.closest('[data-o-gua]') : null;
+    if(g){ setRoute('gua', g.getAttribute('data-o-gua')); return; }
+    var s = t.closest ? t.closest('[data-o-shan]') : null;
+    if(s) setRoute('shan', s.getAttribute('data-o-shan'));
+  });
+  function turn(delta){ gotoLayer(curLayer + delta, true); }
+  if(rail) rail.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('[data-step]') : null;
+    if(b) gotoLayer(parseInt(b.getAttribute('data-step'), 10), true);
+  });
+  if(document.getElementById('prevLayer')) document.getElementById('prevLayer').addEventListener('click', function(){ turn(-1); });
+  if(document.getElementById('nextLayer')) document.getElementById('nextLayer').addEventListener('click', function(){ turn(1); });
+  if(board) board.addEventListener('click', function(e){
+    var t = e.target.closest ? e.target.closest('[data-turn]') : null;
+    if(t){ turn(t.getAttribute('data-turn') === 'next' ? 1 : -1); return; }
+    var s = e.target.closest ? e.target.closest('[data-peel-to]') : null;
+    if(s) gotoLayer(parseInt(s.getAttribute('data-peel-to'), 10), true);
+  });
+  document.addEventListener('keydown', function(e){
+    if(!document.getElementById('stepsView') || !document.getElementById('stepsView').classList.contains('is-on')) return;
+    if(e.key === 'ArrowDown' || e.key === 'PageDown'){ e.preventDefault(); turn(1); }
+    if(e.key === 'ArrowUp' || e.key === 'PageUp'){ e.preventDefault(); turn(-1); }
+  });
+  if(printLayerBtn) printLayerBtn.addEventListener('click', function(){
+    if(board) board.classList.add('print-single');
+    renderBoard(false); window.print();
+  });
+  if(printAllBtn) printAllBtn.addEventListener('click', function(){
+    renderBoard(true);
+    if(printHead) printHead.textContent = '金锁玉关 · 递进卡片 · 九层全册';
+    window.print();
+  });
+  var visPageStyle = null;
+  window.addEventListener('beforeprint', function(){
+    document.body.classList.add('vis-printing');
+    if(visPageStyle) return;
+    visPageStyle = document.createElement('style');
+    visPageStyle.id = 'visPrintPage';
+    visPageStyle.textContent = '@page{size:A4;margin:12mm}';
+    document.head.appendChild(visPageStyle);
+  });
+  window.addEventListener('afterprint', function(){
+    if(board) board.classList.remove('print-single');
+    document.body.classList.remove('vis-printing', 'vis-print-all');
+    if(visPageStyle && visPageStyle.parentNode) visPageStyle.parentNode.removeChild(visPageStyle);
+    visPageStyle = null;
+    renderBoard(false);
+  });
+  if(layers.length){
+    buildStage(); syncTurn(); renderRail(); applyState();
+    renderOverview(); renderPicker();
+  }
 })();
+
 """
 
 JS = """
@@ -847,6 +1235,104 @@ JS = """
   window.addEventListener('resize', function(){
     if(window.innerWidth > 900) setDrawer(false);
   });
+  // 点图放大：站内灯箱看原图（.fig-zoom 的 href 保留，JS 不在时照旧直接打开）
+  (function(){
+    var links = [].slice.call(document.querySelectorAll('.doc .fig-real a.fig-zoom'));
+    if(!links.length) return;
+    var box, img, capEl, idxEl, rawEl, cur = 0;
+    function build(){
+      box = document.createElement('div');
+      box.className = 'figbox';
+      box.hidden = true;
+      box.setAttribute('role', 'dialog');
+      box.setAttribute('aria-modal', 'true');
+      box.setAttribute('aria-label', '图片放大');
+      box.innerHTML =
+        '<button class="figbox-btn figbox-close" type="button" aria-label="关闭">×</button>' +
+        '<button class="figbox-btn figbox-prev" type="button" aria-label="上一张">‹</button>' +
+        '<button class="figbox-btn figbox-next" type="button" aria-label="下一张">›</button>' +
+        '<figure class="figbox-stage"><img alt="">' +
+        '<figcaption><span class="figbox-cap"></span><span class="figbox-idx"></span>' +
+        '<a class="figbox-raw" target="_blank" rel="noopener">原图 ↗</a></figcaption></figure>';
+      document.body.appendChild(box);
+      img = box.querySelector('img');
+      img.addEventListener('load', fit);
+      img.addEventListener('load', fit);
+      capEl = box.querySelector('.figbox-cap');
+      idxEl = box.querySelector('.figbox-idx');
+      rawEl = box.querySelector('.figbox-raw');
+      box.querySelector('.figbox-close').addEventListener('click', close);
+      box.querySelector('.figbox-prev').addEventListener('click', function(e){ e.stopPropagation(); step(-1); });
+      box.querySelector('.figbox-next').addEventListener('click', function(e){ e.stopPropagation(); step(1); });
+      box.addEventListener('click', function(e){ if(e.target === box) close(); });
+      document.addEventListener('keydown', function(e){
+        if(box.hidden) return;
+        if(e.key === 'Escape' || e.keyCode === 27){ e.preventDefault(); close(); }
+        else if(e.key === 'ArrowLeft'){ step(-1); }
+        else if(e.key === 'ArrowRight'){ step(1); }
+      });
+    }
+    // 灯箱里的图按可用宽高等比放到最大：SVG 是矢量，放大不失真，
+    // 小画布的竖图也不至于缩在中间一小块
+    function fit(){
+      if(!img.naturalWidth || !img.naturalHeight) return;
+      var small = window.innerWidth <= 640;
+      var availH = Math.max(220, window.innerHeight - (small ? 138 : 168));
+      var availW = Math.min(window.innerWidth * 0.92, 1500);
+      var k = Math.min(availW / img.naturalWidth, availH / img.naturalHeight);
+      img.style.width = Math.round(img.naturalWidth * k) + 'px';
+      img.style.height = 'auto';
+    }
+    window.addEventListener('resize', function(){ if(box && !box.hidden) fit(); });
+    // 灯箱里的图按可用宽高等比放到最大：SVG 是矢量，放大不失真，
+    // 小画布的竖图也不至于缩在中间一小块
+    function fit(){
+      if(!img.naturalWidth || !img.naturalHeight) return;
+      var small = window.innerWidth <= 640;
+      var availH = Math.max(220, window.innerHeight - (small ? 138 : 168));
+      var availW = Math.min(window.innerWidth * 0.92, 1500);
+      var k = Math.min(availW / img.naturalWidth, availH / img.naturalHeight);
+      img.style.width = Math.round(img.naturalWidth * k) + 'px';
+      img.style.height = 'auto';
+    }
+    window.addEventListener('resize', function(){ if(box && !box.hidden) fit(); });
+    function show(i){
+      cur = (i + links.length) % links.length;
+      var a = links[cur], fig = a.parentNode;
+      while(fig && fig.nodeName !== 'FIGURE'){ fig = fig.parentNode; }
+      var cap = fig ? fig.querySelector('figcaption') : null;
+      var href = a.getAttribute('href');
+      var text = cap ? cap.textContent.replace(/\\s+/g, ' ').trim() : '';
+      img.src = href;
+      img.alt = text;
+      capEl.textContent = text;
+      idxEl.textContent = (cur + 1) + ' / ' + links.length;
+      rawEl.href = href;
+      box.classList.toggle('single', links.length < 2);
+      if(box.hidden){
+        box.hidden = false;
+        void box.offsetWidth;   // 先落一次版，否则透明过渡不触发
+      }
+      box.classList.add('on');
+      document.body.classList.add('figbox-open');
+    }
+    function close(){
+      box.classList.remove('on');
+      document.body.classList.remove('figbox-open');
+      var h = box;
+      setTimeout(function(){ if(!h.classList.contains('on')) h.hidden = true; }, 200);
+    }
+    function step(d){ show(cur + d); }
+    links.forEach(function(a, i){
+      a.addEventListener('click', function(e){
+        // 按住 ⌘/Ctrl/Shift 点时仍走原链接，方便要原图另存的人
+        if(e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+        e.preventDefault();
+        if(!box) build();
+        show(i);
+      });
+    });
+  })();
   // 自检清单：点方框打勾，再点取消
   [].slice.call(document.querySelectorAll('.ck-box')).forEach(function(b){
     b.addEventListener('click', function(){
@@ -911,8 +1397,11 @@ ALL_GUA = [
          shan=[("未", "利润 · 副业", "full"),
                ("坤", "家运 · 妇科", "full"),
                ("申", "链接 · 文昌", "full")]),
-    dict(g="兑", sz="庚酉辛", fang="西", no="七赤", el="金", color="#6b6257", studied=False,
-         note="少女、泽与口。", shan=None),
+    dict(g="兑", sz="庚酉辛", fang="西", no="七赤", el="金", color="#6b6257", studied=True,
+         note="少女、泽与口。见水横财，见砂横祸。",
+         shan=[("庚", "应对危机 · 硬核", "full"),
+               ("酉", "欲望 · 桃花", "full"),
+               ("辛", "人情世故 · 表达", "full")]),
     dict(g="乾", sz="戌乾亥", fang="西北", no="六白", el="金", color="#6d4258", studied=True,
          note="父、天与家风。三山中乾居中，主顶梁柱与文昌思辨。",
          shan=[("戌", "磁场 · 沟通上位", "full"),
@@ -934,8 +1423,8 @@ def mountains():
 
 STAT_LABEL = {"full": "已成篇", "taught": "已开讲", "none": "未开讲"}
 
-# 罗盘意象提要。已开讲十五山取自 Ⅱ 线各页「山性类象」与一句话收束；
-# 未开讲九山只用易学通行类象，悬停时注明，不冒充本课讲义。
+# 罗盘意象提要。已开讲十八山取自 Ⅱ 线各页「山性类象」与一句话收束；
+# 未开讲六山只用易学通行类象，悬停时注明，不冒充本课讲义。
 # 每山：(盘面短签, 悬停详解)。短签控制在四字以内，十五度一格放得下。
 SHAN_IMAGE = {
     "壬": ("阳气", "阳水流动而蕴藏，藏精神与资本；主肾阳（气）、行动力与武贵。文气须借对宫丙水。"),
@@ -956,9 +1445,9 @@ SHAN_IMAGE = {
     "未": ("利润", "阴土，阴气已长；主脾胃肌肉与消化，论利润、副业与人脉信誉。"),
     "坤": ("家运", "坤为地，主母与田土；应腹、胃肠与子宫，论家运、持家与妇科。"),
     "申": ("链接", "申为伸展，孟秋万物成就；主大肠、肺与经络，论人际链接与文昌。"),
-    "庚": ("金刚", "庚为阳金，主刚决武断；应大肠与皮毛。未开讲，此处只列通行类象。"),
-    "酉": ("口舌", "酉为泽口，仲秋金正；应肺与咽喉，论口才与口舌。未开讲，此处只列通行类象。"),
-    "辛": ("珠玉", "辛为阴金、珠玉；应肺与皮肤，论精致与收敛。未开讲，此处只列通行类象。"),
+    "庚": ("金刚", "庚为阳金、白虎，季秋肃杀之气最重；主头骨、肺与大肠，论硬核与应对危机——见水有风控，见砂只算赢面。"),
+    "酉": ("口舌", "酉为泽口，仲秋金正，戌亥天门旁那口钟；主肺、咽喉与口，论欲望与桃花——见水可控，见砂失控。"),
+    "辛": ("珠玉", "辛为阴金、珠玉，白虎之柔者；主肺、牙与咽喉，论人情世故与表达——见水发现美，见砂反馈苦。"),
     "戌": ("磁场", "戌为灭，季秋肃杀归土；论磁场、疑滞与沟通上位者。"),
     "乾": ("家风", "乾为天，金主刚健决断；主头胸肺与大肠，论家风、顶梁柱与文昌思辨。"),
     "亥": ("气足", "亥为核，收藏内敛；论气足神足与内耗，也主思维深度与城府。"),
@@ -974,7 +1463,7 @@ GUA_IMAGE = {
     "巽": ("风入", "巽为风，四绿居东南；主长女与进退。辰巽巳三山，讲水库、风评与起运。"),
     "离": ("火明", "离为火，九紫居南；主中女与光明。丙午丁三山，本课未开讲。"),
     "坤": ("地顺", "坤为地，二黑居西南；主母与田土。未坤申三山，讲利润、家运与链接。"),
-    "兑": ("泽悦", "兑为泽，七赤居西；主少女与口舌。庚酉辛三山，本课未开讲。"),
+    "兑": ("泽悦", "兑为泽，七赤居西；主少女与口舌。庚酉辛三山，讲应对危机、欲望与本我、人情世故与表达。"),
     "乾": ("天健", "乾为天，六白居西北；主父与家风。戌乾亥三山，讲磁场、顶梁柱与气足神足。"),
 }
 
@@ -982,7 +1471,7 @@ GUA_IMAGE = {
 def build_jifa_index(items, num):
     """Ⅵ 技法线索引页：按卦分组，同卦三山并排。只服务本线，不改其它线索引。"""
     groups = [("坎", "壬子癸"), ("坤", "未坤申"), ("震", "甲卯乙"),
-              ("巽", "辰巽巳"), ("乾", "戌乾亥")]
+              ("巽", "辰巽巳"), ("乾", "戌乾亥"), ("兑", "庚酉辛")]
     by_gua = {g["g"]: g for g in ALL_GUA}
     out = ['<div class="jifa-sec">',
            '<p class="jifa-lead">一山一页，四格横查。同卦三山并排——先看兼山落在谁身上，'
@@ -1012,105 +1501,476 @@ def build_jifa_index(items, num):
     return "".join(out)
 
 
-def build_vis_index(pages, mind_pages, jw_pages):
-    """Ⅶ 可视化线落地页：体系鸟瞰（六线咬合）＋一山穿透（点山直达六线）。
+# ---------- Ⅶ 递进视图：从既有 md 现场抽取同颗粒度速查卡 ----------
+# 这里只做「抽取 + 排版」，不写第二份经文/讲义；正文仍留在原来的线里。
+STEP_SHAN = "壬子癸丑艮寅甲卯乙辰巽巳丙午丁未坤申庚酉辛戌乾亥"
+SANYUAN_Q = {"地": "实际含义 · 有没有", "天": "根本内涵 · 是什么", "人": "人性影响 · 怎么用"}
 
-    这不是内容线，没有 md 目录，也不投影任何正文——所有数据从 ALL_GUA、
-    SHAN_IMAGE 与各页 slug 现场派生。首期只做选中高亮与路径渐显，
-    不做连续播放的内容演示动画（那一版等观感确认后再加）。
+
+def _clean_cell(s, limit=54):
+    s = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", s)
+    s = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", s)
+    s = s.replace("**", "").replace("`", "").replace("> ", "").replace(">", "")
+    s = re.sub(r"^\s*[-*]\s+", "", s)
+    s = re.sub(r"\s+", " ", s).strip()
+    s = s.replace("｜", " · ").replace("|", " · ")
+    if len(s) > limit:
+        return s[:limit].rstrip(" ·，、；：") + "…"
+    return s
+
+
+def _first_rows(lines, n=3, max_cells=3):
+    rows, header_seen = [], False
+    for ln in lines:
+        t = ln.strip()
+        if not t.startswith("|"):
+            if rows:
+                break
+            continue
+        cells = [c.strip() for c in t.strip("|").split("|")]
+        if all(re.fullmatch(r":?-{2,}:?", c or "") for c in cells):
+            continue
+        if not header_seen:
+            header_seen = True
+            continue
+        rows.append(cells)
+        if len(rows) >= n:
+            break
+    out = []
+    for row in rows:
+        parts = [c for c in row[1:] if c] or row
+        out.append(_clean_cell(" · ".join(parts[:max_cells])))
+    return out
+
+
+def _prose_lines(lines, n=3, limit=54):
+    out = []
+    for ln in lines:
+        t = ln.strip()
+        if not t or t.startswith(("|", "!", "#")) or t.startswith("绘制要点"):
+            continue
+        if t.startswith(">"):
+            t = t.lstrip("> ").strip()
+        if not t:
+            continue
+        out.append(_clean_cell(t, limit))
+        if len(out) >= n:
+            break
+    return out
+
+
+def _split_sentences(s, n=3):
+    parts = [p.strip() for p in re.split(r"(?<=[。！？；])", s) if p.strip()]
+    return [_clean_cell(p) for p in parts[:n]]
+
+
+def _section_fields(lines, n=3):
+    vals = []
+    for p in _prose_lines(lines, n * 3):
+        for piece in _split_sentences(p, n - len(vals)):
+            if len(vals) >= n:
+                break
+            vals.append(piece)
+        if len(vals) >= n:
+            break
+    if len(vals) < n:
+        for r in _first_rows(lines, n, 3):
+            if len(vals) >= n:
+                break
+            vals.append(r)
+    return (vals + [""] * n)[:n]
+
+
+def _field_from(lines, limit=54):
+    rows = _first_rows(lines, 1, 3)
+    if rows:
+        return rows[0]
+    prose = _prose_lines(lines, 1, limit)
+    return prose[0] if prose else ""
+
+
+def parse_er_sections(md):
+    """Ⅱ 线一页三山：拆成 山 -> 二级标题 -> 行。"""
+    cur, sec, out = None, None, {}
+    for ln in md.split("\n"):
+        m1 = re.match(r"^# ([壬子癸未坤申甲卯乙辰巽巳戌乾亥])山", ln)
+        if m1:
+            cur = m1.group(1)
+            out[cur] = {}
+            sec = None
+            continue
+        if cur is None:
+            continue
+        m2 = re.match(r"^## (.+)$", ln)
+        if m2:
+            sec = m2.group(1).strip()
+            out[cur][sec] = []
+            continue
+        if sec:
+            out[cur][sec].append(ln)
+    return out
+
+
+def parse_liu_sections(md):
+    """Ⅵ 线一山四格：拆成 二级标题 -> 行。"""
+    sec, out = None, {}
+    for ln in md.split("\n"):
+        m = re.match(r"^## (.+)$", ln)
+        if m:
+            sec = m.group(1).strip()
+            out[sec] = []
+            continue
+        if sec:
+            out[sec].append(ln)
+    return out
+
+
+def _pad(vals, defaults, n=4):
+    vals = list(vals)[:n]
+    return [(vals[i] if i < len(vals) and vals[i] else defaults[i]) for i in range(n)]
+
+
+def _step_card(title, meta, labels, values, links, color, note="", owner="", owners=None):
+    return {
+        "title": title, "meta": meta,
+        "fields": [[labels[i], values[i] if i < len(values) else ""] for i in range(len(labels))],
+        "links": links, "tone": color, "note": note,
+        "owner": owner, "owners": owners or [],
+    }
+
+
+def build_vis_index(pages, mind_pages, jw_pages):
+    """Ⅶ 可视化线落地页：一张先后天八卦罗盘，点卦或山看全象。
+
+    外圈二十四山固定按后天分宫；内圈八卦随时切换先天/后天序位。
+    数字、阴阳、方位、象意、节气、类象、性情、卦爻辞集中在这里查阅；
+    站内跳转从各页 slug 现场派生，正文仍只在原来的线里。
     """
-    # 已讲五卦在 ALL_GUA 里的顺序即排布顺序；只取 studied 的，未讲卦不进图。
-    guas = [g for g in ALL_GUA if g["studied"]]
-    # 各线按山/按卦的真实页 slug
-    er_slug = shan_slug_map(pages)                       # 山 -> Ⅱ 卦山线页
-    liu_slug = {}                                        # 山 -> Ⅵ 技法线页
+    by_gua = {g["g"]: g for g in ALL_GUA}
+    er_slug = shan_slug_map(pages)
+    liu_slug = {}
     for pg in pages:
         if pg["section"] == "Ⅵ-技法线":
             for ch in pg["title"]:
-                if ch in "壬子癸未坤申甲卯乙辰巽巳戌乾亥":
+                if ch in "壬子癸未坤申甲卯乙辰巽巳戌乾亥庚酉辛":
                     liu_slug.setdefault(ch, pg["slug"])
-    # Ⅳ 导图页、Ⅴ 经文页按卦取。title 形如「一白坎卦 · 壬子癸」，卦名不在首位，
-    # 要在标题里认八卦字，不能取 [0]（那是「一」「二」这类星号）。
+
     GUA_CHARS = "坎坤震巽乾艮离兑"
     def gua_of_title(title):
         for ch in title:
             if ch in GUA_CHARS:
                 return ch
         return ""
-    mind_by_gua = {}
-    for m in mind_pages:
-        g = gua_of_title(m["title"])
-        if g:
-            mind_by_gua[g] = m["slug"]
     jw_by_gua = {}
     for j in jw_pages:
         g = gua_of_title(j["title"])
         if g:
             jw_by_gua[g] = j["slug"]
 
-    nodes, links = [], []
-    for gi, g in enumerate(guas):
+    m_ang = {m["name"]: m["deg"] + ROT for m in mountains()}
+    shans = []
+    for gi, g in enumerate(ALL_GUA):
         gname = g["g"]
-        nodes.append({"id": "G:" + gname, "type": "gua", "name": gname,
-                      "color": g["color"], "badge": g["no"],
-                      "label": GUA_IMAGE[gname][0], "fang": g["fang"],
-                      "note": g["note"]})
-        for si, (shan, shan_note, _) in enumerate(g["shan"]):
-            img = SHAN_IMAGE.get(shan, (shan, ""))[0]
-            nid = "S:" + shan
+        for si, shan in enumerate(g["sz"]):
+            studied = bool(g["shan"]) and g["shan"][si][2] == "full"
             jw_slug = jw_by_gua.get(gname, "")
             jw_anchor = f"jw-{gname}-{si + 1}-{shan}山"
-            targets = [
-                {"n": "Ⅰ", "t": "课程线", "href": "section-Ⅰ.html", "d": "这一山在哪些讲里出现"},
-                {"n": "Ⅱ", "t": "卦山线", "href": er_slug.get(shan, "section-Ⅱ.html") + ".html",
-                 "d": "山性 · 见水 · 见砂 · 七段讲透"},
-                {"n": "Ⅲ", "t": "作业线", "href": "section-Ⅲ.html", "d": "老师就这一山的批语与题目"},
-                {"n": "Ⅳ", "t": "导图线", "href": mind_by_gua.get(gname, "section-Ⅳ.html") + ".html",
-                 "d": gname + "卦三山骨架图"},
-                {"n": "Ⅴ", "t": "经文线", "href": (jw_slug + ".html#" + jw_anchor) if jw_slug else "section-Ⅴ.html",
-                 "d": "这一山的经文，两栏对读"},
-                {"n": "Ⅵ", "t": "技法线", "href": liu_slug.get(shan, "section-Ⅵ.html") + ".html",
-                 "d": "兼山 · 对宫 · 飘转 · 深挖"},
-            ]
-            nodes.append({"id": nid, "type": "shan", "name": shan, "gua": gname,
-                          "color": g["color"], "badge": img, "note": shan_note,
-                          "targets": targets})
-            links.append({"s": "G:" + gname, "t": nid, "color": g["color"]})
-        # 六条线都连到总览中心
-    for num, short in [("Ⅰ", "课程线"), ("Ⅱ", "卦山线"), ("Ⅲ", "作业线"),
-                       ("Ⅳ", "导图线"), ("Ⅴ", "经文线"), ("Ⅵ", "技法线")]:
-        nodes.append({"id": "L:" + num, "type": "line", "name": num, "label": short,
-                      "href": f"section-{num}.html", "color": "#7a8388"})
+            shans.append({
+                "name": shan, "gua": gname,
+                "angle": round(m_ang[shan], 3),
+                "jieqi": JIEQI_BY_SHAN[shan],
+                "image": SHAN_IMAGE[shan][0],
+                "studied": studied,
+                "href": (er_slug[shan] + ".html") if (studied and er_slug.get(shan)) else "",
+                "jwHref": (jw_slug + ".html#" + jw_anchor) if (studied and jw_slug) else "",
+                "liuHref": (liu_slug[shan] + ".html") if (studied and liu_slug.get(shan)) else "",
+            })
 
-    data = json.dumps({"nodes": nodes, "links": links}, ensure_ascii=False)
-    # 经文线第 5 个落点用了锚点，其余都是页级链接——校验脚本会核对它们都存在。
+    guas = []
+    for g in ALL_GUA:
+        gname = g["g"]
+        info = BAGUA_INFO[gname]
+        guas.append({
+            "g": gname, "studied": bool(g["studied"]),
+            "xiang": info["xiang"], "de": info["de"],
+            "xxCn": info["xxCn"], "hxLabel": g["no"],
+            "xianFang": info["xianFang"], "houFang": g["fang"],
+            "yinYang": info["yinYang"], "wuXing": info["wuXing"],
+            "jieqi": info["jieqi"], "ci": info["ci"], "yaoCi": info["yaoCi"],
+            "yaoPattern": "".join("阳" if x else "阴" for x in reversed(TRIGRAM_ROWS[gname])),
+            "yaoRows": list(TRIGRAM_ROWS[gname]),
+            "lei": info["lei"], "xing": info["xing"],
+            "shanList": list(g["sz"]),
+            "pos": {"xian": XIAN_ANGLE[gname], "hou": HOU_ANGLE[gname]},
+            "color": g["color"], "tint": _tint(g["color"]),
+        })
+
+    cards = "".join(
+        f'<button type="button" class="bagua-card" data-gua-card="{g["g"]}" style="--gc:{g["color"]}">'
+        f'<span class="bp-cnum"><i>先天</i>{g["xxCn"]}<i>后天</i>{g["hxLabel"]}</span>'
+        f'<h3>{g["g"]}卦 · {g["xiang"]}{g["de"]}</h3>'
+        f'<p>{g["yinYang"]} · {g["wuXing"]} · {g["houFang"]} · {g["jieqi"]}</p>'
+        f'<span class="bp-cshan">{"、".join(g["shanList"])}</span></button>'
+        for g in guas
+    )
+
+    # ---- 九层递进视图：全部从上面的 shans/guas 与既有 md 现场抽取 ----
+    er_path = {pg["slug"]: pg["path"] for pg in pages if pg["section"] == "Ⅱ-卦山线"}
+    liu_path = {pg["slug"]: pg["path"] for pg in pages if pg["section"] == "Ⅵ-技法线"}
+    shan_by_name = {s["name"]: s for s in shans}
+    gua_color = {g["g"]: g["color"] for g in ALL_GUA}
+    link_map = {}
+    for s in shans:
+        links = []
+        if s["href"]:
+            links.append(["正文", s["href"]])
+        if s["jwHref"]:
+            links.append(["经文", s["jwHref"]])
+        if s["liuHref"]:
+            links.append(["技法", s["liuHref"]])
+        link_map[s["name"]] = links
+
+    er_sec = {}
+    for s in shans:
+        if s["href"] and s["href"][:-5] in er_path:
+            parsed = parse_er_sections(
+                open(er_path[s["href"][:-5]], encoding="utf-8").read())
+            er_sec[s["name"]] = parsed.get(s["name"], {})
+    liu_sec = {}
+    for name, slug in liu_slug.items():
+        if slug in liu_path:
+            liu_sec[name] = parse_liu_sections(open(liu_path[slug], encoding="utf-8").read())
+    sanyuan_by_shan = {}
+    for g in ALL_GUA:
+        for i, sh in enumerate(g["sz"]):
+            sanyuan_by_shan[sh] = ("地", "天", "人")[i]
+    sy_name = {"地": "地元龙", "天": "天元龙", "人": "人元龙"}
+
+    # 1 认盘定位：24 山，一山一卡
+    l1 = [
+        _step_card(s["name"] + "山", "24山 · 认盘",
+                   ["方位角度", "后天卦", "节气", "三元龙"],
+                   [f'{s["angle"]}°', s["gua"], s["jieqi"], sy_name[sanyuan_by_shan[s["name"]]]],
+                   link_map[s["name"]], gua_color[s["gua"]],
+                   owner=s["name"], owners=[s["name"]])
+        for s in shans
+    ]
+    # 2 三元龙：24 山，同元龙是布局纪律
+    l2 = [
+        _step_card(s["name"] + "山", "24山 · 三元龙",
+                   ["所属卦", "元龙", "问什么", "同元龙"],
+                   [s["gua"], sy_name[sanyuan_by_shan[s["name"]]],
+                    SANYUAN_Q[sanyuan_by_shan[s["name"]]], "三点定位同元龙，勿混"],
+                   link_map[s["name"]], gua_color[s["gua"]],
+                   owner=s["name"], owners=[s["name"]])
+        for s in shans
+    ]
+    # 3 类象性情：15 山，只取已讲的山
+    l3 = []
+    for s in shans:
+        if not s["href"]:
+            continue
+        n = s["name"]
+        short, detail = SHAN_IMAGE[n]
+        info = BAGUA_INFO[s["gua"]]
+        l3.append(_step_card(
+            n + "山", "15山 · 类象",
+            ["类象短签", "类象详解", "卦德", "性情"],
+            [short, _clean_cell(detail), info["xiang"] + info["de"], _clean_cell(info["xing"])],
+            link_map[n], gua_color[s["gua"]], owner=n, owners=[n]))
+    # 4 砂水断法：15 山，四格从 Ⅱ 线原节抽取
+    l4 = []
+    for s in shans:
+        if not s["href"]:
+            continue
+        n = s["name"]
+        sec = er_sec.get(n, {})
+        l4.append(_step_card(
+            n + "山", "15山 · 砂水",
+            ["见水", "见砂", "形煞叠加", "技法布局"],
+            [_field_from(sec.get("见水", [])), _field_from(sec.get("见砂", [])),
+             _field_from(sec.get("形煞与叠加", [])), _field_from(sec.get("技法与布局", []))],
+            link_map[n], gua_color[s["gua"]], owner=n, owners=[n]))
+    # 5 先后天贯通：8 卦一卡
+    l5 = [
+        _step_card(g["g"] + "卦", "8卦 · 先后天",
+                   ["先天位", "后天位", "洛书／先天数", "所统三山"],
+                   [g["xianFang"], g["houFang"], g["hxLabel"] + "／" + g["xxCn"],
+                    "、".join(g["shanList"])],
+                   [["罗盘", "section-Ⅶ.html"]], g["color"], owner=g["g"], owners=list(g["shanList"]))
+        for g in guas
+    ]
+    # 6 兼山边界：只收标题含「兼山」的 7 组；未丁按原文标为临卦对照
+    l6 = []
+    for name, slug in liu_slug.items():
+        secs = liu_sec.get(name, {})
+        for head, lines in secs.items():
+            if not head.startswith("兼山"):
+                continue
+            pair = head.split("：", 1)[-1].strip()
+            prose = _prose_lines(lines, 1)
+            rows = _first_rows(lines, 3, 3)
+            vals = ([prose[0]] if prose else []) + rows
+            if len(vals) < 3:
+                vals += _prose_lines(lines, 6)[:3 - len(vals)]
+            vals = (vals + [""] * 3)[:3]
+            err = _field_from(secs.get("最容易用错", []))
+            note = "临卦对照，非兼山" if "不属于兼山" in "\n".join(lines) else ""
+            two = [ch for ch in pair if ch in shan_by_name]
+            l6.append(_step_card(
+                pair, "兼山 · 7组",
+                ["成立条件", "砂水走向", "落在谁身上", "易错"],
+                _pad(vals + [err], ["三点齐备才成立", "砂水归边看走向",
+                                    "判矛盾转移给谁，不判消灾", "本卦坏了别去催对宫"]),
+                [["技法", slug + ".html"]],
+                gua_color[shan_by_name[name]["gua"]], note,
+                owner=name, owners=two or [name]))
+    # 7 对宫相催：15 山
+    l7 = []
+    for name, slug in liu_slug.items():
+        secs = liu_sec.get(name, {})
+        for head, lines in secs.items():
+            if not head.startswith("对宫"):
+                continue
+            pair = head.split("：", 1)[-1].strip()
+            l7.append(_step_card(
+                pair, "15山 · 对宫",
+                ["对宫定位", "本宫判法", "组合推演", "易错"],
+                _pad(_section_fields(lines, 3) + [_field_from(secs.get("最容易用错", []))],
+                     ["以本宫为验，再看对宫推向哪边", "砂砂／水水／交叉同看",
+                      "对宫只增强、不调整", "本宫坏了别催对宫"]),
+                [["技法", slug + ".html"]], gua_color[shan_by_name[name]["gua"]],
+                owner=name, owners=[name]))
+    # 8 飘转布局：15 山
+    l8 = []
+    for name, slug in liu_slug.items():
+        secs = liu_sec.get(name, {})
+        for head, lines in secs.items():
+            if not head.startswith("飘转"):
+                continue
+            l8.append(_step_card(
+                name + "山 · " + head.split("：", 1)[-1].strip(), "15山 · 飘转",
+                ["用神与出处", "第二点", "第三点", "易错"],
+                _pad(_section_fields(lines, 3) + [_field_from(secs.get("最容易用错", []))],
+                     ["定用神卦为本山", "取先后天或对宫一位",
+                      "第三点须有关联，无关联则散", "凑三点不看关联"]),
+                [["技法", slug + ".html"]], gua_color[shan_by_name[name]["gua"]],
+                owner=name, owners=[name]))
+    # 9 深挖与易错：有深挖节的 13 山，壬癸不硬补
+    l9 = []
+    for name, slug in liu_slug.items():
+        secs = liu_sec.get(name, {})
+        for head, lines in secs.items():
+            if not head.startswith("深挖"):
+                continue
+            l9.append(_step_card(
+                name + "山 · " + head.split("：", 1)[-1].strip(), "13山 · 深挖",
+                ["深挖主题", "落点定义", "关键句", "易错"],
+                _pad(_section_fields(lines, 3) + [_field_from(secs.get("最容易用错", []))],
+                     ["深挖找该位置的先天卦", "先求干净，再看怎么体现",
+                      "先天卦说的是形容，不是本宫", "只挖形容，不查本宫"]),
+                [["技法", slug + ".html"]], gua_color[shan_by_name[name]["gua"]],
+                owner=name, owners=[name]))
+
+    layers = [
+        {"id": "locate", "no": "01", "name": "认盘定位", "unit": "24山 · 一山一卡",
+         "desc": "先认清每一山在哪里、属哪卦、交什么节。", "cards": l1},
+        {"id": "sanyuan", "no": "02", "name": "三元龙", "unit": "24山 · 一山一卡",
+         "desc": "地元问有没有，天元问跟谁，人元问怎么用。", "cards": l2},
+        {"id": "image", "no": "03", "name": "类象性情", "unit": "15山 · 一山一卡",
+         "desc": "一山像什么、落在人身上是什么。", "cards": l3},
+        {"id": "shanshui", "no": "04", "name": "砂水断法", "unit": "15山 · 一山一卡",
+         "desc": "见水、见砂、形煞、布局，四格同看。", "cards": l4},
+        {"id": "xiantian", "no": "05", "name": "先后天贯通", "unit": "8卦 · 一卦一卡",
+         "desc": "先天为体、后天为用，一卦看清两套位。", "cards": l5},
+        {"id": "jianshan", "no": "06", "name": "兼山边界", "unit": "7组 · 一组一卡",
+         "desc": "跨卦、一喜一恶、相邻，三条齐了才判兼山。", "cards": l6},
+        {"id": "duigong", "no": "07", "name": "对宫相催", "unit": "15山 · 一山一卡",
+         "desc": "对宫只增强、不调整；先本宫验准，再看对宫推到哪边。", "cards": l7},
+        {"id": "piaozhuan", "no": "08", "name": "飘转布局", "unit": "15山 · 一山一卡",
+         "desc": "用神卦、第二点、第三点，三点必须有关联。", "cards": l8},
+        {"id": "shenwa", "no": "09", "name": "深挖与易错", "unit": "13山 · 一山一卡",
+         "desc": "挖到先天卦，再看最容易翻车的地方。", "cards": l9},
+    ]
+
+    data = json.dumps({"guas": guas, "shans": shans, "layers": layers},
+                      ensure_ascii=False).replace("</", "<\\/")
     return (
         '<div class="vis-sec">'
-        '<p class="vis-lead">先看清六条线怎么咬合，再点任意一座山，看它散在六条线里的落点。'
-        '这是全站唯一一张全局地图——不新增内容，只把已有的线连起来。</p>'
-        '<div class="vis-stage" id="visStage">'
-        '<svg id="visNet" viewBox="0 0 760 640" role="img" aria-label="六线与十五山关系总图"></svg>'
-        '<div class="vis-tip" id="visTip" hidden></div>'
+        '<div class="vis-toolbar" role="tablist" aria-label="可视化视图切换">'
+        '<button type="button" class="view-btn on" data-view-btn="compass" role="tab" aria-selected="true">罗盘视图</button>'
+        '<button type="button" class="view-btn" data-view-btn="steps" role="tab" aria-selected="false">递进视图 · 九层卡片</button>'
         '</div>'
-        '<div class="vis-panel" id="visPanel">'
-        '<p class="vis-ph">点图中任意一卦或一山：卦看它统哪三山，山看它通到哪六条线。</p>'
+        '<div class="vis-view is-on" data-view="compass">'
+        '<p class="vis-lead">先天八卦与后天八卦同盘两层并置。'
+        '由外到内每层只放一类内容：二十四山、节气、后天八卦、洛书数、先天八卦、先天数、后天位、先天位、类象、爻象。'
+        '一圈一行、居中排布；点卦或点山，各圈同步高亮，下面随出详解。</p>'
+        '<div class="bp-legend" role="note">'
+        '<span class="bp-legend-t">由外到内</span>'
+        '<span><i>1</i>二十四山</span><span><i>2</i>节气</span>'
+        '<span><i>3</i>后天八卦</span><span><i>4</i>洛书数</span>'
+        '<span><i>5</i>先天八卦</span><span><i>6</i>先天数</span>'
+        '<span><i>7</i>后天位</span><span><i>8</i>先天位</span>'
+        '<span><i>9</i>类象</span><span><i>10</i>爻象</span>'
+        '</div>'
+        '<div class="vis-stage bagua-stage" id="baguaStage">'
+        '<svg id="baguaCompass" viewBox="0 0 1080 1080" role="img" '
+        'aria-label="先天后天八卦同盘与二十四山十圈罗盘"></svg>'
+        '</div>'
+        '<div class="vis-panel bagua-panel" id="baguaPanel"></div>'
+        '<div class="bagua-list">'
+        '<span class="eyebrow">八 宫 速 查</span>'
+        '<h2>一卦一卡，随手比对</h2>'
+        f'<div class="bagua-cards">{cards}</div>'
         '</div>'
         '<div class="vis-how">'
         '<span class="eyebrow">怎 么 用</span>'
-        '<h2>一张图，两个动作</h2>'
+        '<h2>十圈同看，一卦穿透</h2>'
         '<ul class="mh-list">'
-        '<li><span class="mh-k">览</span><div><h3>看体系</h3>'
-        '<p>中心是六条线，五卦分列四周，每卦挂三山。悬停卦只高亮它自己那一组，看清谁统谁。</p>'
+        '<li><span class="mh-k">层</span><div><h3>先后天并置</h3>'
+        '<p>先天一层、后天一层，同盘对照。先天看对待之体，后天看流行之用，不必再来回切换。</p>'
         '</div></li>'
-        '<li><span class="mh-k">穿</span><div><h3>点山穿透</h3>'
-        '<p>点一座已讲的山，右边列出它在六条线里的落点，一点就到——省得挨个线翻。</p>'
+        '<li><span class="mh-k">圈</span><div><h3>一圈一义</h3>'
+        '<p>方位、数字、类象、爻象各占一圈，一圈一行不压线；点卦时各圈同步高亮。</p>'
         '</div></li>'
-        '<li><span class="mh-k">界</span><div><h3>只连不改</h3>'
-        '<p>这里没有第二份内容，全是通向各线的入口；正文依旧只在它原来的那一条线里。</p>'
+        '<li><span class="mh-k">山</span><div><h3>山卦互查</h3>'
+        '<p>最外圈二十四山按后天分宫。点山看节气与象意，已讲的山再直达正文、经文与技法。</p>'
         '</div></li>'
         '</ul></div>'
+        '</div>'
+        '<div class="vis-view" data-view="steps" id="stepsView">'
+        '<div class="step-intro">'
+        '<span class="eyebrow">整 体 与 剥 茧</span>'
+        '<h2>先看全盘，再挑一路剥进去</h2>'
+        '<p>上方整体盘同时看见八卦与二十四山。点一个卦，按卦抽丝；点一座山，按山抽丝。也可以走原来的九层通览。剥开一层，上层就留在上方作茧壳，点壳回看。</p>'
+        '<div class="step-tools">'
+        '<button type="button" id="prevLayer" class="turn-btn" aria-label="合上一层">← 合上这层</button>'
+        '<button type="button" id="nextLayer" class="turn-btn" aria-label="剥开下一层">剥开下一层 →</button>'
+        '<button type="button" id="printLayer" class="print-btn">打印本层</button>'
+        '<button type="button" id="printAll" class="print-btn">打印当前路线</button>'
+        '</div></div>'
+        '<div class="peel-routes" id="peelRoutes" role="tablist" aria-label="剥茧路线">'
+        '<button type="button" class="route-btn on" data-route="all" aria-selected="true">九层通览</button>'
+        '<button type="button" class="route-btn" data-route="gua" aria-selected="false">按卦抽丝</button>'
+        '<button type="button" class="route-btn" data-route="shan" aria-selected="false">按山抽丝</button>'
+        '</div>'
+        '<div class="peel-overview" id="peelOverview">'
+        '<div class="peel-ov-wheel"><svg id="overviewCompass" viewBox="0 0 1080 1080" role="img" aria-label="整体盘：八卦与二十四山"></svg></div>'
+        '<div class="peel-ov-side">'
+        '<span class="eyebrow">整 体 盘</span>'
+        '<h3 id="ovTitle">八卦与二十四山，同盘并见</h3>'
+        '<p id="ovDesc">点盘上的卦，走卦的剥茧；点盘上的山，走山的剥茧。六卦已讲山可直接进入。</p>'
+        '<div class="ov-picker" id="ovPicker"></div>'
+        '</div></div>'
+        '<div class="step-rail" id="stepRail" role="tablist" aria-label="九层递进"></div>'
+        '<div class="peel-meter" id="peelMeter" role="note">'
+        '<span class="peel-meter-lab">已剥 <b id="peelDone">0</b> 层 · 当前第 <b id="peelNow">1</b> 层 · 余 <b id="peelLeft">8</b> 层</span>'
+        '<div class="peel-meter-track" id="peelTrack"></div>'
+        '</div>'
+        '<div class="step-board" id="stepBoard"></div>'
+        '</div>'
+        '<div class="print-head" id="printHead" aria-hidden="true">金锁玉关 · 递进卡片</div>'
         f'<script>window.__VIS_DATA__={data};</script>'
-        '<script src="资源/vendor/d3.js"></script>'
         '<script src="vis.js"></script>'
         '</div>'
     )
@@ -1358,6 +2218,69 @@ TRIGRAM_ROWS = {"坎": (0, 1, 0), "坤": (0, 0, 0),
                 "乾": (1, 1, 1), "兑": (0, 1, 1),
                 "离": (1, 0, 1), "艮": (1, 0, 0)}
 
+# Ⅶ 罗盘八卦：一卦一卡，先后天两套序位与全象速查。
+# 三爻用 TRIGRAM_ROWS（自上而下），爻象展示时翻成自下而上，和画卦一致。
+BAGUA_INFO = {
+    "乾": dict(xx=1, xxCn="一", xianFang="南", xiang="天", de="健",
+               yinYang="阳卦", wuXing="金", jieqi="立冬",
+               ci="乾：元亨利贞。",
+               yaoCi="初九潜龙勿用；九二见龙在田；九三终日乾乾；九四或跃在渊；九五飞龙在天；上九亢龙有悔。",
+               lei="人物为父、君、领导；身体应头、脑、肺与大肠；事物为天、金玉、圆物、车马、文书；色白赤。",
+               xing="刚健主动，果决自尊，重规则与担当；过则亢硬、独断、好胜。"),
+    "兑": dict(xx=2, xxCn="二", xianFang="东南", xiang="泽", de="悦",
+               yinYang="阴卦", wuXing="金", jieqi="秋分",
+               ci="兑：亨，利贞。",
+               yaoCi="初九和兑；九二孚兑；六三来兑；九四商兑未宁；九五孚于剥；上六引兑。",
+               lei="人物为少女、口才者、悦者；身体应口、舌、咽喉、肺；事物为泽、水口、羊、刀、言语、宴乐；色白。",
+               xing="喜悦善言，亲和会相处；过则多言、浮悦、取舍不定。"),
+    "离": dict(xx=3, xxCn="三", xianFang="东", xiang="火", de="丽",
+               yinYang="阴卦", wuXing="火", jieqi="夏至",
+               ci="离：利贞，亨；畜牝牛，吉。",
+               yaoCi="初九履错然；六二黄离元吉；九三日昃之离；九四突如其来如；六五出涕沱若；上九王用出征。",
+               lei="人物为中女、文人、醒目者；身体应目、心、血；事物为火、日、电、灯、文书、龟雉；色赤紫。",
+               xing="明丽外向，重礼与文明，看得清也照得远；过则躁急、虚浮、好表现。"),
+    "震": dict(xx=4, xxCn="四", xianFang="东北", xiang="雷", de="动",
+               yinYang="阳卦", wuXing="木", jieqi="春分",
+               ci="震：亨；震来虩虩，笑言哑哑；震惊百里，不丧匕鬯。",
+               yaoCi="初九震来虩虩；六二震来厉；六三震苏苏；九四震遂泥；六五震往来厉；上六震索索。",
+               lei="人物为长男、青年、行动者；身体应足、肝胆、神经；事物为雷、龙、草木、声响、车船；色青碧。",
+               xing="奋起敢为，反应快、行动先；过则急躁、冒进、遇惊易慌。"),
+    "巽": dict(xx=5, xxCn="五", xianFang="西南", xiang="风", de="入",
+               yinYang="阴卦", wuXing="木", jieqi="立夏",
+               ci="巽：小亨，利有攸往，利见大人。",
+               yaoCi="初六进退，利武人之贞；九二巽在床下；九三频巽；六四田获三品；九五贞吉悔亡；上九巽在床下，丧其资斧。",
+               lei="人物为长女、女性、传播者；身体应股、神经、气管、头发；事物为风、木、花草、绳索、文书、进退；色绿。",
+               xing="柔顺而入，善适应、会传播、懂进退；过则游移、依附、反复权衡。"),
+    "坎": dict(xx=6, xxCn="六", xianFang="西", xiang="水", de="陷",
+               yinYang="阳卦", wuXing="水", jieqi="冬至",
+               ci="坎：习坎，有孚，维心亨，行有尚。",
+               yaoCi="初六习坎，入于坎窞；九二坎有险，求小得；六三来之坎坎；六四樽酒簋贰；九五坎不盈；上六系用徽纆。",
+               lei="人物为中男、劳作者、险中行；身体应耳、肾、血、泌尿与腰；事物为水、沟渠、车、险陷、酒食；色黑蓝。",
+               xing="外柔内实，有智有险，能承压也会盘算；过则多疑、沉溺、奔波不定。"),
+    "艮": dict(xx=7, xxCn="七", xianFang="西北", xiang="山", de="止",
+               yinYang="阳卦", wuXing="土", jieqi="立春",
+               ci="艮：艮其背，不获其身；行其庭，不见其人，无咎。",
+               yaoCi="初六艮其趾；六二艮其腓；九三艮其限；六四艮其身；六五艮其辅；上九敦艮。",
+               lei="人物为少男、童子、静止者；身体应手、鼻、关节、背；事物为山、土、石、门阙、阻拦；色黄褐。",
+               xing="稳重能止，守成、有定力、知边界；过则固执、迟滞、不肯转弯。"),
+    "坤": dict(xx=8, xxCn="八", xianFang="北", xiang="地", de="顺",
+               yinYang="阴卦", wuXing="土", jieqi="立秋",
+               ci="坤：元亨，利牝马之贞；君子有攸往，先迷后得主。",
+               yaoCi="初六履霜坚冰至；六二直方大；六三含章可贞；六四括囊无咎；六五黄裳元吉；上六龙战于野。",
+               lei="人物为母、众、妻、承载者；身体应腹、脾胃、肌肉；事物为地、田土、布帛、盆地、承载之物；色黄黑。",
+               xing="柔顺承载，厚德包容，善守成与配合；过则被动、迟疑、缺少主张。"),
+}
+
+# 盘面角度：0° 在上（南），顺时针；外圈二十四山永远按后天分宫。
+XIAN_ANGLE = {"乾":0, "兑":315, "离":270, "震":225, "巽":45, "坎":90, "艮":135, "坤":180}
+HOU_ANGLE = {"坎":180, "艮":225, "震":270, "巽":315, "离":0, "坤":45, "兑":90, "乾":135}
+JIEQI_BY_SHAN = {
+    "壬":"大雪", "子":"冬至", "癸":"小寒", "丑":"大寒", "艮":"立春", "寅":"雨水",
+    "甲":"惊蛰", "卯":"春分", "乙":"清明", "辰":"谷雨", "巽":"立夏", "巳":"小满",
+    "丙":"芒种", "午":"夏至", "丁":"小暑", "未":"大暑", "坤":"立秋", "申":"处暑",
+    "庚":"白露", "酉":"秋分", "辛":"寒露", "戌":"霜降", "乾":"立冬", "亥":"小雪",
+}
+
 
 def _trigram(gua, cls="jw-tri"):
     """一枚卦爻角标。用 rect 画，避免八卦符号在某些字体下变豆腐块。"""
@@ -1554,8 +2477,13 @@ def build_jingwen(pages):
     order = jingwen_gua_order()
 
     # 先扫一遍拿到全部卦，页面之间才能互相链接（侧栏「本 节」要用）
+    # 只给真有经文源的卦出页。Ⅱ 线建了卦页不等于 Ⅴ 线有经文——
+    # 兑卦三山与卦体的自编经文还没写，若照着 Ⅱ 的卦序出页，会得到一张空卷。
+    JW_ALL = jingwen_by_key()
     raw = []
     for i, gua in enumerate(order, 1):
+        if not any(k in JW_ALL for k in jingwen_gua_keys(gua)):
+            continue
         title = jingwen_gua_title(gua)
         # 文件名跟 Ⅱ 线同一口径：卦名在前、三山在后，句点去掉，避免 URL 里出现 %C2%B7
         fname = re.sub(r"[^一-鿿A-Za-z0-9]", "", title)
@@ -2230,7 +3158,7 @@ def shan_slug_map(pages):
             continue
         stem = os.path.splitext(pg["file"])[0]
         for ch in stem:
-            if ch in "壬子癸甲卯乙未坤申辰巽巳戌乾亥":
+            if ch in "壬子癸甲卯乙未坤申辰巽巳戌乾亥庚酉辛":
                 m.setdefault(ch, pg["slug"])
     return m
 
