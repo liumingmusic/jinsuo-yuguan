@@ -179,6 +179,104 @@
   window.addEventListener('resize', function(){
     if(window.innerWidth > 900) setDrawer(false);
   });
+  // 点图放大：站内灯箱看原图（.fig-zoom 的 href 保留，JS 不在时照旧直接打开）
+  (function(){
+    var links = [].slice.call(document.querySelectorAll('.doc .fig-real a.fig-zoom'));
+    if(!links.length) return;
+    var box, img, capEl, idxEl, rawEl, cur = 0;
+    function build(){
+      box = document.createElement('div');
+      box.className = 'figbox';
+      box.hidden = true;
+      box.setAttribute('role', 'dialog');
+      box.setAttribute('aria-modal', 'true');
+      box.setAttribute('aria-label', '图片放大');
+      box.innerHTML =
+        '<button class="figbox-btn figbox-close" type="button" aria-label="关闭">×</button>' +
+        '<button class="figbox-btn figbox-prev" type="button" aria-label="上一张">‹</button>' +
+        '<button class="figbox-btn figbox-next" type="button" aria-label="下一张">›</button>' +
+        '<figure class="figbox-stage"><img alt="">' +
+        '<figcaption><span class="figbox-cap"></span><span class="figbox-idx"></span>' +
+        '<a class="figbox-raw" target="_blank" rel="noopener">原图 ↗</a></figcaption></figure>';
+      document.body.appendChild(box);
+      img = box.querySelector('img');
+      img.addEventListener('load', fit);
+      img.addEventListener('load', fit);
+      capEl = box.querySelector('.figbox-cap');
+      idxEl = box.querySelector('.figbox-idx');
+      rawEl = box.querySelector('.figbox-raw');
+      box.querySelector('.figbox-close').addEventListener('click', close);
+      box.querySelector('.figbox-prev').addEventListener('click', function(e){ e.stopPropagation(); step(-1); });
+      box.querySelector('.figbox-next').addEventListener('click', function(e){ e.stopPropagation(); step(1); });
+      box.addEventListener('click', function(e){ if(e.target === box) close(); });
+      document.addEventListener('keydown', function(e){
+        if(box.hidden) return;
+        if(e.key === 'Escape' || e.keyCode === 27){ e.preventDefault(); close(); }
+        else if(e.key === 'ArrowLeft'){ step(-1); }
+        else if(e.key === 'ArrowRight'){ step(1); }
+      });
+    }
+    // 灯箱里的图按可用宽高等比放到最大：SVG 是矢量，放大不失真，
+    // 小画布的竖图也不至于缩在中间一小块
+    function fit(){
+      if(!img.naturalWidth || !img.naturalHeight) return;
+      var small = window.innerWidth <= 640;
+      var availH = Math.max(220, window.innerHeight - (small ? 138 : 168));
+      var availW = Math.min(window.innerWidth * 0.92, 1500);
+      var k = Math.min(availW / img.naturalWidth, availH / img.naturalHeight);
+      img.style.width = Math.round(img.naturalWidth * k) + 'px';
+      img.style.height = 'auto';
+    }
+    window.addEventListener('resize', function(){ if(box && !box.hidden) fit(); });
+    // 灯箱里的图按可用宽高等比放到最大：SVG 是矢量，放大不失真，
+    // 小画布的竖图也不至于缩在中间一小块
+    function fit(){
+      if(!img.naturalWidth || !img.naturalHeight) return;
+      var small = window.innerWidth <= 640;
+      var availH = Math.max(220, window.innerHeight - (small ? 138 : 168));
+      var availW = Math.min(window.innerWidth * 0.92, 1500);
+      var k = Math.min(availW / img.naturalWidth, availH / img.naturalHeight);
+      img.style.width = Math.round(img.naturalWidth * k) + 'px';
+      img.style.height = 'auto';
+    }
+    window.addEventListener('resize', function(){ if(box && !box.hidden) fit(); });
+    function show(i){
+      cur = (i + links.length) % links.length;
+      var a = links[cur], fig = a.parentNode;
+      while(fig && fig.nodeName !== 'FIGURE'){ fig = fig.parentNode; }
+      var cap = fig ? fig.querySelector('figcaption') : null;
+      var href = a.getAttribute('href');
+      var text = cap ? cap.textContent.replace(/\s+/g, ' ').trim() : '';
+      img.src = href;
+      img.alt = text;
+      capEl.textContent = text;
+      idxEl.textContent = (cur + 1) + ' / ' + links.length;
+      rawEl.href = href;
+      box.classList.toggle('single', links.length < 2);
+      if(box.hidden){
+        box.hidden = false;
+        void box.offsetWidth;   // 先落一次版，否则透明过渡不触发
+      }
+      box.classList.add('on');
+      document.body.classList.add('figbox-open');
+    }
+    function close(){
+      box.classList.remove('on');
+      document.body.classList.remove('figbox-open');
+      var h = box;
+      setTimeout(function(){ if(!h.classList.contains('on')) h.hidden = true; }, 200);
+    }
+    function step(d){ show(cur + d); }
+    links.forEach(function(a, i){
+      a.addEventListener('click', function(e){
+        // 按住 ⌘/Ctrl/Shift 点时仍走原链接，方便要原图另存的人
+        if(e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+        e.preventDefault();
+        if(!box) build();
+        show(i);
+      });
+    });
+  })();
   // 自检清单：点方框打勾，再点取消
   [].slice.call(document.querySelectorAll('.ck-box')).forEach(function(b){
     b.addEventListener('click', function(){
