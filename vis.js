@@ -9,6 +9,10 @@
   var NS = 'http://www.w3.org/2000/svg';
   var cx = 540, cy = 540;
   var current = '坎', currentShan = '';
+  var curView = 'desk', activeTask = 'desk';
+  var deskAvail = {};
+  var focusDesk = function(){};
+  var openFind = function(){}, closeFind = function(){};
   var guaByName = {}, shanByName = {};
   data.guas.forEach(function(g){ guaByName[g.g] = g; });
   data.shans.forEach(function(s){ shanByName[s.name] = s; });
@@ -166,8 +170,36 @@
     centerText(root, guaByName[focusGua] || guaByName[current], hint);
   }
 
+  function updateNow(){
+    var n = document.getElementById('ncNow');
+    if(!n) return;
+    var g = guaByName[current];
+    n.textContent = current + '卦 · ' + g.shanList.join('')
+      + (currentShan ? ' · 当前 ' + currentShan + '山' : '')
+      + '\u3000点开全盘认方位';
+  }
+  function compassHint(){
+    return curView === 'steps' ? '点卦走卦 · 点山走山' : '点卦或点山，送进断事台';
+  }
+  function compassPick(it){
+    if(curView === 'steps'){
+      if(it.shan) setRoute('shan', it.shan);
+      else setRoute('gua', it.gua);
+      return;
+    }
+    var n = it.shan || '';
+    if(!n){
+      var g = guaByName[it.gua];
+      for(var i = 0; i < g.shanList.length; i++){
+        if(deskAvail[g.shanList[i]]){ n = g.shanList[i]; break; }
+      }
+    }
+    if(it.shan) pickShan(it.shan); else pickGua(it.gua);
+    if(n) focusDesk(n);
+  }
   function draw(){
-    drawInto(svg, null, current, currentShan);
+    drawInto(svg, {pick: compassPick}, current, currentShan, compassHint());
+    updateNow();
   }
 
   function renderPanel(shanName){
@@ -227,7 +259,7 @@
   }
 
   cards.forEach(function(c){
-    c.addEventListener('click', function(){ pickGua(c.getAttribute('data-gua-card')); });
+    c.addEventListener('click', function(){ compassPick({gua: c.getAttribute('data-gua-card')}); });
   });
   draw(); renderPanel(); syncCards();
 
@@ -242,7 +274,6 @@
   var printHead = document.getElementById('printHead');
   var printLayerBtn = document.getElementById('printLayer');
   var printAllBtn = document.getElementById('printAll');
-  var overviewSvg = document.getElementById('overviewCompass');
   var ovTitle = document.getElementById('ovTitle');
   var ovDesc = document.getElementById('ovDesc');
   var ovPicker = document.getElementById('ovPicker');
@@ -299,21 +330,16 @@
     }, 'shan-' + sname);
   }
   function renderOverview(){
-    if(!overviewSvg) return;
-    var fg = route === 'gua' ? routeKey : (route === 'shan' ? shanByName[routeKey].gua : current);
-    var fs = route === 'shan' ? routeKey : '';
-    drawInto(overviewSvg, {
-      pick: function(it){
-        if(it.shan) setRoute('shan', it.shan);
-        else setRoute('gua', it.gua);
-      }
-    }, fg, fs, '点卦走卦 · 点山走山');
+    // 全站只画一个盘：路线变化时把 current / currentShan 同步过去，重画唯一罗盘。
+    if(route === 'gua'){ current = routeKey; currentShan = ''; }
+    else if(route === 'shan'){ current = shanByName[routeKey].gua; currentShan = routeKey; }
+    draw(); renderPanel(currentShan || ''); syncCards();
   }
   function renderPicker(){
     if(!ovPicker) return;
     if(route === 'all'){
       ovPicker.innerHTML = '<div class="ov-pick-t">三条路</div>'
-        + '<p class="ov-pick-note">点上方盘里的卦或山，或点下面的清单，进入单独的剥茧。</p>'
+        + '<p class="ov-pick-note">点下面的卦或山，进入单独的剥茧；想认方位，用「在十圈全盘上定位」。</p>'
         + '<div class="ov-gua-list">' + data.guas.map(function(g){
             return '<button type="button" class="ov-gua' + (studied(g) ? ' has' : ' no') + '" data-o-gua="' + g.g + '"'
               + (studied(g) ? '' : ' disabled title="暂未开讲"') + ' style="--gc:' + g.color + '">'
@@ -361,7 +387,7 @@
     if(ovDesc) ovDesc.textContent = r === 'gua'
       ? '从这一卦的体，剥到所统三山的象、砂水与技法。'
       : r === 'shan' ? '从这一山的定位，剥到类象、砂水、兼山、对宫、飘转与深挖。'
-      : '点盘上的卦，走卦的剥茧；点盘上的山，走山的剥茧。六卦已讲山可直接进入。';
+      : '九层通览按学习顺序走一遍；也可按卦、按山收窄。想回盘上认方位，用「在十圈全盘上定位」。';
     renderOverview(); renderPicker(); buildStage(); syncTurn(); renderRail(); applyState();
     var ov = document.getElementById('peelOverview');
     if(ov) ov.scrollIntoView({block:'start', behavior:'smooth'});
@@ -445,7 +471,13 @@
     board.classList.toggle('print-all', !!all);
     applyState();
   }
+  function syncTask(){
+    [].slice.call(document.querySelectorAll('[data-task]')).forEach(function(b){
+      b.classList.toggle('on', b.getAttribute('data-task') === activeTask);
+    });
+  }
   function setView(name){
+    curView = name;
     var stepPane = document.getElementById('stepsView');
     var wasOff = !stepPane || !stepPane.classList.contains('is-on');
     views.forEach(function(v){ v.classList.toggle('is-on', v.getAttribute('data-view') === name); });
@@ -458,9 +490,13 @@
       applyState();
       if(board) board.scrollIntoView({block:'start', behavior:'smooth'});
     }
+    draw();
   }
   viewBtns.forEach(function(b){
-    b.addEventListener('click', function(){ setView(b.getAttribute('data-view-btn')); });
+    b.addEventListener('click', function(){
+      var n = b.getAttribute('data-view-btn');
+      activeTask = n; syncTask(); setView(n);
+    });
   });
   var routesEl = document.getElementById('peelRoutes');
   if(routesEl) routesEl.addEventListener('click', function(e){
@@ -526,5 +562,472 @@
     buildStage(); syncTurn(); renderRail(); applyState();
     renderOverview(); renderPicker();
   }
+
+  // ---------- 断事台：一山一屏，按断事动线归拢 ----------
+  var deskPick = document.getElementById('deskPick');
+  var deskMain = document.getElementById('deskMain');
+  var deskList = data.desk || [];
+  if(deskPick && deskMain && deskList.length){
+    var deskBy = {};
+    deskList.forEach(function(d){ deskBy[d.n] = d; deskAvail[d.n] = true; });
+    var deskCur = '';
+
+    function blocksHTML(bs){
+      return (bs || []).map(function(b){
+        if(b.k === 'p') return '<p>' + b.h + '</p>';
+        if(b.k === 'h') return '<h5>' + b.t + '</h5>';
+        if(b.k === 'ul') return '<ul>' + b.i.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ul>';
+        if(b.k === 'ol') return '<ol>' + b.i.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ol>';
+        if(b.k === 'q'){
+          var bare = b.i.map(function(x){ return x.replace(/<[^>]+>/g, ''); });
+          var isVerse = bare.length > 1 && bare.every(function(x){ return x.length <= 30; });
+          if(isVerse){
+            return '<div class="dk-verse">' + b.i.map(function(x){ return '<span>' + x + '</span>'; }).join('') + '</div>';
+          }
+          return '<div class="dk-quote">' + b.i.join('<br>') + '</div>';
+        }
+        if(b.k === 't'){
+          return '<div class="dk-tbl"><table><thead><tr>'
+            + b.h.map(function(c){ return '<th>' + c + '</th>'; }).join('')
+            + '</tr></thead><tbody>'
+            + b.r.map(function(r){
+                return '<tr>' + r.map(function(c){ return '<td>' + c + '</td>'; }).join('') + '</tr>';
+              }).join('')
+            + '</tbody></table></div>';
+        }
+        return '';
+      }).join('');
+    }
+    function card(no, title, body, cls){
+      if(!body) return '';
+      return '<section class="dk-card' + (cls ? ' ' + cls : '') + '">'
+        + '<header><span class="dk-no">' + no + '</span><h3>' + title + '</h3></header>'
+        + '<div class="dk-body">' + body + '</div></section>';
+    }
+    function flowCard(d, kind){
+      var o = kind === 'w' ? d.w : d.s;
+      var name = kind === 'w' ? '见水' : '见砂';
+      var body = '';
+      if(o.v && o.v.length){
+        body += '<div class="dk-verse">' + o.v.map(function(x){ return '<span>' + x + '</span>'; }).join('') + '</div>';
+      }
+      if(o.t && o.t.length){
+        body += o.t.map(function(x){ return '<p>' + x + '</p>'; }).join('');
+      }
+      return {t: name + ' · 出什么人、出什么事', b: body, c: 'dk-flow dk-' + kind};
+    }
+    // 六维：客户开口给的是维度（身体/性格/六亲/财/婚/形煞），不是章节。
+    // 一行一维：本山应什么 → 见砂 → 见水 → 先问这一句。
+    function dimCard(d){
+      if(!d.dm || !d.dm.length) return {t: '', b: '', c: ''};
+      var rows = d.dm.map(function(x){
+        return '<tr><th scope="row"><b>' + x.k + '</b>'
+          + (x.b ? '<span>' + x.b + '</span>' : '') + '</th>'
+          + '<td data-l="见砂" class="dk-ds">' + x.s + '</td>'
+          + '<td data-l="见水" class="dk-dw">' + x.w + '</td>'
+          + '<td data-l="先问" class="dk-dq">' + x.q + '</td></tr>';
+      }).join('');
+      var body = '<p class="dk-dimnote">客户开口先给的是「哪一维」，不是「哪一节」——'
+        + '先按维度定方向，再往下看见水、见砂的原文核细节。'
+        + '写作「—」的格子，是这一课没有按砂水单列。</p>'
+        + '<div class="dk-tbl dk-dims"><table><thead><tr>'
+        + '<th>维度 · 本山应什么</th><th class="dk-ds">见砂</th>'
+        + '<th class="dk-dw">见水</th><th>先问这一句</th>'
+        + '</tr></thead><tbody>' + rows + '</tbody></table></div>';
+      return {t: '六维 · 客户哪句话，落到哪一维', b: body, c: 'dk-span2 dk-dimcard'};
+    }
+
+    function pickHTML(){
+      var order = [], byGua = {};
+      deskList.forEach(function(d){
+        if(!byGua[d.g]){ byGua[d.g] = []; order.push(d.g); }
+        byGua[d.g].push(d);
+      });
+      return '<div class="dk-qbox">'
+        + '<input type="search" id="deskQ" class="dk-q" autocomplete="off" '
+        + 'placeholder="搜症状 · 六亲 · 身体" aria-label="按关键词找山">'
+        + '<span class="dk-qhint" id="deskQhint"></span></div>'
+        + order.map(function(g){
+        var items = byGua[g].map(function(d){
+          return '<button type="button" class="dk-sh" data-desk-shan="' + d.n + '">'
+            + '<b>' + d.n + '</b><span>' + d.img + '</span></button>';
+        }).join('');
+        return '<div class="dk-group">'
+          + '<span class="dk-gua">' + g + '卦　' + byGua[g].map(function(d){ return d.n; }).join(' · ') + '</span>'
+          + '<div class="dk-shlist">' + items + '</div></div>';
+      }).join('');
+    }
+
+    function renderDesk(name){
+      var d = deskBy[name];
+      if(!d) return;
+      deskCur = name;
+      [].forEach.call(deskPick.querySelectorAll('[data-desk-shan]'), function(b){
+        var on = b.getAttribute('data-desk-shan') === name;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      var links = '';
+      if(d.lk.er) links += '<a href="' + d.lk.er + '">正文全篇</a>';
+      if(d.lk.jw) links += '<a href="' + d.lk.jw + '">经文对读</a>';
+      if(d.lk.liu) links += '<a href="' + d.lk.liu + '">技法页</a>';
+
+      var head = '<div class="dk-head" style="--gc:' + d.c + '">'
+        + '<div class="dk-hmain"><span class="dk-hgua">' + d.g + '卦 · ' + d.sy + '</span>'
+        + '<h2>' + d.n + '山<span class="dk-himg">' + d.img + '</span></h2>'
+        + '<p class="dk-hmeta">节气 ' + d.jq + '</p></div>'
+        + '<div class="dk-hlinks">' + links + '</div></div>';
+
+      var facts = d.f.map(function(r){
+        return '<div class="dk-f"><span>' + r[0] + '</span><b>' + r[1] + '</b></div>';
+      }).join('');
+      var body1 = (d.cue ? '<p class="dk-cue">' + d.cue + '</p>' : '')
+        + '<div class="dk-facts">' + facts + '</div>'
+        + (d.imgD ? '<p class="dk-imgd">' + d.imgD + '</p>' : '');
+
+      var body4 = '';
+      if(d.xs.length) body4 += '<div class="dk-sub"><h4>形煞与叠加</h4>' + blocksHTML(d.xs) + '</div>';
+      if(d.jian.b.length){
+        body4 += '<div class="dk-sub"><h4>兼山 · ' + (d.jian.head || '') + '</h4>' + blocksHTML(d.jian.b) + '</div>';
+      }
+      if(d.dui.b.length){
+        body4 += '<div class="dk-sub"><h4>对宫 · ' + (d.dui.head || '') + '</h4>' + blocksHTML(d.dui.b) + '</div>';
+      }
+
+      var body5 = '';
+      if(d.fa.length) body5 += '<div class="dk-sub"><h4>技法与布局</h4>' + blocksHTML(d.fa) + '</div>';
+      if(d.pz.b.length){
+        body5 += '<div class="dk-sub"><h4>飘转 · ' + (d.pz.head || '') + '</h4>' + blocksHTML(d.pz.b) + '</div>';
+      }
+      if(d.sw.b.length){
+        body5 += '<div class="dk-sub"><h4>深挖 · ' + (d.sw.head || '') + '</h4>' + blocksHTML(d.sw.b) + '</div>';
+      }
+
+      var warn = d.err.b.length
+        ? '<div class="dk-warn"><span>最容易用错</span>' + blocksHTML(d.err.b) + '</div>' : '';
+
+      var ck = '';
+      if(d.ck.length){
+        ck = '<div class="dk-tbl dk-ck"><table><thead><tr>'
+          + '<th class="dk-ckb" aria-label="核对"></th>'
+          + '<th>见到</th><th>先断</th><th>再问客户</th></tr></thead><tbody>'
+          + d.ck.map(function(r){
+              return '<tr><td class="dk-ckb"><input type="checkbox" aria-label="核对过"></td>'
+                + r.map(function(c){ return '<td>' + c + '</td>'; }).join('') + '</tr>';
+            }).join('')
+          + '</tbody></table></div>'
+          + '<p class="dk-ckhint">逐条问过去，对上了再往兼山、对宫、飘转上追；对不上就换山，不要硬套。</p>';
+      } else {
+        ck = '<p class="dk-ckhint">这一山没有单列的自查表，核对时以「叠加与边界」的形煞组合、兼山表、对宫表为准：'
+          + '先看家里有没有这个组合，有就顺着后果问下去，没有就换山。</p>';
+      }
+
+      var blocks = [
+        dimCard(d),
+        {t: '这一山的取象', b: body1, c: 'dk-span2'},
+        flowCard(d, 'w'),
+        flowCard(d, 's'),
+        {t: '叠加与边界', b: body4, c: 'dk-span2'},
+        {t: '怎么调', b: body5, c: 'dk-span2'},
+        {t: '问诊清单 · 拿这些话去问', b: ck, c: 'dk-span2'}
+      ].filter(function(x){ return x.b; });
+
+      deskMain.innerHTML = head
+        + '<div class="dk-grid">'
+        + blocks.map(function(x, i){
+            return card(i < 9 ? '0' + (i + 1) : String(i + 1), x.t, x.b, x.c);
+          }).join('')
+        + warn
+        + '</div>';
+    }
+
+    focusDesk = function(n){
+      if(!deskBy[n]) return;
+      renderDesk(n);
+      setView('desk');
+      var dv = document.getElementById('deskView');
+      if(dv) dv.scrollIntoView({block:'start', behavior:'smooth'});
+    };
+
+    deskPick.innerHTML = pickHTML();
+    deskPick.addEventListener('click', function(e){
+      var b = e.target.closest ? e.target.closest('[data-desk-shan]') : null;
+      if(b) renderDesk(b.getAttribute('data-desk-shan'));
+    });
+
+    // 从人反查山的最小入口：关键词在十八山的类象、砂水、自查清单里全文找。
+    // 完整的「症状 → 山」映射还没写，这一步只保证找得到、不靠记篇目。
+    var qEl = document.getElementById('deskQ');
+    var qHint = document.getElementById('deskQhint');
+    function haystack(d){
+      if(d.__hay) return d.__hay;
+      var t = [d.n + '山', d.g + '卦', d.sy, d.img, d.imgD, d.cue];
+      (d.dm || []).forEach(function(x){ t.push(x.k, x.b, x.s, x.w, x.q); });
+      (d.f || []).forEach(function(r){ t.push(r[0], r[1]); });
+      [d.w, d.s].forEach(function(o){
+        (o.v || []).forEach(function(x){ t.push(x); });
+        (o.t || []).forEach(function(x){ t.push(x); });
+      });
+      (d.ck || []).forEach(function(r){ t.push(r.join(' ')); });
+      [d.xs, d.fa, d.jian.b, d.dui.b, d.pz.b, d.sw.b, d.err.b].forEach(function(bs){
+        (bs || []).forEach(function(b){
+          if(b.h) t.push(b.h);
+          if(b.t) t.push(b.t);
+          if(b.i) t.push(b.i.join(' '));
+          if(b.r) b.r.forEach(function(r){ t.push(r.join(' ')); });
+        });
+      });
+      d.__hay = t.join(' ').replace(/<[^>]+>/g, '').replace(/\s+/g, '').toLowerCase();
+      return d.__hay;
+    }
+    function applyQ(){
+      var q = ((qEl && qEl.value) || '').trim().replace(/\s+/g, '').toLowerCase();
+      var hit = 0, first = '';
+      deskList.forEach(function(d){
+        var b = deskPick.querySelector('[data-desk-shan="' + d.n + '"]');
+        var ok = !q || haystack(d).indexOf(q) >= 0;
+        if(b) b.style.display = ok ? '' : 'none';
+        if(ok){ hit++; if(!first) first = d.n; }
+      });
+      [].forEach.call(deskPick.querySelectorAll('.dk-group'), function(g){
+        var vis = 0;
+        [].forEach.call(g.querySelectorAll('[data-desk-shan]'), function(b){
+          if(b.style.display !== 'none') vis++;
+        });
+        g.style.display = vis ? '' : 'none';
+      });
+      if(qHint) qHint.textContent = q ? ('命中 ' + hit + ' 座') : '';
+      if(q && first && (!deskCur || haystack(deskBy[deskCur]).indexOf(q) < 0)){
+        renderDesk(first);
+      }
+    }
+    if(qEl) qEl.addEventListener('input', applyQ);
+
+    // 找山面板：作用域（全盘 / 一卦）× 维度 两级控制，两级就地展开。
+    // L2「一山六维全文」与断事台 01 是同一张表，已删；点山直接送进主视图。
+    var dimTabs = document.getElementById('dimTabs');
+    var dimBody = document.getElementById('dimMatrix');
+    var dimCrumb = document.getElementById('dimCrumb');
+    var dimQuick = document.getElementById('dimQuick');
+    if(dimTabs && dimBody && dimCrumb && dimQuick){
+      var DIM_ORDER = ['身体', '性格', '六亲', '事业财运', '婚姻', '形煞'];
+      var DS = { g: '', k: '身体' };   // g 卦 / k 维度（'' ＝ 全部六维）
+      var guaDimData = data.guadim || {};
+
+      function gInfo(n){ return guaByName[n] || null; }
+      function shansOf(g){
+        var out = [];
+        deskList.forEach(function(d){ if(d.g === g) out.push(d); });
+        return out;
+      }
+      function dimOf(d, k){
+        var hit = null;
+        (d.dm || []).forEach(function(x){ if(x.k === k) hit = x; });
+        return hit || {k: k, b: '—', s: '—', w: '—', q: '—'};
+      }
+      function crumb(){
+        var h = '<button type="button" data-scope="all"' + (DS.g ? '' : ' class="on"') + '>全盘 · 八卦</button>';
+        if(DS.g) h += '<i>›</i><button type="button" data-scope="gua" class="on">' + DS.g + '卦 · 三山</button>';
+        dimCrumb.innerHTML = h;
+      }
+      function quick(){
+        var h = '<span class="sq-lab">直达</span>';
+        data.guas.forEach(function(g){
+          var ok = !!g.studied;
+          h += '<button type="button" data-qg="' + g.g + '"' + (ok ? '' : ' disabled')
+             + (DS.g === g.g ? ' class="on"' : '') + '>' + g.g
+             + (ok ? '' : '<small>未讲</small>') + '</button>';
+        });
+        if(DS.g){
+          h += '<span class="sq-sep"></span><span class="sq-lab">' + DS.g + '卦三山 · 点开看全屏</span>';
+          shansOf(DS.g).forEach(function(d){
+            h += '<button type="button" data-qs="' + d.n + '">' + d.n + '</button>';
+          });
+        }
+        dimQuick.innerHTML = h;
+      }
+      function tabs(){
+        var h = '<button type="button" role="tab" data-dim=""' + (DS.k === '' ? ' class="on" aria-selected="true"' : ' aria-selected="false"') + '>全部六维</button>';
+        DIM_ORDER.forEach(function(k){
+          h += '<button type="button" role="tab" data-dim="' + k + '"'
+             + (DS.k === k ? ' class="on" aria-selected="true"' : ' aria-selected="false"') + '>' + k + '</button>';
+        });
+        dimTabs.innerHTML = h;
+      }
+      function chipRow(g, k){
+        var out = [];
+        shansOf(g).forEach(function(d){
+          var x = dimOf(d, k);
+          var n = (x.s !== '—' ? 1 : 0) + (x.w !== '—' ? 1 : 0);
+          out.push('<button type="button" data-ds="' + d.n + '" title="'
+            + esc(x.q) + '">' + d.n + '<i>' + n + '</i></button>');
+        });
+        return '<div class="dm-chips">' + out.join('') + '</div>';
+      }
+      function matrix(){
+        var h = '<div class="dm-grid-wrap"><table class="dm-grid"><thead><tr><th>卦 · 三山</th>';
+        DIM_ORDER.forEach(function(k){
+          h += '<th data-dk="' + k + '"' + (DS.k === k ? ' class="is-focus"' : '') + '>' + k + '</th>';
+        });
+        h += '</tr></thead><tbody>';
+        data.guas.forEach(function(g){
+          var gd = guaDimData[g.g];
+          if(!g.studied || !gd){
+            h += '<tr class="is-pending"><th><span>' + g.g + '卦</span><small>'
+              + g.shanList.join('') + '</small></th><td colspan="6">暂未开讲</td></tr>';
+            return;
+          }
+          h += '<tr' + (DS.g === g.g ? ' class="is-cur"' : '') + '><th>'
+             + '<button type="button" data-dg="' + g.g + '"><b>' + g.g + '卦</b><small>'
+             + g.shanList.join(' · ') + '</small></button></th>';
+          DIM_ORDER.forEach(function(k, i){
+            var t = gd.d[i];
+            h += '<td data-dk="' + k + '"'
+               + (DS.k === k ? ' class="is-focus"' : (DS.k ? ' class="is-muted"' : '')) + '>'
+               + '<p>' + esc(t) + '</p>' + (t !== '—' ? chipRow(g.g, k) : '') + '</td>';
+          });
+          h += '</tr>';
+        });
+        h += '</tbody></table></div>';
+        h += '<p class="dm-foot">格子里是这一卦整体管什么；下面是同卦三山在这一维有话说的山，小数字是按砂水分列的条数。'
+           + '点卦名收窄到一卦看三山并排，点山名直接送进下面断事台那一屏。'
+           + '「—」＝卦体论断没有单列这一维，往下看三山。</p>';
+        return h;
+      }
+      function guaView(){
+        var g = gInfo(DS.g), gd = guaDimData[DS.g];
+        var h = '<div class="gua-head" style="--gc:' + g.color + '">'
+          + '<div class="gh-main"><span class="gh-badge">' + DS.g + '</span><div><h3>'
+          + DS.g + '卦 · ' + g.xiang + g.de + '</h3><p>' + g.hxLabel + ' · ' + g.houFang
+          + ' · ' + g.wuXing + ' · 三山 ' + g.shanList.join(' · ') + '</p></div></div>'
+          + '<p class="gh-lead">' + esc(gd.lead) + '</p></div>';
+        h += '<div class="gua-flow"><div class="gf-col gf-w"><span>卦体见水</span><p>' + esc(gd.w) + '</p></div>'
+          + '<div class="gf-col gf-s"><span>卦体见砂</span><p>' + esc(gd.s) + '</p></div></div>';
+        h += '<div class="gua-dims">';
+        DIM_ORDER.forEach(function(k, i){
+          h += '<button type="button" class="gd' + (DS.k === k ? ' on' : '') + '" data-dk="' + k + '">'
+             + '<span>' + k + '</span><p>' + esc(gd.d[i] === '—' ? '卦体未单列 · 看下面三山' : gd.d[i]) + '</p></button>';
+        });
+        h += '</div>';
+        h += '<h4 class="cmp-title">' + (DS.k ? esc(DS.k) + ' · 同卦三山并排' : '同卦三山 · 六维先问') + '</h4>';
+        h += '<div class="shan-cmp">';
+        shansOf(DS.g).forEach(function(d){
+          h += '<section class="sc-col" style="--gc:' + g.color + '">'
+             + '<header><button type="button" data-ds="' + d.n + '"><b>' + d.n + '</b><span>'
+             + d.img + '</span></button><button type="button" class="sc-open" data-open="'
+             + d.n + '">看全屏 ↗</button></header>';
+          if(DS.k){
+            var x = dimOf(d, DS.k);
+            h += '<div class="sc-body"><p class="sc-b">' + esc(x.b) + '</p>'
+              + '<div class="sc-row s"><span>见砂</span><p>' + esc(x.s) + '</p></div>'
+              + '<div class="sc-row w"><span>见水</span><p>' + esc(x.w) + '</p></div>'
+              + '<div class="sc-row q"><span>先问</span><p>' + esc(x.q) + '</p></div></div>';
+          } else {
+            h += '<div class="sc-body">';
+            (d.dm || []).forEach(function(x){
+              h += '<div class="sc-mini"><b>' + x.k + '</b><p>' + esc(x.q) + '</p></div>';
+            });
+            h += '</div>';
+          }
+          h += '</section>';
+        });
+        h += '</div>';
+        h += '<p class="dm-foot">点山名或「看全屏」，上面这张图会收起，断事台切到那一山。'
+           + '想接着横比，再点一次「找山」展开即可。</p>';
+        return h;
+      }
+      function renderDim(){
+        crumb(); quick(); tabs();
+        dimBody.innerHTML = DS.g ? guaView() : matrix();
+      }
+      openFind = function(){
+        setPanel(fpBody, fpToggle, true, '展开八卦六维图 ▾', '收起八卦六维图 ▴');
+        activeTask = 'find'; syncTask();
+        renderDim();
+        var fp = document.getElementById('findPanel');
+        if(fp) fp.scrollIntoView({block:'start', behavior:'smooth'});
+      };
+      closeFind = function(){
+        setPanel(fpBody, fpToggle, false, '展开八卦六维图 ▾', '收起八卦六维图 ▴');
+        if(activeTask === 'find'){ activeTask = 'desk'; syncTask(); }
+      };
+      dimCrumb.addEventListener('click', function(e){
+        var b = e.target.closest ? e.target.closest('[data-scope]') : null;
+        if(b && b.getAttribute('data-scope') === 'all'){ DS.g = ''; renderDim(); }
+      });
+      dimQuick.addEventListener('click', function(e){
+        var b = e.target.closest ? e.target.closest('[data-qg],[data-qs]') : null;
+        if(!b) return;
+        if(b.hasAttribute('data-qg')){ DS.g = b.getAttribute('data-qg'); renderDim(); }
+        else { focusDesk(b.getAttribute('data-qs')); closeFind(); }
+      });
+      dimTabs.addEventListener('click', function(e){
+        var b = e.target.closest ? e.target.closest('[data-dim]') : null;
+        if(!b) return;
+        DS.k = b.getAttribute('data-dim');
+        renderDim();
+      });
+      dimBody.addEventListener('click', function(e){
+        var t = e.target;
+        var op = t.closest ? t.closest('[data-open]') : null;
+        if(op){ focusDesk(op.getAttribute('data-open')); closeFind(); return; }
+        var ds = t.closest ? t.closest('[data-ds]') : null;
+        if(ds){ focusDesk(ds.getAttribute('data-ds')); closeFind(); return; }
+        var dg = t.closest ? t.closest('[data-dg]') : null;
+        if(dg){ DS.g = dg.getAttribute('data-dg'); renderDim(); return; }
+        var dk2 = t.closest ? t.closest('[data-dk]') : null;
+        if(dk2){ DS.k = dk2.getAttribute('data-dk'); renderDim(); return; }
+      });
+      renderDim();
+    }
+
+    renderDesk(deskBy[currentShan] ? currentShan : deskList[0].n);
+  }
+
+  // ---- 常驻盘 / 找山面板的折叠，与任务入口条 ----
+  function setPanel(body, btn, open, openText, closeText){
+    if(body) body.hidden = !open;
+    if(btn){
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.textContent = open ? closeText : openText;
+    }
+  }
+  var ncBody = document.getElementById('ncBody');
+  var ncToggle = document.getElementById('ncToggle');
+  var fpBody = document.getElementById('fpBody');
+  var fpToggle = document.getElementById('fpToggle');
+  function openCompass(){
+    setPanel(ncBody, ncToggle, true, '展开十圈罗盘 ▾', '收起十圈罗盘 ▴');
+    draw(); renderPanel(currentShan || ''); syncCards();
+    var n = document.getElementById('navCompass');
+    if(n) n.scrollIntoView({block:'start', behavior:'smooth'});
+  }
+  function closeCompass(){
+    setPanel(ncBody, ncToggle, false, '展开十圈罗盘 ▾', '收起十圈罗盘 ▴');
+  }
+  if(ncToggle) ncToggle.addEventListener('click', function(){
+    if(ncBody && !ncBody.hidden) closeCompass(); else openCompass();
+  });
+  var ncClose = document.getElementById('ncClose');
+  if(ncClose) ncClose.addEventListener('click', function(){ closeCompass(); });
+  if(fpToggle) fpToggle.addEventListener('click', function(){
+    if(fpBody && !fpBody.hidden) closeFind(); else openFind();
+  });
+  var ovBtn = document.getElementById('ovCompassBtn');
+  if(ovBtn) ovBtn.addEventListener('click', function(){ openCompass(); });
+  [].slice.call(document.querySelectorAll('[data-task]')).forEach(function(b){
+    b.addEventListener('click', function(){
+      var t = b.getAttribute('data-task');
+      if(t === 'compass'){ activeTask = 'compass'; syncTask(); openCompass(); }
+      else if(t === 'steps'){ activeTask = 'steps'; syncTask(); setView('steps'); }
+      else if(t === 'desk'){
+        activeTask = 'desk'; syncTask(); closeFind(); setView('desk');
+        var dv = document.getElementById('deskView');
+        if(dv) dv.scrollIntoView({block:'start', behavior:'smooth'});
+      }
+      else if(t === 'find'){ activeTask = 'find'; syncTask(); setView('desk'); openFind(); }
+    });
+  });
+  syncTask();
 })();
 
