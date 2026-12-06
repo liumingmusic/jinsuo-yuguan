@@ -14,7 +14,7 @@ build.py — 把根目录六条线下的 Markdown 渲染成静态站点（本地
   python3 _工具/build.py --serve     # 构建后起本地服务（默认不用，双击也能看）
 """
 
-import os, re, sys, json, math, shutil, html, glob, time, hashlib
+import os, re, sys, json, math, shutil, html, glob, time, hashlib, datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC_DIR = ROOT  # 六条线平铺在根目录；目录名见 SECTIONS，collect_pages 按名取子目录
@@ -28,7 +28,7 @@ MIND_SECTION = "Ⅳ-导图线"
 # Ⅴ 经文线的「线名」：经文页从 Ⅴ-经文线/ 来，同样是根目录里独立的线文件夹。
 # 它是全站经文的专页——一卦一页，每篇两栏并排对读。
 JINGWEN_SECTION = "Ⅴ-经文线"
-# Ⅶ 可视化线：不是第六份讲义，而是一张可交互的八卦罗盘。
+# Ⅶ 可视化线：同一份材料的四种看法（认盘 / 通读 / 断事 / 找山）。断事台为主视图，十圈罗盘常驻折叠，四个 tab 压成两个。
 # 先后天八卦切换、洛书/先天数、阴阳、方位、象意、二十四山、节气与卦爻辞，
 # 集中在一页里查阅；站内入口从各页 slug 派生，正文仍只在原线里。
 VIS_SECTION = "Ⅶ-可视化线"
@@ -60,7 +60,7 @@ SECTIONS = [
     (MIND_SECTION, "Ⅳ", "导图线", "骨架 · 脉络 · 一卦一图", "#3f6b7a"),
     (JINGWEN_SECTION, "Ⅴ", "经文线", "我的经文 · 老师经文", "#5c4a72"),
     ("Ⅵ-技法线", "Ⅵ", "技法线", "兼山 · 对宫 · 飘转 · 深挖", "#8d5b34"),
-    (VIS_SECTION, "Ⅶ", "可视化线", "先天后天 · 一卦全象", "#4a6b8a"),
+    (VIS_SECTION, "Ⅶ", "可视化线", "断事为主 · 罗盘常驻", "#4a6b8a"),
     ("附录", "附", "附录", "技法 · 术语 · 速查", "#5a6068"),
 ]
 
@@ -533,6 +533,10 @@ VIS_JS = r"""
   var NS = 'http://www.w3.org/2000/svg';
   var cx = 540, cy = 540;
   var current = '坎', currentShan = '';
+  var curView = 'desk', activeTask = 'desk';
+  var deskAvail = {};
+  var focusDesk = function(){};
+  var openFind = function(){}, closeFind = function(){};
   var guaByName = {}, shanByName = {};
   data.guas.forEach(function(g){ guaByName[g.g] = g; });
   data.shans.forEach(function(s){ shanByName[s.name] = s; });
@@ -690,8 +694,36 @@ VIS_JS = r"""
     centerText(root, guaByName[focusGua] || guaByName[current], hint);
   }
 
+  function updateNow(){
+    var n = document.getElementById('ncNow');
+    if(!n) return;
+    var g = guaByName[current];
+    n.textContent = current + '卦 · ' + g.shanList.join('')
+      + (currentShan ? ' · 当前 ' + currentShan + '山' : '')
+      + '\u3000点开全盘认方位';
+  }
+  function compassHint(){
+    return curView === 'steps' ? '点卦走卦 · 点山走山' : '点卦或点山，送进断事台';
+  }
+  function compassPick(it){
+    if(curView === 'steps'){
+      if(it.shan) setRoute('shan', it.shan);
+      else setRoute('gua', it.gua);
+      return;
+    }
+    var n = it.shan || '';
+    if(!n){
+      var g = guaByName[it.gua];
+      for(var i = 0; i < g.shanList.length; i++){
+        if(deskAvail[g.shanList[i]]){ n = g.shanList[i]; break; }
+      }
+    }
+    if(it.shan) pickShan(it.shan); else pickGua(it.gua);
+    if(n) focusDesk(n);
+  }
   function draw(){
-    drawInto(svg, null, current, currentShan);
+    drawInto(svg, {pick: compassPick}, current, currentShan, compassHint());
+    updateNow();
   }
 
   function renderPanel(shanName){
@@ -751,7 +783,7 @@ VIS_JS = r"""
   }
 
   cards.forEach(function(c){
-    c.addEventListener('click', function(){ pickGua(c.getAttribute('data-gua-card')); });
+    c.addEventListener('click', function(){ compassPick({gua: c.getAttribute('data-gua-card')}); });
   });
   draw(); renderPanel(); syncCards();
 
@@ -766,7 +798,6 @@ VIS_JS = r"""
   var printHead = document.getElementById('printHead');
   var printLayerBtn = document.getElementById('printLayer');
   var printAllBtn = document.getElementById('printAll');
-  var overviewSvg = document.getElementById('overviewCompass');
   var ovTitle = document.getElementById('ovTitle');
   var ovDesc = document.getElementById('ovDesc');
   var ovPicker = document.getElementById('ovPicker');
@@ -823,21 +854,16 @@ VIS_JS = r"""
     }, 'shan-' + sname);
   }
   function renderOverview(){
-    if(!overviewSvg) return;
-    var fg = route === 'gua' ? routeKey : (route === 'shan' ? shanByName[routeKey].gua : current);
-    var fs = route === 'shan' ? routeKey : '';
-    drawInto(overviewSvg, {
-      pick: function(it){
-        if(it.shan) setRoute('shan', it.shan);
-        else setRoute('gua', it.gua);
-      }
-    }, fg, fs, '点卦走卦 · 点山走山');
+    // 全站只画一个盘：路线变化时把 current / currentShan 同步过去，重画唯一罗盘。
+    if(route === 'gua'){ current = routeKey; currentShan = ''; }
+    else if(route === 'shan'){ current = shanByName[routeKey].gua; currentShan = routeKey; }
+    draw(); renderPanel(currentShan || ''); syncCards();
   }
   function renderPicker(){
     if(!ovPicker) return;
     if(route === 'all'){
       ovPicker.innerHTML = '<div class="ov-pick-t">三条路</div>'
-        + '<p class="ov-pick-note">点上方盘里的卦或山，或点下面的清单，进入单独的剥茧。</p>'
+        + '<p class="ov-pick-note">点下面的卦或山，进入单独的剥茧；想认方位，用「在十圈全盘上定位」。</p>'
         + '<div class="ov-gua-list">' + data.guas.map(function(g){
             return '<button type="button" class="ov-gua' + (studied(g) ? ' has' : ' no') + '" data-o-gua="' + g.g + '"'
               + (studied(g) ? '' : ' disabled title="暂未开讲"') + ' style="--gc:' + g.color + '">'
@@ -885,7 +911,7 @@ VIS_JS = r"""
     if(ovDesc) ovDesc.textContent = r === 'gua'
       ? '从这一卦的体，剥到所统三山的象、砂水与技法。'
       : r === 'shan' ? '从这一山的定位，剥到类象、砂水、兼山、对宫、飘转与深挖。'
-      : '点盘上的卦，走卦的剥茧；点盘上的山，走山的剥茧。六卦已讲山可直接进入。';
+      : '九层通览按学习顺序走一遍；也可按卦、按山收窄。想回盘上认方位，用「在十圈全盘上定位」。';
     renderOverview(); renderPicker(); buildStage(); syncTurn(); renderRail(); applyState();
     var ov = document.getElementById('peelOverview');
     if(ov) ov.scrollIntoView({block:'start', behavior:'smooth'});
@@ -969,7 +995,13 @@ VIS_JS = r"""
     board.classList.toggle('print-all', !!all);
     applyState();
   }
+  function syncTask(){
+    [].slice.call(document.querySelectorAll('[data-task]')).forEach(function(b){
+      b.classList.toggle('on', b.getAttribute('data-task') === activeTask);
+    });
+  }
   function setView(name){
+    curView = name;
     var stepPane = document.getElementById('stepsView');
     var wasOff = !stepPane || !stepPane.classList.contains('is-on');
     views.forEach(function(v){ v.classList.toggle('is-on', v.getAttribute('data-view') === name); });
@@ -982,9 +1014,13 @@ VIS_JS = r"""
       applyState();
       if(board) board.scrollIntoView({block:'start', behavior:'smooth'});
     }
+    draw();
   }
   viewBtns.forEach(function(b){
-    b.addEventListener('click', function(){ setView(b.getAttribute('data-view-btn')); });
+    b.addEventListener('click', function(){
+      var n = b.getAttribute('data-view-btn');
+      activeTask = n; syncTask(); setView(n);
+    });
   });
   var routesEl = document.getElementById('peelRoutes');
   if(routesEl) routesEl.addEventListener('click', function(e){
@@ -1050,6 +1086,473 @@ VIS_JS = r"""
     buildStage(); syncTurn(); renderRail(); applyState();
     renderOverview(); renderPicker();
   }
+
+  // ---------- 断事台：一山一屏，按断事动线归拢 ----------
+  var deskPick = document.getElementById('deskPick');
+  var deskMain = document.getElementById('deskMain');
+  var deskList = data.desk || [];
+  if(deskPick && deskMain && deskList.length){
+    var deskBy = {};
+    deskList.forEach(function(d){ deskBy[d.n] = d; deskAvail[d.n] = true; });
+    var deskCur = '';
+
+    function blocksHTML(bs){
+      return (bs || []).map(function(b){
+        if(b.k === 'p') return '<p>' + b.h + '</p>';
+        if(b.k === 'h') return '<h5>' + b.t + '</h5>';
+        if(b.k === 'ul') return '<ul>' + b.i.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ul>';
+        if(b.k === 'ol') return '<ol>' + b.i.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ol>';
+        if(b.k === 'q'){
+          var bare = b.i.map(function(x){ return x.replace(/<[^>]+>/g, ''); });
+          var isVerse = bare.length > 1 && bare.every(function(x){ return x.length <= 30; });
+          if(isVerse){
+            return '<div class="dk-verse">' + b.i.map(function(x){ return '<span>' + x + '</span>'; }).join('') + '</div>';
+          }
+          return '<div class="dk-quote">' + b.i.join('<br>') + '</div>';
+        }
+        if(b.k === 't'){
+          return '<div class="dk-tbl"><table><thead><tr>'
+            + b.h.map(function(c){ return '<th>' + c + '</th>'; }).join('')
+            + '</tr></thead><tbody>'
+            + b.r.map(function(r){
+                return '<tr>' + r.map(function(c){ return '<td>' + c + '</td>'; }).join('') + '</tr>';
+              }).join('')
+            + '</tbody></table></div>';
+        }
+        return '';
+      }).join('');
+    }
+    function card(no, title, body, cls){
+      if(!body) return '';
+      return '<section class="dk-card' + (cls ? ' ' + cls : '') + '">'
+        + '<header><span class="dk-no">' + no + '</span><h3>' + title + '</h3></header>'
+        + '<div class="dk-body">' + body + '</div></section>';
+    }
+    function flowCard(d, kind){
+      var o = kind === 'w' ? d.w : d.s;
+      var name = kind === 'w' ? '见水' : '见砂';
+      var body = '';
+      if(o.v && o.v.length){
+        body += '<div class="dk-verse">' + o.v.map(function(x){ return '<span>' + x + '</span>'; }).join('') + '</div>';
+      }
+      if(o.t && o.t.length){
+        body += o.t.map(function(x){ return '<p>' + x + '</p>'; }).join('');
+      }
+      return {t: name + ' · 出什么人、出什么事', b: body, c: 'dk-flow dk-' + kind};
+    }
+    // 六维：客户开口给的是维度（身体/性格/六亲/财/婚/形煞），不是章节。
+    // 一行一维：本山应什么 → 见砂 → 见水 → 先问这一句。
+    function dimCard(d){
+      if(!d.dm || !d.dm.length) return {t: '', b: '', c: ''};
+      var rows = d.dm.map(function(x){
+        return '<tr><th scope="row"><b>' + x.k + '</b>'
+          + (x.b ? '<span>' + x.b + '</span>' : '') + '</th>'
+          + '<td data-l="见砂" class="dk-ds">' + x.s + '</td>'
+          + '<td data-l="见水" class="dk-dw">' + x.w + '</td>'
+          + '<td data-l="先问" class="dk-dq">' + x.q + '</td></tr>';
+      }).join('');
+      var body = '<p class="dk-dimnote">客户开口先给的是「哪一维」，不是「哪一节」——'
+        + '先按维度定方向，再往下看见水、见砂的原文核细节。'
+        + '写作「—」的格子，是这一课没有按砂水单列。</p>'
+        + '<div class="dk-tbl dk-dims"><table><thead><tr>'
+        + '<th>维度 · 本山应什么</th><th class="dk-ds">见砂</th>'
+        + '<th class="dk-dw">见水</th><th>先问这一句</th>'
+        + '</tr></thead><tbody>' + rows + '</tbody></table></div>';
+      return {t: '六维 · 客户哪句话，落到哪一维', b: body, c: 'dk-span2 dk-dimcard'};
+    }
+
+    function pickHTML(){
+      var order = [], byGua = {};
+      deskList.forEach(function(d){
+        if(!byGua[d.g]){ byGua[d.g] = []; order.push(d.g); }
+        byGua[d.g].push(d);
+      });
+      return '<div class="dk-qbox">'
+        + '<input type="search" id="deskQ" class="dk-q" autocomplete="off" '
+        + 'placeholder="搜症状 · 六亲 · 身体" aria-label="按关键词找山">'
+        + '<span class="dk-qhint" id="deskQhint"></span></div>'
+        + order.map(function(g){
+        var items = byGua[g].map(function(d){
+          return '<button type="button" class="dk-sh" data-desk-shan="' + d.n + '">'
+            + '<b>' + d.n + '</b><span>' + d.img + '</span></button>';
+        }).join('');
+        return '<div class="dk-group">'
+          + '<span class="dk-gua">' + g + '卦　' + byGua[g].map(function(d){ return d.n; }).join(' · ') + '</span>'
+          + '<div class="dk-shlist">' + items + '</div></div>';
+      }).join('');
+    }
+
+    function renderDesk(name){
+      var d = deskBy[name];
+      if(!d) return;
+      deskCur = name;
+      [].forEach.call(deskPick.querySelectorAll('[data-desk-shan]'), function(b){
+        var on = b.getAttribute('data-desk-shan') === name;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      var links = '';
+      if(d.lk.er) links += '<a href="' + d.lk.er + '">正文全篇</a>';
+      if(d.lk.jw) links += '<a href="' + d.lk.jw + '">经文对读</a>';
+      if(d.lk.liu) links += '<a href="' + d.lk.liu + '">技法页</a>';
+
+      var head = '<div class="dk-head" style="--gc:' + d.c + '">'
+        + '<div class="dk-hmain"><span class="dk-hgua">' + d.g + '卦 · ' + d.sy + '</span>'
+        + '<h2>' + d.n + '山<span class="dk-himg">' + d.img + '</span></h2>'
+        + '<p class="dk-hmeta">节气 ' + d.jq + '</p></div>'
+        + '<div class="dk-hlinks">' + links + '</div></div>';
+
+      var facts = d.f.map(function(r){
+        return '<div class="dk-f"><span>' + r[0] + '</span><b>' + r[1] + '</b></div>';
+      }).join('');
+      var body1 = (d.cue ? '<p class="dk-cue">' + d.cue + '</p>' : '')
+        + '<div class="dk-facts">' + facts + '</div>'
+        + (d.imgD ? '<p class="dk-imgd">' + d.imgD + '</p>' : '');
+
+      var body4 = '';
+      if(d.xs.length) body4 += '<div class="dk-sub"><h4>形煞与叠加</h4>' + blocksHTML(d.xs) + '</div>';
+      if(d.jian.b.length){
+        body4 += '<div class="dk-sub"><h4>兼山 · ' + (d.jian.head || '') + '</h4>' + blocksHTML(d.jian.b) + '</div>';
+      }
+      if(d.dui.b.length){
+        body4 += '<div class="dk-sub"><h4>对宫 · ' + (d.dui.head || '') + '</h4>' + blocksHTML(d.dui.b) + '</div>';
+      }
+
+      var body5 = '';
+      if(d.fa.length) body5 += '<div class="dk-sub"><h4>技法与布局</h4>' + blocksHTML(d.fa) + '</div>';
+      if(d.pz.b.length){
+        body5 += '<div class="dk-sub"><h4>飘转 · ' + (d.pz.head || '') + '</h4>' + blocksHTML(d.pz.b) + '</div>';
+      }
+      if(d.sw.b.length){
+        body5 += '<div class="dk-sub"><h4>深挖 · ' + (d.sw.head || '') + '</h4>' + blocksHTML(d.sw.b) + '</div>';
+      }
+
+      var warn = d.err.b.length
+        ? '<div class="dk-warn"><span>最容易用错</span>' + blocksHTML(d.err.b) + '</div>' : '';
+
+      var ck = '';
+      if(d.ck.length){
+        ck = '<div class="dk-tbl dk-ck"><table><thead><tr>'
+          + '<th class="dk-ckb" aria-label="核对"></th>'
+          + '<th>见到</th><th>先断</th><th>再问客户</th></tr></thead><tbody>'
+          + d.ck.map(function(r){
+              return '<tr><td class="dk-ckb"><input type="checkbox" aria-label="核对过"></td>'
+                + r.map(function(c){ return '<td>' + c + '</td>'; }).join('') + '</tr>';
+            }).join('')
+          + '</tbody></table></div>'
+          + '<p class="dk-ckhint">逐条问过去，对上了再往兼山、对宫、飘转上追；对不上就换山，不要硬套。</p>';
+      } else {
+        ck = '<p class="dk-ckhint">这一山没有单列的自查表，核对时以「叠加与边界」的形煞组合、兼山表、对宫表为准：'
+          + '先看家里有没有这个组合，有就顺着后果问下去，没有就换山。</p>';
+      }
+
+      var blocks = [
+        dimCard(d),
+        {t: '这一山的取象', b: body1, c: 'dk-span2'},
+        flowCard(d, 'w'),
+        flowCard(d, 's'),
+        {t: '叠加与边界', b: body4, c: 'dk-span2'},
+        {t: '怎么调', b: body5, c: 'dk-span2'},
+        {t: '问诊清单 · 拿这些话去问', b: ck, c: 'dk-span2'}
+      ].filter(function(x){ return x.b; });
+
+      deskMain.innerHTML = head
+        + '<div class="dk-grid">'
+        + blocks.map(function(x, i){
+            return card(i < 9 ? '0' + (i + 1) : String(i + 1), x.t, x.b, x.c);
+          }).join('')
+        + warn
+        + '</div>';
+    }
+
+    focusDesk = function(n){
+      if(!deskBy[n]) return;
+      renderDesk(n);
+      setView('desk');
+      var dv = document.getElementById('deskView');
+      if(dv) dv.scrollIntoView({block:'start', behavior:'smooth'});
+    };
+
+    deskPick.innerHTML = pickHTML();
+    deskPick.addEventListener('click', function(e){
+      var b = e.target.closest ? e.target.closest('[data-desk-shan]') : null;
+      if(b) renderDesk(b.getAttribute('data-desk-shan'));
+    });
+
+    // 从人反查山的最小入口：关键词在十八山的类象、砂水、自查清单里全文找。
+    // 完整的「症状 → 山」映射还没写，这一步只保证找得到、不靠记篇目。
+    var qEl = document.getElementById('deskQ');
+    var qHint = document.getElementById('deskQhint');
+    function haystack(d){
+      if(d.__hay) return d.__hay;
+      var t = [d.n + '山', d.g + '卦', d.sy, d.img, d.imgD, d.cue];
+      (d.dm || []).forEach(function(x){ t.push(x.k, x.b, x.s, x.w, x.q); });
+      (d.f || []).forEach(function(r){ t.push(r[0], r[1]); });
+      [d.w, d.s].forEach(function(o){
+        (o.v || []).forEach(function(x){ t.push(x); });
+        (o.t || []).forEach(function(x){ t.push(x); });
+      });
+      (d.ck || []).forEach(function(r){ t.push(r.join(' ')); });
+      [d.xs, d.fa, d.jian.b, d.dui.b, d.pz.b, d.sw.b, d.err.b].forEach(function(bs){
+        (bs || []).forEach(function(b){
+          if(b.h) t.push(b.h);
+          if(b.t) t.push(b.t);
+          if(b.i) t.push(b.i.join(' '));
+          if(b.r) b.r.forEach(function(r){ t.push(r.join(' ')); });
+        });
+      });
+      d.__hay = t.join(' ').replace(/<[^>]+>/g, '').replace(/\s+/g, '').toLowerCase();
+      return d.__hay;
+    }
+    function applyQ(){
+      var q = ((qEl && qEl.value) || '').trim().replace(/\s+/g, '').toLowerCase();
+      var hit = 0, first = '';
+      deskList.forEach(function(d){
+        var b = deskPick.querySelector('[data-desk-shan="' + d.n + '"]');
+        var ok = !q || haystack(d).indexOf(q) >= 0;
+        if(b) b.style.display = ok ? '' : 'none';
+        if(ok){ hit++; if(!first) first = d.n; }
+      });
+      [].forEach.call(deskPick.querySelectorAll('.dk-group'), function(g){
+        var vis = 0;
+        [].forEach.call(g.querySelectorAll('[data-desk-shan]'), function(b){
+          if(b.style.display !== 'none') vis++;
+        });
+        g.style.display = vis ? '' : 'none';
+      });
+      if(qHint) qHint.textContent = q ? ('命中 ' + hit + ' 座') : '';
+      if(q && first && (!deskCur || haystack(deskBy[deskCur]).indexOf(q) < 0)){
+        renderDesk(first);
+      }
+    }
+    if(qEl) qEl.addEventListener('input', applyQ);
+
+    // 找山面板：作用域（全盘 / 一卦）× 维度 两级控制，两级就地展开。
+    // L2「一山六维全文」与断事台 01 是同一张表，已删；点山直接送进主视图。
+    var dimTabs = document.getElementById('dimTabs');
+    var dimBody = document.getElementById('dimMatrix');
+    var dimCrumb = document.getElementById('dimCrumb');
+    var dimQuick = document.getElementById('dimQuick');
+    if(dimTabs && dimBody && dimCrumb && dimQuick){
+      var DIM_ORDER = ['身体', '性格', '六亲', '事业财运', '婚姻', '形煞'];
+      var DS = { g: '', k: '身体' };   // g 卦 / k 维度（'' ＝ 全部六维）
+      var guaDimData = data.guadim || {};
+
+      function gInfo(n){ return guaByName[n] || null; }
+      function shansOf(g){
+        var out = [];
+        deskList.forEach(function(d){ if(d.g === g) out.push(d); });
+        return out;
+      }
+      function dimOf(d, k){
+        var hit = null;
+        (d.dm || []).forEach(function(x){ if(x.k === k) hit = x; });
+        return hit || {k: k, b: '—', s: '—', w: '—', q: '—'};
+      }
+      function crumb(){
+        var h = '<button type="button" data-scope="all"' + (DS.g ? '' : ' class="on"') + '>全盘 · 八卦</button>';
+        if(DS.g) h += '<i>›</i><button type="button" data-scope="gua" class="on">' + DS.g + '卦 · 三山</button>';
+        dimCrumb.innerHTML = h;
+      }
+      function quick(){
+        var h = '<span class="sq-lab">直达</span>';
+        data.guas.forEach(function(g){
+          var ok = !!g.studied;
+          h += '<button type="button" data-qg="' + g.g + '"' + (ok ? '' : ' disabled')
+             + (DS.g === g.g ? ' class="on"' : '') + '>' + g.g
+             + (ok ? '' : '<small>未讲</small>') + '</button>';
+        });
+        if(DS.g){
+          h += '<span class="sq-sep"></span><span class="sq-lab">' + DS.g + '卦三山 · 点开看全屏</span>';
+          shansOf(DS.g).forEach(function(d){
+            h += '<button type="button" data-qs="' + d.n + '">' + d.n + '</button>';
+          });
+        }
+        dimQuick.innerHTML = h;
+      }
+      function tabs(){
+        var h = '<button type="button" role="tab" data-dim=""' + (DS.k === '' ? ' class="on" aria-selected="true"' : ' aria-selected="false"') + '>全部六维</button>';
+        DIM_ORDER.forEach(function(k){
+          h += '<button type="button" role="tab" data-dim="' + k + '"'
+             + (DS.k === k ? ' class="on" aria-selected="true"' : ' aria-selected="false"') + '>' + k + '</button>';
+        });
+        dimTabs.innerHTML = h;
+      }
+      function chipRow(g, k){
+        var out = [];
+        shansOf(g).forEach(function(d){
+          var x = dimOf(d, k);
+          var n = (x.s !== '—' ? 1 : 0) + (x.w !== '—' ? 1 : 0);
+          out.push('<button type="button" data-ds="' + d.n + '" title="'
+            + esc(x.q) + '">' + d.n + '<i>' + n + '</i></button>');
+        });
+        return '<div class="dm-chips">' + out.join('') + '</div>';
+      }
+      function matrix(){
+        var h = '<div class="dm-grid-wrap"><table class="dm-grid"><thead><tr><th>卦 · 三山</th>';
+        DIM_ORDER.forEach(function(k){
+          h += '<th data-dk="' + k + '"' + (DS.k === k ? ' class="is-focus"' : '') + '>' + k + '</th>';
+        });
+        h += '</tr></thead><tbody>';
+        data.guas.forEach(function(g){
+          var gd = guaDimData[g.g];
+          if(!g.studied || !gd){
+            h += '<tr class="is-pending"><th><span>' + g.g + '卦</span><small>'
+              + g.shanList.join('') + '</small></th><td colspan="6">暂未开讲</td></tr>';
+            return;
+          }
+          h += '<tr' + (DS.g === g.g ? ' class="is-cur"' : '') + '><th>'
+             + '<button type="button" data-dg="' + g.g + '"><b>' + g.g + '卦</b><small>'
+             + g.shanList.join(' · ') + '</small></button></th>';
+          DIM_ORDER.forEach(function(k, i){
+            var t = gd.d[i];
+            h += '<td data-dk="' + k + '"'
+               + (DS.k === k ? ' class="is-focus"' : (DS.k ? ' class="is-muted"' : '')) + '>'
+               + '<p>' + esc(t) + '</p>' + (t !== '—' ? chipRow(g.g, k) : '') + '</td>';
+          });
+          h += '</tr>';
+        });
+        h += '</tbody></table></div>';
+        h += '<p class="dm-foot">格子里是这一卦整体管什么；下面是同卦三山在这一维有话说的山，小数字是按砂水分列的条数。'
+           + '点卦名收窄到一卦看三山并排，点山名直接送进下面断事台那一屏。'
+           + '「—」＝卦体论断没有单列这一维，往下看三山。</p>';
+        return h;
+      }
+      function guaView(){
+        var g = gInfo(DS.g), gd = guaDimData[DS.g];
+        var h = '<div class="gua-head" style="--gc:' + g.color + '">'
+          + '<div class="gh-main"><span class="gh-badge">' + DS.g + '</span><div><h3>'
+          + DS.g + '卦 · ' + g.xiang + g.de + '</h3><p>' + g.hxLabel + ' · ' + g.houFang
+          + ' · ' + g.wuXing + ' · 三山 ' + g.shanList.join(' · ') + '</p></div></div>'
+          + '<p class="gh-lead">' + esc(gd.lead) + '</p></div>';
+        h += '<div class="gua-flow"><div class="gf-col gf-w"><span>卦体见水</span><p>' + esc(gd.w) + '</p></div>'
+          + '<div class="gf-col gf-s"><span>卦体见砂</span><p>' + esc(gd.s) + '</p></div></div>';
+        h += '<div class="gua-dims">';
+        DIM_ORDER.forEach(function(k, i){
+          h += '<button type="button" class="gd' + (DS.k === k ? ' on' : '') + '" data-dk="' + k + '">'
+             + '<span>' + k + '</span><p>' + esc(gd.d[i] === '—' ? '卦体未单列 · 看下面三山' : gd.d[i]) + '</p></button>';
+        });
+        h += '</div>';
+        h += '<h4 class="cmp-title">' + (DS.k ? esc(DS.k) + ' · 同卦三山并排' : '同卦三山 · 六维先问') + '</h4>';
+        h += '<div class="shan-cmp">';
+        shansOf(DS.g).forEach(function(d){
+          h += '<section class="sc-col" style="--gc:' + g.color + '">'
+             + '<header><button type="button" data-ds="' + d.n + '"><b>' + d.n + '</b><span>'
+             + d.img + '</span></button><button type="button" class="sc-open" data-open="'
+             + d.n + '">看全屏 ↗</button></header>';
+          if(DS.k){
+            var x = dimOf(d, DS.k);
+            h += '<div class="sc-body"><p class="sc-b">' + esc(x.b) + '</p>'
+              + '<div class="sc-row s"><span>见砂</span><p>' + esc(x.s) + '</p></div>'
+              + '<div class="sc-row w"><span>见水</span><p>' + esc(x.w) + '</p></div>'
+              + '<div class="sc-row q"><span>先问</span><p>' + esc(x.q) + '</p></div></div>';
+          } else {
+            h += '<div class="sc-body">';
+            (d.dm || []).forEach(function(x){
+              h += '<div class="sc-mini"><b>' + x.k + '</b><p>' + esc(x.q) + '</p></div>';
+            });
+            h += '</div>';
+          }
+          h += '</section>';
+        });
+        h += '</div>';
+        h += '<p class="dm-foot">点山名或「看全屏」，上面这张图会收起，断事台切到那一山。'
+           + '想接着横比，再点一次「找山」展开即可。</p>';
+        return h;
+      }
+      function renderDim(){
+        crumb(); quick(); tabs();
+        dimBody.innerHTML = DS.g ? guaView() : matrix();
+      }
+      openFind = function(){
+        setPanel(fpBody, fpToggle, true, '展开八卦六维图 ▾', '收起八卦六维图 ▴');
+        activeTask = 'find'; syncTask();
+        renderDim();
+        var fp = document.getElementById('findPanel');
+        if(fp) fp.scrollIntoView({block:'start', behavior:'smooth'});
+      };
+      closeFind = function(){
+        setPanel(fpBody, fpToggle, false, '展开八卦六维图 ▾', '收起八卦六维图 ▴');
+        if(activeTask === 'find'){ activeTask = 'desk'; syncTask(); }
+      };
+      dimCrumb.addEventListener('click', function(e){
+        var b = e.target.closest ? e.target.closest('[data-scope]') : null;
+        if(b && b.getAttribute('data-scope') === 'all'){ DS.g = ''; renderDim(); }
+      });
+      dimQuick.addEventListener('click', function(e){
+        var b = e.target.closest ? e.target.closest('[data-qg],[data-qs]') : null;
+        if(!b) return;
+        if(b.hasAttribute('data-qg')){ DS.g = b.getAttribute('data-qg'); renderDim(); }
+        else { focusDesk(b.getAttribute('data-qs')); closeFind(); }
+      });
+      dimTabs.addEventListener('click', function(e){
+        var b = e.target.closest ? e.target.closest('[data-dim]') : null;
+        if(!b) return;
+        DS.k = b.getAttribute('data-dim');
+        renderDim();
+      });
+      dimBody.addEventListener('click', function(e){
+        var t = e.target;
+        var op = t.closest ? t.closest('[data-open]') : null;
+        if(op){ focusDesk(op.getAttribute('data-open')); closeFind(); return; }
+        var ds = t.closest ? t.closest('[data-ds]') : null;
+        if(ds){ focusDesk(ds.getAttribute('data-ds')); closeFind(); return; }
+        var dg = t.closest ? t.closest('[data-dg]') : null;
+        if(dg){ DS.g = dg.getAttribute('data-dg'); renderDim(); return; }
+        var dk2 = t.closest ? t.closest('[data-dk]') : null;
+        if(dk2){ DS.k = dk2.getAttribute('data-dk'); renderDim(); return; }
+      });
+      renderDim();
+    }
+
+    renderDesk(deskBy[currentShan] ? currentShan : deskList[0].n);
+  }
+
+  // ---- 常驻盘 / 找山面板的折叠，与任务入口条 ----
+  function setPanel(body, btn, open, openText, closeText){
+    if(body) body.hidden = !open;
+    if(btn){
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.textContent = open ? closeText : openText;
+    }
+  }
+  var ncBody = document.getElementById('ncBody');
+  var ncToggle = document.getElementById('ncToggle');
+  var fpBody = document.getElementById('fpBody');
+  var fpToggle = document.getElementById('fpToggle');
+  function openCompass(){
+    setPanel(ncBody, ncToggle, true, '展开十圈罗盘 ▾', '收起十圈罗盘 ▴');
+    draw(); renderPanel(currentShan || ''); syncCards();
+    var n = document.getElementById('navCompass');
+    if(n) n.scrollIntoView({block:'start', behavior:'smooth'});
+  }
+  function closeCompass(){
+    setPanel(ncBody, ncToggle, false, '展开十圈罗盘 ▾', '收起十圈罗盘 ▴');
+  }
+  if(ncToggle) ncToggle.addEventListener('click', function(){
+    if(ncBody && !ncBody.hidden) closeCompass(); else openCompass();
+  });
+  var ncClose = document.getElementById('ncClose');
+  if(ncClose) ncClose.addEventListener('click', function(){ closeCompass(); });
+  if(fpToggle) fpToggle.addEventListener('click', function(){
+    if(fpBody && !fpBody.hidden) closeFind(); else openFind();
+  });
+  var ovBtn = document.getElementById('ovCompassBtn');
+  if(ovBtn) ovBtn.addEventListener('click', function(){ openCompass(); });
+  [].slice.call(document.querySelectorAll('[data-task]')).forEach(function(b){
+    b.addEventListener('click', function(){
+      var t = b.getAttribute('data-task');
+      if(t === 'compass'){ activeTask = 'compass'; syncTask(); openCompass(); }
+      else if(t === 'steps'){ activeTask = 'steps'; syncTask(); setView('steps'); }
+      else if(t === 'desk'){
+        activeTask = 'desk'; syncTask(); closeFind(); setView('desk');
+        var dv = document.getElementById('deskView');
+        if(dv) dv.scrollIntoView({block:'start', behavior:'smooth'});
+      }
+      else if(t === 'find'){ activeTask = 'find'; syncTask(); setView('desk'); openFind(); }
+    });
+  });
+  syncTask();
 })();
 
 """
@@ -1593,7 +2096,7 @@ def parse_er_sections(md):
     """Ⅱ 线一页三山：拆成 山 -> 二级标题 -> 行。"""
     cur, sec, out = None, None, {}
     for ln in md.split("\n"):
-        m1 = re.match(r"^# ([壬子癸未坤申甲卯乙辰巽巳戌乾亥])山", ln)
+        m1 = re.match(r"^# ([壬子癸丑艮寅甲卯乙辰巽巳丙午丁未坤申庚酉辛戌乾亥])山", ln)
         if m1:
             cur = m1.group(1)
             out[cur] = {}
@@ -1630,6 +2133,485 @@ def _pad(vals, defaults, n=4):
     return [(vals[i] if i < len(vals) and vals[i] else defaults[i]) for i in range(n)]
 
 
+def _md_html(s):
+    """md 行内 → 已转义的安全 HTML：保留 **粗体**，链接转 <a>。"""
+    s = html.escape(s.strip(), quote=False)
+    s = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", r'<a href="\2">\1</a>', s)
+    s = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", s)
+    s = re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", r"<i>\1</i>", s)
+    return s.strip()
+
+
+def _md_blocks(lines):
+    """md 行 → 按序块：p 段落 / q 引文 / t 整表 / ul 列表。
+
+    断事台看全文，所以不截断、不摘要；只剥掉标题、图片与制作类说明。
+    表格保留全部行（旧摘要只取前三行），兼山、对宫这类表必须整表。
+    """
+    out, para, quote, tbl, lst, ol = [], [], [], [], [], []
+
+    def flush():
+        if para:
+            out.append({"k": "p", "h": _md_html("".join(para))})
+            para.clear()
+        if quote:
+            out.append({"k": "q", "i": [_md_html(x) for x in quote]})
+            quote.clear()
+        if lst:
+            out.append({"k": "ul", "i": [_md_html(x) for x in lst]})
+            lst.clear()
+        if ol:
+            out.append({"k": "ol", "i": [_md_html(x) for x in ol]})
+            ol.clear()
+        if tbl:
+            rows = [[_md_html(c) for c in r] for r in tbl]
+            out.append({"k": "t", "h": rows[0], "r": rows[1:]})
+            tbl.clear()
+
+    for raw in lines:
+        t = raw.strip()
+        if not t:
+            flush()
+            continue
+        if t.startswith("!") or t.startswith("绘制要点") or t.startswith("建议尺寸"):
+            flush()
+            continue
+        if t.startswith("#"):
+            flush()
+            if t.startswith("###"):          # 节内小标题留着，像「兼山三条件」
+                out.append({"k": "h", "t": _md_html(t.lstrip("#").strip())})
+            continue
+        if t.startswith("|"):
+            if para or quote or lst or ol:
+                flush()
+            cells = [c.strip() for c in t.strip("|").split("|")]
+            if all(re.fullmatch(r":?-{2,}:?", c or "") for c in cells):
+                continue
+            tbl.append(cells)
+            continue
+        if t.startswith(("- ", "* ")):
+            if para or quote or tbl or ol:
+                flush()
+            lst.append(t[2:])
+            continue
+        if re.match(r"^\d+[.、]\s*\S", t):
+            if para or quote or tbl or lst:
+                flush()
+            ol.append(re.sub(r"^\d+[.、]\s*", "", t))
+            continue
+        if t.startswith(">"):
+            if para or lst or ol or tbl:
+                flush()
+            body = t.lstrip("> ").strip()
+            if body:
+                quote.append(body)
+            continue
+        if quote or lst or ol or tbl:
+            flush()
+        para.append(t + " ")
+
+    flush()
+    return out
+
+
+def _block_text(blocks, limit=0):
+    """块 → 一段纯文本（用于校验与摘要）。"""
+    parts = []
+    for b in blocks:
+        if b["k"] in ("p", "q"):
+            parts.append(b.get("h") or " ".join(b.get("i", [])))
+        elif b["k"] == "ul":
+            parts.append("；".join(b["i"]))
+        elif b["k"] == "t":
+            parts.append("；".join("：".join(r) for r in b["r"]))
+    s = re.sub(r"<[^>]+>", "", " ".join(parts))
+    return s[:limit] if limit else s
+
+
+# 六维：断事时客户先给的是「哪一维」，不是「哪一节」。
+# 每一行＝(本山应什么, 见砂, 见水, 先问这一句)，逐条取自 Ⅱ 山性类象、
+# 见水见砂总纲与转译、形煞表、自查表，只做归拢与压句，不添新断语。
+DESK_DIM_KEYS = ["身体", "性格", "六亲", "事业财运", "婚姻", "形煞"]
+DESK_DIM = {
+    "壬": [
+        ("肾、膀胱、泌尿生殖、淋巴；延及腹泻、痢疾", "壬砂高起：阳气足、体格与胆气好",
+         "畏寒盗汗、腰酸、尿不尽；形煞重则懒、直不起腰",
+         "怕不怕冷？夜里盗汗？腰直得起来吗"),
+        ("阳旺则 man、让人信服；阳虚则自卑", "有决断、有担当，说话算数",
+         "自卑、点头哈腰、没劲儿", "家里男人说话有没有分量"),
+        ("中男（老二）→老五→老八", "儿孙身体好、气质佳",
+         "二房先应：男丁难养、孩子体弱", "老二十五到四十这一段怎么样"),
+        ("财富能力·主阳；壬山单发只发武", "发武贵、有位有权、有声望排场",
+         "水清而少：有子但穷；一箭去：气全泄、财留不住", "是实权岗还是虚名？钱留不留得住"),
+        ("婚育看子嗣，这一山不讲感情", "—",
+         "子嗣艰难：生女多、男丁少", "结婚几年？生育顺不顺"),
+        ("正北一箭去、葫芦样", "壬亥火尖砂：头脑、血压",
+         "一箭去：孩子没精神；葫芦样：腰肾伤延脾胃", "正北是不是下坡楼梯、四面夹水"),
+    ],
+    "子": [
+        ("肾、膀胱、耳道、泌尿生殖；主精气神", "好砂：精气神足、能扛事",
+         "没精神、摆烂；水大则中男与女主同病（肾、耳、糖）", "是不是干什么都提不起劲"),
+        ("肾足则有志向；肾虚则想躺平", "有志向、扛得住事",
+         "没劲儿、高兴不起来、摆烂", "最近是不是什么都不想干"),
+        ("中男先应（老二/四十上下/奔波），水大则全家", "家运旺、人财两得",
+         "男丁难养、主人离乡；再延及女主人", "老二这一段、女主人身体"),
+        ("财库·家运；存钱能力不是挣钱能力", "金钱库：财库充盈",
+         "财库穿底：钱进来就流走、家运逐年小", "存款是不是总卡在某个数"),
+        ("子午卯酉，四桃花之一", "对宫午见水：桃花、丑名外扬，为桃花不顾生意",
+         "桃花局「又菜又爱玩」；重则妻离子散、人财两空；先天乾有煞：二房婚离", "有没有桃花是非？是不是分房"),
+        ("正北凹风、项囊袋", "火尖砂（三角塔、三角顶棚）：大房伤亡、二房盲，布局绝不作三角",
+         "凹风煞：生殖难育；项囊袋：女主人应凶", "正北有没有缺角凹陷、三角物"),
+    ],
+    "癸": [
+        ("肾阴、子宫、妇科、内分泌", "—",
+         "宫寒、月经不调、腰疼；一条枪则阴虚阳亢；癸水见丁山：钱送医院", "月经、腰疼、有没有肌瘤"),
+        ("中女·家中女性；这一山主守财", "女当家、说话顶用、丈夫惧内（尊重老婆）",
+         "阴虚阳亢：骄横、言语攻击、PUA", "家里谁说了算？吵架谁先开火"),
+        ("中女、家中女性；兼丑则及艮所主", "内助得力、女人当家",
+         "夫妻缘薄、分房各过；被婆婆小姑相逼，姑嫂成仇", "跟丈夫说不说得上话？婆媳姑嫂如何"),
+        ("理财能力——不是赚，是守", "女主能发家（限上元运）",
+         "守不住：癸水见丁山，钱最后都送进医院", "家里的钱谁管、守不守得住"),
+        ("夫妻性生活、例假都归这一山", "女高于男、丈夫矮一头",
+         "夫妻缘薄、生不出孩子在家里没位置、家庭破裂", "结婚几年？有没有孩子？是不是各过各的"),
+        ("一条枪、葫芦样", "葫芦样（灶连灶）：女强、丈夫矮一头；癸丑兼砂：左脚伤",
+         "一条枪：阴虚阳亢、家庭破裂；不齐正：妇科＋姑嫂成仇", "正北偏东是不是直冲、水塘歪斜"),
+    ],
+    "未": [
+        ("胃、腕、皮肤、肌肉、脾、消化系统", "—",
+         "未丁兼顾水：胃、子宫、经血＋心、眼两处同病", "胃、皮肤、月经"),
+        ("以利为先、不讲武德、闲不下来；有江湖气", "挣钱路子偏，但挣着了",
+         "敢拿命换钱（斜飞反弓）", "是正经生意还是偏门？敢押身家吗"),
+        ("三房特别应验；未砂又作大房中房臭名扬（两说并存，按排位核）", "丑砂：自己赚、儿子败",
+         "未丁同病，女主身体先应", "老三这一房、儿子花不花钱"),
+        ("利润：主业之外的高利润副业", "挣钱路子偏但挣到了，名声看形正不正",
+         "有副业的想法，干不成即见水", "有没有副业？干成了没有"),
+        ("三房；未砂又作大房中房", "丑癸砂：同床异梦、分居、感情变淡", "—", "夫妻是不是分房、各过各的"),
+        ("鸡爪形、破碎", "鸡爪形：名声从「灰」滑到「黑」",
+         "斜飞反弓：敢赌到极致，伤亡、家产不保", "西南水是不是 45° 直去、砂形破不破"),
+    ],
+    "坤": [
+        ("腹、胃肠道、子宫；湿重浮肿、皮肤病、眩晕、中气虚", "坤砂主快乐：肠道血清素足、有意志力",
+         "湿重浮肿、久治不愈的胃病；水形破散：腹疾、肿瘤风险", "肠胃、湿气、睡眠哪条最重"),
+        ("内修之山：家和万事兴", "能持家、有幸福感",
+         "控制欲、性欲失衡、不幸福", "这个家暖不暖？谁在操心"),
+        ("老母、女主、家中所有女性", "女人持家、家运好；配乾砂：女强男弱",
+         "伤妻房：身体、运程、名声必应其一；配艮水：妈宝男", "母亲/妻子状态、儿子依不依赖妈"),
+        ("家运·利润与幸福感", "血财：靠团队、流量、人头赚钱",
+         "家运起不来，湿气重拖累", "是不是靠人头赚钱？家运逐年小？"),
+        ("坤为母、为承载", "女强男弱，夫有压力、没事找事",
+         "配子水：婚姻不稳；配巽水：克妻再娶；伤妻房必应其一", "夫妻谁强谁弱？是否分房"),
+        ("坤砂＋离砂：三房旺、二房难", "破军样：腹疾加重、家运不稳",
+         "配巽水：贤妻病亡、药罐不离房", "西南水形散不散、有没有七叉飞斜"),
+    ],
+    "申": [
+        ("大肠、经络、肺、骨骼、呼吸系统", "—",
+         "申水＋庚水：口舌毒；不外放则经血病", "呼吸、经络、经血"),
+        ("探索欲、好奇心、偏门想法；受益终生，受害也终生", "看见世间的美：艺术、知书达理",
+         "跟世界接得不对：怪癖、钻牛角尖、抑郁", "想法是不是跟同龄人不一样"),
+        ("小女、长女、孩子", "女儿漂亮、懂道理、艺术好",
+         "子女婚姻晚或离；小女随人走、早恋；坤申皆水：老来孤苦", "女儿的学业、交友、早恋"),
+        ("链接、传递——低维本维高维都能接", "接得上：艺术、文昌、名声",
+         "接得不对：神卜或抑郁，走不上正路", "靠什么吃饭？是不是偏门/艺术"),
+        ("兑为少女，子女的婚归这里看", "—",
+         "子女婚姻晚或离；申水＋庚水：晚婚、孩子撒谎骂人", "结婚早晚、孩子有没有早恋"),
+        ("申砂＋庚位：官司口舌、受气包", "申砂＋庚位：重则手术、车祸",
+         "申水＋寅水：神卜或抑郁；西南见水透风：抑郁倾向", "西南有没有水？洗衣机水管外机"),
+    ],
+    "甲": [
+        ("胆、肝、脑神经、面部神经", "甲风为凶：头面痉挛、抽搐麻痹",
+         "胆病、脑神经、呕吐；腹胀肝病；兼真水：面瘫、阴阳脸", "脸对不对称？有没有抽？肝功"),
+        ("奋进之力——有没有那个劲", "有突破精神、敢创新（像天冲星）",
+         "循规蹈矩、坐吃山空、佛系不上进", "这家人想不想动？熬不熬夜"),
+        ("长房（一四七）", "甲庚两并砂：富而缺儿",
+         "斜飞水箭：长房无儿；配兑水：留不住人", "老大这一房、孩子几个"),
+        ("行动力＝有没有；功名看官贵", "有冲劲、能开拓；出武官、法官、医师（只认三条）",
+         "不上进、坐吃山空；配兑水：又穷又爱吹", "是创业还是守摊？有没有真干"),
+        ("长房（一四七）", "—", "斜飞：懒到极致，娶不下媳妇、没人愿意跟", "婚育顺不顺"),
+        ("砂形破碎逼压、拳头砂", "破碎逼压：招盗、争斗；拳头砂：打斗、官司",
+         "斜飞水箭冲宅：长房无儿、腹胀肝病", "东边有没有 45° 快流、独峰逼压"),
+    ],
+    "卯": [
+        ("肝、四肢、十指、毛发；主关节（手指）", "—",
+         "配酉水：手部应灾、左手缺指", "手指关节、肝"),
+        ("好也因「多」，坏也因「多」：遍地开花", "人脉生财、桃花旺",
+         "钱花不到刀刃上、为他人做嫁衣", "朋友多不多？钱花在谁身上"),
+        ("长房（147）", "配午尖砂：长房心脏血压眼疾；配酉水：多生女",
+         "—", "长子健康、生男生女"),
+        ("人脉·琼林与桃花", "靠关系拿货、中介、平台",
+         "为他人做嫁衣、贷款、大方借钱", "做不做中介平台？有没有贷款"),
+        ("子午卯酉之中，桃花属卯", "桃花朵朵开：周边莺莺燕燕",
+         "配酉水：婚姻不稳、淫秽破家", "桃花是非？婚姻稳不稳"),
+        ("鸡爪形、压迫", "鸡爪形：出贼出匪、狐朋狗友；压迫：争斗",
+         "成方深聚：先吉后凶、钱留不住", "东边砂形七歪八斜？"),
+    ],
+    "乙": [
+        ("肝、项部、头发、手指", "—",
+         "曲钩成形：肝郁、肝病久治不愈", "情绪、睡眠、肝功"),
+        ("柔弱而生生不息，像藤蔓：靠依附与沟通达成", "出读书人、文气好",
+         "浪漫过头、不落地：追星、打赏、裸辞去西藏", "有没有不落地的爱好？追星打赏？"),
+        ("长房", "配辛水：贤内助、家有名声",
+         "配辰水：女孩婚姻受阻、女儿性格霸道", "女儿的婚恋、配偶角色"),
+        ("文气·如何自处；催文科不催理科", "文昌内发、出读书人",
+         "依附过度、曲折达成；破军样：财富人丁两失", "文科怎么样？学不学艺术"),
+        ("长房", "尤主内贤良：妻贤、男主外女主内", "配辰水：女孩婚姻受阻、乳房手术", "女儿婚恋、乳房健康"),
+        ("乙砂＋庚砂", "配庚砂：文昌内发；凶则文化垄断式自负",
+         "曲钩成形：肝郁久病；破军样：家运急转直下", "东南水是不是弯曲破散"),
+    ],
+    "辰": [
+        ("皮肤、肥肉、肩胸背；右副乳结节应巽，左应坤", "—",
+         "作息乱、痔疮、皮肤瘙痒", "作息、皮肤、痔疮"),
+        ("抢夺——有没有能量去夺", "垄断、排他、把资源夺走",
+         "不好意思拒绝、不自律", "是抢别人还是被抢？"),
+        ("巽卦地元，长女（配庚水看婚恋）", "—",
+         "缺角：风评从追捧翻成对抗", "长女、家里风评"),
+        ("抢夺：有没有那个能量", "能垄断、发富但名臭，树大招风遭反噬",
+         "被抢、能量漏、不好意思拒绝", "生意是抢来的还是被抢的"),
+        ("辰庚配水（先后天深挖）", "—",
+         "配庚水：被抢得开心＝嫁得好", "长女婚恋、嫁得如何"),
+        ("砂形破碎斜", "破碎斜飞：反遭仇家追杀、反噬",
+         "一条枪最烈；三角塘：出军贼、以掠夺为业", "东南有没有三角塘、一条直枪"),
+    ],
+    "巽": [
+        ("头发、神经、气管、胆经、肱股、食道、肠道、左肩、淋巴、血管", "—",
+         "胆疾、中风、风湿、坐骨神经、哮喘、淋巴、忧郁", "头发、气管、神经痛"),
+        ("风评·慕强与自强", "自强、不仰慕不追随",
+         "无主见、易反复、耳根子软", "是不是容易被带、被 PUA"),
+        ("长女长媳", "配坤砂：长女长媳个个夸",
+         "把幸福寄托在强者身上、羡慕别人家男人", "女儿/儿媳状态、有没有跟人比"),
+        ("风评：名声就是资产", "女当家、人缘好、名牌效应被模仿",
+         "跟随强者、风评被带坏；斜飞：劳神耗财", "靠名声吃饭？口碑怎么样"),
+        ("长女长媳", "女当家", "慕强：偏爱年长男子、找干爹，极易出轨；三家夫君不到头", "婚姻里谁做主？有没有私奔"),
+        ("凶乾砂", "凶乾砂：女优男弱，男人压力大",
+         "鸭公脚、斜飞：风评、私奔、官司；巽坤都水：贤妻病亡", "东南角是不是一片水塘斜冲"),
+    ],
+    "巳": [
+        ("咽喉、齿、肛门、眼目、心脏系统", "配丙砂：甲状腺、甲亢（男痔疮、女咽喉）",
+         "不论砂水：喉咙上火、慢性咽炎；配壬亥砂：长房中年尿毒症", "感冒是不是先嗓子疼？甲状腺？"),
+        ("拔尖·正不正", "处处拔尖、人中龙凤",
+         "猎奇、换赛道、闲不住、阈值高", "是不是样样要第一？爱尝鲜？"),
+        ("二房（中子）", "配丙砂：清高、眼界窄",
+         "配壬亥砂：长房中年男性", "老二这一房、长子中年"),
+        ("拔尖：学习、经商、当官处处第一", "拔得头筹",
+         "另辟蹊径、异乡、小众赛道", "做到第一没有？是不是在外地"),
+        ("二房（中子）", "—", "假夫假久长：关系靠猎奇、不长久；见水必脱发", "婚姻在哪？稳不稳"),
+        ("配丙砂、再配乾亥砂", "配丙砂：清高；再配乾亥砂：阴盛阳衰",
+         "七八桠：秦楼楚馆；巳未亥三处见水：抛弃子女", "东南水是不是分叉七八道"),
+    ],
+    "戌": [
+        ("腿、命门、踝足、胃、皮肤、肌肉", "配丙砂：头疾、血压、心胃",
+         "—", "腰腿、血压、胃"),
+        ("磁场与沟通上位", "磁场乱、疑神疑鬼、朝令夕改",
+         "压力大、刀子嘴豆腐心", "是不是说了不算、一惊一乍"),
+        ("乾卦地元，房份按排位核", "家风不正、管理乱",
+         "六亲缘浅", "跟家里人亲不亲？父亲状态"),
+        ("接不接得上位", "管理乱、被人当枪使",
+         "沟通上位、吃到时代红利；对宫辰水：发财不正、给人铺路", "有没有贵人提携？是不是在铺路"),
+        ("乾卦地元，夫妻看「同林鸟」", "—",
+         "戌水散乱：妻子不与其同流，大难临头各自飞", "遇事夫妻是不是各顾各"),
+        ("火星砂、反弓", "火星砂：招火险、惊恐；破碎：锅碗自响",
+         "辰水对冲：发财不正、牢狱灾；五鬼火：头脑混乱", "西北有没有烟囱、尖角、厨房堆火"),
+    ],
+    "乾": [
+        ("头、胸、大肠、肺、右足、右下腹、男科", "—",
+         "头疾、筋骨风湿、肺炎、硬性外伤；落枕、转筋", "头痛、落枕、外伤史"),
+        ("家风家教、顶梁柱", "压力传下去、管不住人",
+         "家风正、言传身教、出人才", "家里谁立规矩？管不管得住"),
+        ("父、祖父、家长、一把手", "支柱受损：管不住人、夫妻吵架才能沟通",
+         "老父兴家、福泽深厚", "父亲/丈夫这一根梁稳不稳"),
+        ("家风与顶梁柱", "富而不贵（乾卦缺＝恶水）：能赚不能攒",
+         "出人才、读书有名声", "是贵还是只富？一眼看得到头吗"),
+        ("老父／顶梁柱", "夫妻吵架才能沟通；配巽水：后劲不足、损本宫",
+         "配巽水：耳根子软、异性缘好", "夫妻是不是吵了才说得上话"),
+        ("破军倾斜砂、单肠路", "破军倾斜：老父、三房意外；上午火砂：车祸头脚伤",
+         "乾卦缺：算恶水、富而不贵", "西北有没有佛堂厨房、火砂"),
+    ],
+    "亥": [
+        ("头、肾囊、血液、泌尿；血压血脂血糖", "肺气不宣、疝气脱肛、器官下陷",
+         "气足神足但内耗；水冲巳：勤劳脱发闹子媳", "血压血脂血糖、有没有夜啼"),
+        ("思维内核与精神内耗", "气虚神弱、短浅、发富不久长",
+         "气足神足、思维深刻、城府深、内耗", "是深沉还是短浅？内耗重不重"),
+        ("老父／少男", "配寅明水：父与少男相依命",
+         "配壬位：老父糖尿病、三高；冲巳水：闹子媳", "老父身体、子媳关系"),
+        ("可辅助、不可核心", "短浅、只看眼前、发不久长",
+         "思维深、城府深；灰色收入、提成", "是主业还是偏门？发得久不久"),
+        ("对宫巳水，夫君与家风看这里", "配巳水：家风底线失守、名声受损", "—",
+         "家里名声、夫妻底线"),
+        ("高大亥砂、方团水塘", "高大亥砂：发富不久长、钱财耗光；方团水塘：小儿夜啼",
+         "亥砂＋巳水：破车加破油；人杀＋巳丙水：排毒系统受创", "西北有没有大砂、方塘"),
+    ],
+    "庚": [
+        ("头骨、骨骼、肺、大肠", "庚申两字砂：男左女右手骨伤",
+         "骨折、脱臼、癌症；兼水：经络不通、肝气郁结", "骨头、旧伤、癌症家族史"),
+        ("硬核——正着是风控，反着是投机", "急躁莽撞、没有风控",
+         "杀伐果断、有魄力、风险判断准", "遇事算不算退路？"),
+        ("七房（少女）／武职", "配甲水：长子无后、不管孩子",
+         "配壬砂辰砂：二房文武双全；兼水：老二婚闹", "老二这一房、孩子管不管"),
+        ("应对危机的能力", "莽撞投机、赌博以小博大、惹是生非",
+         "风险投资、短线、别人恐慌时进场；投的是精力不是钱", "是创业还是投机？"),
+        ("七房（少女）／老二这一房", "—", "庚申兼水：老二婚闹或家破", "老二这一房的婚"),
+        ("飞刀形、直冲本宅", "飞刀直冲：官司口舌缠身，最忌正对门窗",
+         "配甲水：长房无后；配辰水：长房二房破灾", "西边有没有刀形物正对门窗"),
+    ],
+    "酉": [
+        ("骨骼、小肠、精血、肺、呼吸", "—",
+         "肺主肃降，酉主精血；水不端正则耗", "呼吸、精血"),
+        ("欲望与本我", "纵欲、沉迷、脑子发懵、精虫上脑",
+         "浪漫、兴趣广、欲望可控", "是爱好还是沉迷？"),
+        ("七房（少女）／长房", "配巽水：长女长媳手术灾",
+         "配卯水：女儿婚恋不顺", "女儿、长媳的婚与身体"),
+        ("欲望放大器：吃喝玩乐、学问都是欲望", "配卯水：破财、超前消费、管不住手",
+         "兴趣广，什么都想试", "有没有管不住手的消费"),
+        ("七房（少女）／长房", "直硬冲宅：桃花劫、未婚先孕",
+         "细条斜飞：风流不顾家、妻子独守空房；不离婚也必有一人重病", "婚姻出没出问题？"),
+        ("直硬冲宅、脏乱闭塞", "直硬冲宅：桃花劫、私胎、长房绝后",
+         "细条斜飞：比宽大水更散", "酉位是不是堆杂物、常年不开窗"),
+    ],
+    "辛": [
+        ("肺、牙、咽喉、胸", "辛砂：呼吸系统病、医药难调；配乙水：肝病、小儿受害",
+         "—", "久咳、咽炎、牙病"),
+        ("人情世故：心里有没有爱", "怨气重、着相、话语带刺、思虑重火气大",
+         "心软、会表达、让人如沐春风", "是真心还是技巧？"),
+        ("七房（少女）／长媳", "配乙水：孩子体弱、说话迟",
+         "配乙卯砂：长媳贤惠孝顺", "长媳、小儿"),
+        ("以口为业、会办事", "辛戌兼顾砂：牢狱官非、家财破",
+         "律师、教师、文艺、讲台", "是不是靠嘴吃饭？"),
+        ("七房（少女）／长媳", "—", "配乙卯砂：长媳贤惠、对宫相催", "长媳这一门"),
+        ("尖刀形、刀剑明露", "尖刀直冲：肺病难调、医药无效；刀剑明露：刑罚、动刀",
+         "辛戌兼水：以口为业", "西边有没有刀剑利器明露"),
+    ],
+}
+
+
+# 卦体六维：只从 Ⅱ「卦体 · X卦整体」的论断、见水总断、见砂一句话里压句，
+# 按与山级相同的六维归位。卦没有单列的一维留「—」，不替课堂补写。
+# 顺序固定：身体 / 性格 / 六亲 / 事业财运 / 婚姻 / 形煞。
+GUA_DIM = {
+    "坎": {
+        "lead": "坎是一家的「藏」——藏得住，才谈得上发。",
+        "w": "精气神差，财运跟着不佳，妇科也容易出问题。",
+        "s": "坎要「实」，实才藏得住；环抱砂最优，砂太近则不分房份、皆应。",
+        "d": ["生殖泌尿与下丹田、耳道体液、肾功能", "抗压与容错率、逆商",
+              "中男二房；流乾应老父、流艮应三房", "财库、家底、工作能力；水形七桠叉则财产不绵长",
+              "桃花与性能力；坎水见兑离水，少贫中富内妻贤", "七桠叉、寒透风（砂中间断）、逼压宫"],
+    },
+    "坤": {
+        "lead": "坤卦看的是「这个家能不能养人」——养得住人、养得出利润、养得起子孙。",
+        "w": "坤卦见水最关键的一点：阴性因素的干扰。",
+        "s": "二黑砂齐整高大秀，为官清正妻子贤；艮水来照，福寿又双全。",
+        "d": ["消化系统、子宫、脂肪与胸乳", "掌控欲、吝啬、为均",
+              "母亲、众、子孙；养得起子孙", "产能、利润、蕴养；养得出利润",
+              "东南西南并现水，克妻再娶最悲伤；不克不离定淫乱", "二黑砂「完全」＝满卦皆砂；金城环护"],
+    },
+    "震": {
+        "lead": "震卦好，成长上限高；震卦坏，不是没天赋，是上限被压住了。",
+        "w": "震水遇到兑艮砂，一四七房定绝家。",
+        "s": "三碧全体砂，文武共兴家；若配乾兑水，上中一鲜花。",
+        "d": ["肝胆", "奋起、行动力、执行力", "长男、一四七房",
+              "事业、文才、官贵、成长上限与阶级跃迁", "—", "整卦皆砂是吉的前提；上限被压住"],
+    },
+    "巽": {
+        "lead": "巽主「外来的东西进来」，全部吉凶落在「关系」上。",
+        "w": "巽坤顺水最不良；逆水（水口倒左）能留财，顺水就败。",
+        "s": "见砂就是把根儿补齐；根虚则易被牵动。",
+        "d": ["神经、免疫、内分泌；凡外部侵扰、感染、邪风", "进退、柔韧；根儿是虚的，易被牵动",
+              "长女、长媳", "风评、近利；周遭捧你还是攻你", "—",
+              "巽下断，根虚则易被牵动；顺水才坏，逆水能留财"],
+    },
+    "乾": {
+        "lead": "乾主「往上走的盼头」——家风、方向、祖宗庇佑，都是它管。",
+        "w": "乾水流过兑卦出——水过兑宫出武职。",
+        "s": "家风歪、顶梁柱损、身体与灾祸跟上来。",
+        "d": ["头、胸、大肠、肺、右足；头疾、筋骨风湿、肺炎", "刚健主动、果决自尊、自强不息",
+              "父、君王、一把手、贵人、祖宗蒙荫", "方向与纲领、能量的出口；看家风能不能守住财",
+              "火烧天门，男主人压力极大、脾气暴躁，给不了家里好的回馈",
+              "明火烧天门＝西北厨房、正南开门；暗火烧天门＝西北五鬼火"],
+    },
+    "兑": {
+        "lead": "兑是入世之卦，管的是人与外部世界打交道的能力。",
+        "w": "见水「横财」；最怕兑水聚坤出，水从哪儿起、从哪儿出比水有多大更要紧。",
+        "s": "见砂「横祸」；兑卦的毛病常出在「话」上。",
+        "d": ["口、舌、肺、呼吸系统、皮肤、九窍", "刚锐决断、锋芒外露；敢入世的勇气",
+              "少女", "见水横财；人事、官非、口舌、应对危机", "—",
+              "见砂横祸；最怕兑水聚坤出"],
+    },
+}
+
+
+def _desk_dims(name):
+    rows = DESK_DIM.get(name) or []
+    return [{"k": k, "b": r[0], "s": r[1], "w": r[2], "q": r[3]}
+            for k, r in zip(DESK_DIM_KEYS, rows)]
+
+
+def _desk_item(name, gua, color, jq, sy, img, er, liu, links):
+    """一山一台：把 Ⅱ 的七段与 Ⅵ 的五节抽成一屏所需的全套材料。
+
+    只归拢、不改写。见水见砂取经文三（信息最全）与节末总纲，
+    其余整节照收；自查表整表收下，就是问诊清单的骨架。
+    """
+    lx = _md_blocks(er.get("山性类象", []))
+    # 人体、性格、房份已提到六维，这里不再重复；剩下的字义、物性、类象、口诀才是取象。
+    SKIP = {"人体", "身体", "疾病", "性格", "性情", "房份"}
+    facts, cue, seen_tbl = [], "", False
+    for b in lx:
+        if b["k"] == "t" and not seen_tbl:
+            seen_tbl = True
+            facts = [[r[0], r[1]] for r in b["r"]
+                     if len(r) >= 2 and r[0] and r[0].strip() not in SKIP]
+            continue
+        if seen_tbl and b["k"] == "p":
+            cue = b["h"]
+            break
+    if not cue:  # 有的山表格在前、没有收束句，退回本节第一段
+        for b in lx:
+            if b["k"] == "p":
+                cue = b["h"]
+                break
+
+    def water_sand(key):
+        bs = _md_blocks(er.get(key, []))
+        quotes = [b["i"] for b in bs if b["k"] == "q"]
+        tails = [b["h"] for b in bs if b["k"] == "p"]
+        lead = [t for t in tails if "总纲" in t]          # 断事最看重这一段
+        return {"v": max(quotes, key=len)[:5] if quotes else [],  # 经文三信息最全
+                "t": (lead[:1] + tails[-1:]) if lead else tails[-2:]}
+
+    def by_prefix(src, pref):
+        for k, v in src.items():
+            if k.startswith(pref):
+                return {"head": k.split("：", 1)[-1].strip(), "b": _md_blocks(v)}
+        return {"head": "", "b": []}
+
+    ck = []
+    for b in _md_blocks(er.get("自查与理解", [])):
+        if b["k"] == "t":
+            ck = [r for r in b["r"] if any(c.strip() for c in r)]
+            break
+
+    fa = _md_blocks(er.get("技法与布局", []))
+    pz = by_prefix(liu, "飘转")
+    # Ⅱ 的技法节与 Ⅵ 的飘转常是同一张三点定位表，同一屏里只留一份，
+    # Ⅵ 独有的收尾说明（「布局用飘，论断用挖」）仍保留。
+    if pz["b"] and _block_text(fa) and _block_text(pz["b"])[:40] in _block_text(fa):
+        pz = {"head": pz["head"], "b": [b for b in pz["b"] if b["k"] != "t"]}
+
+    return {
+        "n": name, "g": gua, "c": color, "jq": jq, "sy": sy,
+        "img": img[0], "imgD": img[1],
+        "f": facts, "cue": cue,
+        "w": water_sand("见水"), "s": water_sand("见砂"),
+        "xs": _md_blocks(er.get("形煞与叠加", [])),
+        "fa": fa,
+        "jian": by_prefix(liu, "兼"),
+        "dui": by_prefix(liu, "对宫"),
+        "pz": pz,
+        "sw": by_prefix(liu, "深挖"),
+        "err": by_prefix(liu, "最容易用错"),
+        "ck": ck, "lk": links,
+        "dm": _desk_dims(name),
+    }
+
+
 def _step_card(title, meta, labels, values, links, color, note="", owner="", owners=None):
     return {
         "title": title, "meta": meta,
@@ -1640,7 +2622,7 @@ def _step_card(title, meta, labels, values, links, color, note="", owner="", own
 
 
 def build_vis_index(pages, mind_pages, jw_pages):
-    """Ⅶ 可视化线落地页：一张先后天八卦罗盘，点卦或山看全象。
+    """Ⅶ 可视化线落地页：一主三辅——断事台主视图／递进独立可打印／常驻罗盘／断事台内找山面板。
 
     外圈二十四山固定按后天分宫；内圈八卦随时切换先天/后天序位。
     数字、阴阳、方位、象意、节气、类象、性情、卦爻辞集中在这里查阅；
@@ -1774,7 +2756,7 @@ def build_vis_index(pages, mind_pages, jw_pages):
         short, detail = SHAN_IMAGE[n]
         info = BAGUA_INFO[s["gua"]]
         l3.append(_step_card(
-            n + "山", "15山 · 类象",
+            n + "山", f"{len(l3)}山 · 类象",
             ["类象短签", "类象详解", "卦德", "性情"],
             [short, _clean_cell(detail), info["xiang"] + info["de"], _clean_cell(info["xing"])],
             link_map[n], gua_color[s["gua"]], owner=n, owners=[n]))
@@ -1786,7 +2768,7 @@ def build_vis_index(pages, mind_pages, jw_pages):
         n = s["name"]
         sec = er_sec.get(n, {})
         l4.append(_step_card(
-            n + "山", "15山 · 砂水",
+            n + "山", f"{len(l4)}山 · 砂水",
             ["见水", "见砂", "形煞叠加", "技法布局"],
             [_field_from(sec.get("见水", [])), _field_from(sec.get("见砂", [])),
              _field_from(sec.get("形煞与叠加", [])), _field_from(sec.get("技法与布局", []))],
@@ -1818,7 +2800,7 @@ def build_vis_index(pages, mind_pages, jw_pages):
             note = "临卦对照，非兼山" if "不属于兼山" in "\n".join(lines) else ""
             two = [ch for ch in pair if ch in shan_by_name]
             l6.append(_step_card(
-                pair, "兼山 · 7组",
+                pair, f"兼山 · {len(l6)}组",
                 ["成立条件", "砂水走向", "落在谁身上", "易错"],
                 _pad(vals + [err], ["三点齐备才成立", "砂水归边看走向",
                                     "判矛盾转移给谁，不判消灾", "本卦坏了别去催对宫"]),
@@ -1834,7 +2816,7 @@ def build_vis_index(pages, mind_pages, jw_pages):
                 continue
             pair = head.split("：", 1)[-1].strip()
             l7.append(_step_card(
-                pair, "15山 · 对宫",
+                pair, f"{len(l7)}山 · 对宫",
                 ["对宫定位", "本宫判法", "组合推演", "易错"],
                 _pad(_section_fields(lines, 3) + [_field_from(secs.get("最容易用错", []))],
                      ["以本宫为验，再看对宫推向哪边", "砂砂／水水／交叉同看",
@@ -1849,7 +2831,7 @@ def build_vis_index(pages, mind_pages, jw_pages):
             if not head.startswith("飘转"):
                 continue
             l8.append(_step_card(
-                name + "山 · " + head.split("：", 1)[-1].strip(), "15山 · 飘转",
+                name + "山 · " + head.split("：", 1)[-1].strip(), f"{len(l8)}山 · 飘转",
                 ["用神与出处", "第二点", "第三点", "易错"],
                 _pad(_section_fields(lines, 3) + [_field_from(secs.get("最容易用错", []))],
                      ["定用神卦为本山", "取先后天或对宫一位",
@@ -1864,7 +2846,7 @@ def build_vis_index(pages, mind_pages, jw_pages):
             if not head.startswith("深挖"):
                 continue
             l9.append(_step_card(
-                name + "山 · " + head.split("：", 1)[-1].strip(), "13山 · 深挖",
+                name + "山 · " + head.split("：", 1)[-1].strip(), f"{len(l9)}山 · 深挖",
                 ["深挖主题", "落点定义", "关键句", "易错"],
                 _pad(_section_fields(lines, 3) + [_field_from(secs.get("最容易用错", []))],
                      ["深挖找该位置的先天卦", "先求干净，再看怎么体现",
@@ -1877,34 +2859,59 @@ def build_vis_index(pages, mind_pages, jw_pages):
          "desc": "先认清每一山在哪里、属哪卦、交什么节。", "cards": l1},
         {"id": "sanyuan", "no": "02", "name": "三元龙", "unit": "24山 · 一山一卡",
          "desc": "地元问有没有，天元问跟谁，人元问怎么用。", "cards": l2},
-        {"id": "image", "no": "03", "name": "类象性情", "unit": "15山 · 一山一卡",
+        {"id": "image", "no": "03", "name": "类象性情", "unit": f"{len(l3)}山 · 一山一卡",
          "desc": "一山像什么、落在人身上是什么。", "cards": l3},
-        {"id": "shanshui", "no": "04", "name": "砂水断法", "unit": "15山 · 一山一卡",
+        {"id": "shanshui", "no": "04", "name": "砂水断法", "unit": f"{len(l4)}山 · 一山一卡",
          "desc": "见水、见砂、形煞、布局，四格同看。", "cards": l4},
         {"id": "xiantian", "no": "05", "name": "先后天贯通", "unit": "8卦 · 一卦一卡",
          "desc": "先天为体、后天为用，一卦看清两套位。", "cards": l5},
-        {"id": "jianshan", "no": "06", "name": "兼山边界", "unit": "7组 · 一组一卡",
+        {"id": "jianshan", "no": "06", "name": "兼山边界", "unit": f"{len(l6)}组 · 一组一卡",
          "desc": "跨卦、一喜一恶、相邻，三条齐了才判兼山。", "cards": l6},
-        {"id": "duigong", "no": "07", "name": "对宫相催", "unit": "15山 · 一山一卡",
+        {"id": "duigong", "no": "07", "name": "对宫相催", "unit": f"{len(l7)}山 · 一山一卡",
          "desc": "对宫只增强、不调整；先本宫验准，再看对宫推到哪边。", "cards": l7},
-        {"id": "piaozhuan", "no": "08", "name": "飘转布局", "unit": "15山 · 一山一卡",
+        {"id": "piaozhuan", "no": "08", "name": "飘转布局", "unit": f"{len(l8)}山 · 一山一卡",
          "desc": "用神卦、第二点、第三点，三点必须有关联。", "cards": l8},
-        {"id": "shenwa", "no": "09", "name": "深挖与易错", "unit": "13山 · 一山一卡",
+        {"id": "shenwa", "no": "09", "name": "深挖与易错", "unit": f"{len(l9)}山 · 一山一卡",
          "desc": "挖到先天卦，再看最容易翻车的地方。", "cards": l9},
     ]
 
-    data = json.dumps({"guas": guas, "shans": shans, "layers": layers},
+    # ---- 断事台：一座山一屏，把 Ⅱ 七段与 Ⅵ 五节归拢到一处 ----
+    desk = []
+    for s in shans:
+        n = s["name"]
+        if not s["href"] or not er_sec.get(n):
+            continue
+        desk.append(_desk_item(
+            n, s["gua"], gua_color[s["gua"]], s["jieqi"], sy_name[sanyuan_by_shan[n]],
+            SHAN_IMAGE[n], er_sec[n], liu_sec.get(n, {}),
+            {"er": s["href"], "jw": s["jwHref"], "liu": s["liuHref"]}))
+
+    data = json.dumps({"guas": guas, "shans": shans, "layers": layers,
+                       "desk": desk, "guadim": GUA_DIM},
                       ensure_ascii=False).replace("</", "<\\/")
     return (
         '<div class="vis-sec">'
-        '<div class="vis-toolbar" role="tablist" aria-label="可视化视图切换">'
-        '<button type="button" class="view-btn on" data-view-btn="compass" role="tab" aria-selected="true">罗盘视图</button>'
-        '<button type="button" class="view-btn" data-view-btn="steps" role="tab" aria-selected="false">递进视图 · 九层卡片</button>'
+        # ---- 任务入口条：四个入口指向同一份材料，只是看法不同 ----
+        '<div class="task-bar" role="group" aria-label="按事找入口">'
+        '<span class="task-bar-t">我要</span>'
+        '<button type="button" class="task-btn" data-task="compass">认盘<em>看十圈全图</em></button>'
+        '<button type="button" class="task-btn" data-task="steps">通读<em>九层剥到底 · 可打印</em></button>'
+        '<button type="button" class="task-btn on" data-task="desk">断事<em>按山一屏 · 默认</em></button>'
+        '<button type="button" class="task-btn" data-task="find">找山<em>按症状反查</em></button>'
+        '<span class="task-bar-note">四个入口指向同一份材料，只是看法不同。</span>'
         '</div>'
-        '<div class="vis-view is-on" data-view="compass">'
+        # ---- 唯一常驻罗盘：默认只露一条状态条，展开才是十圈全盘 ----
+        '<section class="nav-compass" id="navCompass" aria-label="全盘导航">'
+        '<div class="nc-bar">'
+        '<span class="nc-kicker">全 盘</span>'
+        '<span class="nc-now" id="ncNow">坎卦 · 壬子癸　点开全盘认方位</span>'
+        '<button type="button" class="nc-toggle" id="ncToggle" aria-expanded="false" aria-controls="ncBody">展开十圈罗盘 ▾</button>'
+        '</div>'
+        '<div class="nc-body" id="ncBody" hidden>'
         '<p class="vis-lead">先天八卦与后天八卦同盘两层并置。'
         '由外到内每层只放一类内容：二十四山、节气、后天八卦、洛书数、先天八卦、先天数、后天位、先天位、类象、爻象。'
-        '一圈一行、居中排布；点卦或点山，各圈同步高亮，下面随出详解。</p>'
+        '一圈一行、居中排布；点卦或点山，各圈同步高亮，下面随出详解。'
+        '在断事台里点山，会把那一山直接送到下面一屏；在通读里点卦或点山，会切到对应的剥茧路线。</p>'
         '<div class="bp-legend" role="note">'
         '<span class="bp-legend-t">由外到内</span>'
         '<span><i>1</i>二十四山</span><span><i>2</i>节气</span>'
@@ -1937,12 +2944,53 @@ def build_vis_index(pages, mind_pages, jw_pages):
         '<p>最外圈二十四山按后天分宫。点山看节气与象意，已讲的山再直达正文、经文与技法。</p>'
         '</div></li>'
         '</ul></div>'
+        '<button type="button" class="nc-close" id="ncClose">收起十圈罗盘 ↑</button>'
         '</div>'
+        '</section>'
+        # ---- 两个主 tab：断事台为默认主视图，递进独立且可打印 ----
+        '<div class="vis-toolbar" role="tablist" aria-label="可视化视图切换">'
+        '<button type="button" class="view-btn on" data-view-btn="desk" role="tab" aria-selected="true">断事台 · 按山一屏</button>'
+        '<button type="button" class="view-btn" data-view-btn="steps" role="tab" aria-selected="false">递进视图 · 九层通读（可打印）</button>'
+        '</div>'
+        # ---- 主视图：断事台 ----
+        '<div class="vis-view is-on" data-view="desk" id="deskView">'
+        '<div class="desk-intro">'
+        '<span class="eyebrow">断 事 台</span>'
+        '<h2>选一座山，一次看全它的好与坏</h2>'
+        '<p>先看六维——客户说的那句话落到身体、性格、六亲、事业财运、婚姻、形煞哪一维；'
+        '再往下核见水与见砂的原文、兼山与对宫的叠加、怎么调、最容易用错在哪、要拿哪些话去问客户。'
+        '不知道该看哪座山，就展开下面的「找山」：按卦或按六维横比，点山名直接送进这一屏。'
+        '材料全部取自 Ⅱ 卦山线与 Ⅵ 技法线正文，这里只归拢，不另写一份。</p>'
+        '</div>'
+        '<section class="find-panel" id="findPanel" aria-label="按症状找山">'
+        '<div class="fp-bar">'
+        '<span class="fp-kicker">找 山</span>'
+        '<p class="fp-lead">客户先给的是一句话，不是一个范围：先定看多大（全盘八卦 / 一卦三山），'
+        '再定看哪一面（六维）。点山名直接送进下面这一屏。</p>'
+        '<button type="button" class="fp-toggle" id="fpToggle" aria-expanded="false" aria-controls="fpBody">展开八卦六维图 ▾</button>'
+        '</div>'
+        '<div class="fp-body" id="fpBody" hidden>'
+        '<div class="scope-bar">'
+        '<nav class="scope-crumb" id="dimCrumb" aria-label="查事范围"></nav>'
+        '<div class="scope-quick" id="dimQuick" aria-label="直接选卦或选山"></div>'
+        '</div>'
+        '<div class="dim-tabs" id="dimTabs" role="tablist" aria-label="按维度切换"></div>'
+        '<div class="dim-body" id="dimMatrix" aria-live="polite"></div>'
+        '</div>'
+        '</section>'
+        '<div class="desk-wrap">'
+        '<aside class="desk-pick" id="deskPick" aria-label="按卦选山"></aside>'
+        '<div class="desk-main" id="deskMain" aria-live="polite"></div>'
+        '</div>'
+        '</div>'
+        # ---- 辅视图：九层递进，独立可打印 ----
         '<div class="vis-view" data-view="steps" id="stepsView">'
         '<div class="step-intro">'
         '<span class="eyebrow">整 体 与 剥 茧</span>'
-        '<h2>先看全盘，再挑一路剥进去</h2>'
-        '<p>上方整体盘同时看见八卦与二十四山。点一个卦，按卦抽丝；点一座山，按山抽丝。也可以走原来的九层通览。剥开一层，上层就留在上方作茧壳，点壳回看。</p>'
+        '<h2>按学习顺序，把同一份材料讲一遍</h2>'
+        '<p>九层与断事台同源，只是换一种讲法：断事台按一座山一次看全，这里按层逐层剥开，可打印成册。'
+        '挑一条路——九层通览、按卦抽丝、按山抽丝；剥开一层，上层就留在上方作茧壳，点壳回看。'
+        '想回到盘上认方位，点下面的「在十圈全盘上定位」。</p>'
         '<div class="step-tools">'
         '<button type="button" id="prevLayer" class="turn-btn" aria-label="合上一层">← 合上这层</button>'
         '<button type="button" id="nextLayer" class="turn-btn" aria-label="剥开下一层">剥开下一层 →</button>'
@@ -1955,13 +3003,14 @@ def build_vis_index(pages, mind_pages, jw_pages):
         '<button type="button" class="route-btn" data-route="shan" aria-selected="false">按山抽丝</button>'
         '</div>'
         '<div class="peel-overview" id="peelOverview">'
-        '<div class="peel-ov-wheel"><svg id="overviewCompass" viewBox="0 0 1080 1080" role="img" aria-label="整体盘：八卦与二十四山"></svg></div>'
-        '<div class="peel-ov-side">'
-        '<span class="eyebrow">整 体 盘</span>'
+        '<div class="peel-ov-brief">'
+        '<span class="eyebrow">当 前 路 线</span>'
         '<h3 id="ovTitle">八卦与二十四山，同盘并见</h3>'
-        '<p id="ovDesc">点盘上的卦，走卦的剥茧；点盘上的山，走山的剥茧。六卦已讲山可直接进入。</p>'
-        '<div class="ov-picker" id="ovPicker"></div>'
-        '</div></div>'
+        '<p id="ovDesc">九层通览按学习顺序走一遍；也可按卦、按山收窄。想回盘上认方位，用「在十圈全盘上定位」。</p>'
+        '<button type="button" class="ov-compass" id="ovCompassBtn">在十圈全盘上定位 ↗</button>'
+        '</div>'
+        '<div class="peel-ov-side"><div class="ov-picker" id="ovPicker"></div></div>'
+        '</div>'
         '<div class="step-rail" id="stepRail" role="tablist" aria-label="九层递进"></div>'
         '<div class="peel-meter" id="peelMeter" role="note">'
         '<span class="peel-meter-lab">已剥 <b id="peelDone">0</b> 层 · 当前第 <b id="peelNow">1</b> 层 · 余 <b id="peelLeft">8</b> 层</span>'
@@ -3016,7 +4065,8 @@ def build():
                     layout_class=sec_layout,
                     pager='<span class="empty"></span>',
                     foot_line=f"{num} {short}",
-                    foot_pos=f"本节共 {len(items)} 篇",
+                    foot_pos=("一张视图 · 不存正文" if d == VIS_SECTION
+                              else f"本节共 {len(items)} 篇"),
                     foot_sections=foot_sections(),
                     drawer=build_drawer(d, drawer_sub(items)),
                     )
@@ -3810,39 +4860,133 @@ def _seal():
             '</svg>')
 
 
-def _verse_leaf(jw_pages):
-    """首页「经文一叶」：从经文唯一源取壬山见砂第一联，一字不改。
+# ---------- 首页「今日一读」：日期定山，山带一联经文 ----------
+# 一天一山，山名、类象、一联经文随日期换。所有数据构建时从 Ⅴ-经文线/ 与
+# SHAN_IMAGE 读出，页面里另存一份精简 JSON，浏览器按当天日期换——
+# 同一天谁打开都是同一座山；「换一山」只在本地往后翻，不改日序。
+# 原句不写死在模板里：经文只有一个源，改了 source 首页自动跟随。
 
-    原句不写死在模板里——经文只有一个源，改了 source 首页自动跟随。
-    这里是首页内的一屏展示带，不是新页面，也不复述整篇经文。
-    """
-    with open(os.path.join(JINGWEN_DIR, "壬山.md"), encoding="utf-8") as f:
-        lines = [l.strip() for l in f]
-    mine, in_mine = [], False
-    for l in lines:
-        if l.startswith("## "):
-            in_mine = (l[3:].strip() == "我的经文")
+_CN_DIGIT = "〇一二三四五六七八九十"
+
+
+def _cn_num(n):
+    if n <= 10:
+        return _CN_DIGIT[n]
+    if n < 20:
+        return "十" + _CN_DIGIT[n - 10]
+    return _CN_DIGIT[n // 10] + "十" + (_CN_DIGIT[n % 10] if n % 10 else "")
+
+
+def _cn_date(d):
+    return f"{_cn_num(d.month)}月{_cn_num(d.day)}日"
+
+
+def _jw_first_pair(md, key):
+    """取一篇经文里「我的经文」下见砂、见水各自的第一联（两句）。"""
+    out, cur, in_mine = {"见砂": [], "见水": []}, None, False
+    for raw in md.split("\n"):
+        s = raw.strip()
+        if s.startswith("#"):
+            in_mine = s.lstrip("#").strip() == "我的经文"
+            cur = None
             continue
-        if in_mine and l.startswith("> "):
-            mine.append(l[2:].strip())
-    if len(mine) < 2:
-        raise RuntimeError("经文一叶：壬山.md 里取不到两句经文")
-    a, b = html.escape(mine[0]), html.escape(mine[1])
+        if not in_mine:
+            continue
+        if s.startswith("**") and s.strip("*") in ("见砂", "见水"):
+            cur = s.strip("*")
+            continue
+        if cur and s.startswith(">"):
+            out[cur].append(s.lstrip(">").strip())
+    for k, v in out.items():
+        if len(v) < 2:
+            raise RuntimeError(f"今日一读：{key} 的{k}取不到一联")
+    return out
+
+
+def _ii_anchor(slug, shan):
+    """Ⅱ 页里那座山的节锚点。页面此时已生成，直接读，不猜去重规则。"""
+    path = os.path.join(OUT_DIR, slug + ".html")
+    if not os.path.exists(path):
+        return ""
+    s = open(path, encoding="utf-8").read()
+    for m in re.finditer(r'<h2 class="chap" id="([^"]+)">([^<]*)', s):
+        if m.group(2).startswith(shan + "山"):
+            return "#" + m.group(1)
+    return ""
+
+
+def _daily_pool(slan, jw_pages):
+    """今日一读的候选池：已讲、有 Ⅱ 页、Ⅴ 里有我的经文的山。"""
+    jw_slug = {j["gua"]: j["slug"] for j in jw_pages}
+    JW = jingwen_by_key()
+    pool = []
+    for m in mountains():
+        s = m["name"]
+        if m["st"] != "full" or s not in slan:
+            continue
+        key = s + "山"
+        if key not in JW:
+            continue          # Ⅴ 还没这篇（兑卦三山待自编），补上后自动进池
+        gua, md = JW[key]
+        pair = _jw_first_pair(md, key)
+        jp = jw_slug.get(gua)
+        pool.append({
+            "s": s, "n": gua,
+            "k": SHAN_IMAGE[s][0], "d": SHAN_IMAGE[s][1],
+            "ii": slan[s] + ".html" + _ii_anchor(slan[s], s),
+            "jw": (f"{jp}.html#jw-{gua}-{jingwen_seq(key)}-{key}"
+                   if jp else "section-Ⅴ.html"),
+            "a": pair["见砂"][:2], "w": pair["见水"][:2],
+        })
+    return pool
+
+
+def _daily_read(slan, jw_pages):
+    """首页「今日一读」展示带：竖排一联、右侧类象与两个去处。"""
+    pool = _daily_pool(slan, jw_pages)
     first = f'{jw_pages[0]["slug"]}.html' if jw_pages else "section-Ⅴ.html"
+    if not pool:
+        return ('<div class="leaf-in">'
+                '<div class="leaf-side">'
+                '<span class="leaf-kicker">今日一读</span>'
+                '<span class="leaf-side-sub">一山一联　·　原句不改</span>'
+                '</div>'
+                '<div class="leaf-verse"></div>'
+                '<div class="leaf-note">'
+                '<p>经文逐日轮换，先看全篇。</p>'
+                f'<a href="{first}">进入经文线　→</a>'
+                '</div></div>')
+    today = datetime.date.today()
+    day = (today - datetime.date(1970, 1, 1)).days
+    it = pool[day % len(pool)]
+    kind = "w" if day % 2 else "a"
+    pair = it[kind]
+    label = "见水" if kind == "w" else "见砂"
+    esc = html.escape
+    data = json.dumps(pool, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     return (
         '<div class="leaf-in">'
         '<div class="leaf-side">'
-        '<span class="leaf-kicker">经文一叶</span>'
-        '<span class="leaf-side-sub">一山十五度　·　原句不改</span>'
+        '<span class="leaf-kicker">今日一读</span>'
+        '<span class="leaf-side-sub">一山一联　·　原句不改</span>'
         '</div>'
-        f'<div class="leaf-verse"><p>{a}</p><p>{b}</p></div>'
+        f'<div class="leaf-verse"><p id="leafL1">{esc(pair[0])}</p>'
+        f'<p id="leafL2">{esc(pair[1])}</p></div>'
         '<div class="leaf-note">'
-        '<span class="leaf-tag">Ⅴ 经文线　·　壬山　·　见砂</span>'
-        '<p>我的经文与老师经文两栏并排，一卦一页逐篇对读。</p>'
-        f'<a href="{first}">读全篇　→</a>'
+        f'<span class="leaf-day" id="leafDay">{_cn_date(today)}　·　今日</span>'
+        f'<span class="leaf-shan" id="leafShan">{esc(it["n"])}卦 · {esc(it["s"])}山</span>'
+        f'<span class="leaf-tag" id="leafTag">Ⅴ 经文线　·　{label}</span>'
+        f'<p id="leafDetail">{esc(it["d"])}</p>'
+        '<div class="leaf-links">'
+        f'<a id="leafIi" href="{it["ii"]}">读这一山　→</a>'
+        f'<a id="leafJw" href="{it["jw"]}">对读全篇　→</a>'
+        '</div>'
+        '<button class="leaf-next" id="leafNext" type="button" '
+        'title="今日一读由日期定，也可以自己往后翻">换一山</button>'
         f'<span class="seal">{_seal()}</span>'
         '</div>'
         '</div>'
+        f'<script type="application/json" id="dailyPool">{data}</script>'
     )
 
 
@@ -3861,7 +5005,7 @@ def build_index(pages, mind_pages, jw_pages):
                 bymind=_by_mind(mind_pages),
                 byjw=_by_jw(jw_pages, pages),
                 recent=_recent(pages, mind_pages, jw_pages),
-                verse_leaf=_verse_leaf(jw_pages),
+                verse_leaf=_daily_read(slan, jw_pages),
                 seal=_seal(),
                 first_link=f"{first_slug}.html",
                 foot_sections=foot_sections(),
