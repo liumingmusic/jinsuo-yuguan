@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1b3a46">
+<meta name="description" content="三元命卦速查与八宅磁场推演：单人命卦、两人合参、流年消长。传统文化研究工具，结论仅供参考。">
+<meta name="format-detection" content="telephone=no">
+<title>三元命 · 磁场推演 · 金锁玉关</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='49' fill='%23ffffff' stroke='%231b3a46' stroke-width='3'/%3E%3Cpath d='M50 3 A47 47 0 0 1 50 97 Z' fill='%231b3a46'/%3E%3Ccircle cx='50' cy='73.5' r='23.5' fill='%23ffffff'/%3E%3Ccircle cx='50' cy='26.5' r='23.5' fill='%231b3a46'/%3E%3Ccircle cx='50' cy='26.5' r='6' fill='%23ffffff'/%3E%3Ccircle cx='50' cy='73.5' r='6' fill='%231b3a46'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css?v=71c5b844" />
+<style>/* 金锁玉关 · 工具线统一外壳：顶栏 / 抽屉 / 页脚 / 工具题头 / 视觉重皮。
+   由 build.py 注入产物，工具自身的三件套保持可独立维护。 */
+:root{
+  --jy-bg:#fff;--jy-bg-2:#fafaf7;--jy-bg-3:#f2f2ec;--jy-bg-4:#eaeae2;
+  --jy-ink:#12181b;--jy-ink-2:#49555c;--jy-ink-3:#8a9499;--jy-ink-4:#b6bec2;
+  --jy-line:#e6e6df;--jy-line-2:#f0f0e9;
+  --jy-brand:#1b3a46;--jy-brand-2:#2c6a7c;--jy-brand-soft:#eaf2f4;--jy-brand-line:#cfe0e4;
+  --jy-gold:#a67c3d;--jy-gold-2:#c9a86a;--jy-gold-soft:#faf6ec;
+  --jy-sand:#a3543a;--jy-sand-soft:#fbf0eb;
+  --jy-serif:"Songti SC","Noto Serif SC","Source Han Serif SC","SimSun",serif;
+  --jy-sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+  --jy-nav-h:64px;--jy-shell:1800px;--jy-radius:14px;
+  --jy-shadow-1:0 1px 2px rgba(18,24,27,.04),0 4px 14px rgba(18,24,27,.05);
+  --jy-shadow-2:0 2px 4px rgba(18,24,27,.04),0 16px 40px rgba(18,24,27,.10);
+}
+body.tool-fengshui,body.tool-sanyuan{
+  --bg:var(--jy-bg);--bg-2:var(--jy-bg-2);--bg-3:var(--jy-bg-3);--bg-4:var(--jy-bg-4);
+  --ink:var(--jy-ink);--ink-2:var(--jy-ink-2);--ink-3:var(--jy-ink-3);--ink-4:var(--jy-ink-4);
+  --line:var(--jy-line);--line-2:var(--jy-line-2);
+  --brand:var(--jy-brand);--brand-2:var(--jy-brand-2);--brand-soft:var(--jy-brand-soft);--brand-line:var(--jy-brand-line);
+  --gold:var(--jy-gold);--gold-2:var(--jy-gold-2);--gold-soft:var(--jy-gold-soft);
+  --water:var(--jy-brand-2);--sand:var(--jy-sand);--sand-soft:var(--jy-sand-soft);
+  --serif:var(--jy-serif);--sans:var(--jy-sans);--nav-h:var(--jy-nav-h);--shell:var(--jy-shell);
+  --radius:var(--jy-radius);--shadow-1:var(--jy-shadow-1);--shadow-2:var(--jy-shadow-2);
+  --paper:var(--jy-bg-2);--card:var(--jy-bg);--border:var(--jy-line);
+  --primary:var(--jy-brand);--azure:var(--jy-brand-2);--danger:var(--jy-sand);--good:var(--jy-brand-2);
+  --muted:var(--jy-ink-3);--surface:var(--jy-bg);--ink-soft:var(--jy-ink-2);
+  --qing:var(--jy-brand-2);--qing-d:var(--jy-brand);--qing-l:var(--jy-brand-soft);
+  --zhu:var(--jy-sand);--zhu-l:var(--jy-sand-soft);--ink2:var(--jy-ink-2);--ink3:var(--jy-ink-3);--r:var(--jy-radius);
+  background:var(--jy-bg);color:var(--jy-ink);font:400 15px/1.72 var(--jy-sans);
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+}
+body.tool-fengshui{height:auto;min-height:100vh;overflow:visible;display:flex;flex-direction:column}
+body.tool-sanyuan{overflow-x:hidden;padding:0}
+body.tool-fengshui input,body.tool-fengshui button,body.tool-fengshui select,
+body.tool-sanyuan input,body.tool-sanyuan button,body.tool-sanyuan select{font-family:var(--jy-sans)}
+body.tool-fengshui input[type=range],body.tool-sanyuan input[type=range],
+body.tool-fengshui input[type=checkbox],body.tool-sanyuan input[type=checkbox]{accent-color:var(--jy-brand-2)}
+body.tool-fengshui input:focus,body.tool-sanyuan input:focus,
+body.tool-fengshui select:focus,body.tool-sanyuan select:focus{outline:none;border-color:var(--jy-brand-2);box-shadow:0 0 0 3px rgba(44,106,124,.10)}
+
+/* ---------- 全站同款顶栏 ---------- */
+.nav{position:sticky;top:0;z-index:300;flex:none;background:rgba(255,255,255,.9);border-bottom:1px solid var(--jy-line);-webkit-backdrop-filter:saturate(1.8) blur(14px);backdrop-filter:saturate(1.8) blur(14px)}
+.nav-in{width:100%;max-width:var(--jy-shell);margin:0 auto;height:var(--jy-nav-h);padding:0 32px;display:flex;align-items:center;gap:34px}
+.logo{display:flex;align-items:center;gap:10px;flex:none;font:16.5px/1.2 var(--jy-serif);letter-spacing:.1em;color:var(--jy-ink);white-space:nowrap;text-decoration:none}
+.logo:hover{text-decoration:none}
+.logo .mark{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;flex:none;background:linear-gradient(150deg,var(--jy-brand),#26525f);color:#fff;box-shadow:0 1px 3px rgba(27,58,70,.3)}
+.logo .mark svg{display:block;width:16px;height:16px}
+.logo em{font-style:normal;color:var(--jy-ink-3);font-size:13px;letter-spacing:.06em;margin-left:2px}
+.nav-links{display:flex;align-items:center;gap:2px;min-width:0}
+.nav-links a{padding:7px 13px;border-radius:8px;font-size:14px;color:var(--jy-ink-2);white-space:nowrap;text-decoration:none;transition:background .15s,color .15s}
+.nav-links a:hover{background:var(--jy-bg-3);color:var(--jy-ink);text-decoration:none}
+.nav-links a.on{color:var(--jy-brand);font-weight:600;background:var(--jy-brand-soft)}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:10px;flex:none}
+.btn-line{display:inline-flex;align-items:center;padding:8px 14px;border:1px solid var(--jy-line);border-radius:9px;font-size:13px;color:var(--jy-ink-2);background:var(--jy-bg);text-decoration:none;white-space:nowrap}
+.btn-line:hover{border-color:var(--jy-ink-4);color:var(--jy-ink);background:var(--jy-bg-2);text-decoration:none}
+.nav-toggle{display:none;height:38px;flex:none;padding:0 13px;border:1px solid var(--jy-line);border-radius:10px;background:var(--jy-bg);color:var(--jy-ink-2);cursor:pointer;align-items:center;gap:8px;font-family:inherit;font-size:13px;font-weight:500;letter-spacing:.08em}
+.nav-toggle .nt-bars{position:relative;display:block;width:16px;height:12px;flex:none}
+.nav-toggle .nt-bars i{position:absolute;left:0;display:block;width:16px;height:1.8px;border-radius:2px;background:currentColor}
+.nav-toggle .nt-bars i:nth-child(1){top:0}.nav-toggle .nt-bars i:nth-child(2){top:5.1px}.nav-toggle .nt-bars i:nth-child(3){top:10.2px}
+.nav-toggle .nt-close{display:none}
+body.drawer-open .nav-toggle .nt-bars i:nth-child(1){transform:translateY(5.1px) rotate(45deg)}
+body.drawer-open .nav-toggle .nt-bars i:nth-child(2){opacity:0}
+body.drawer-open .nav-toggle .nt-bars i:nth-child(3){transform:translateY(-5.1px) rotate(-45deg)}
+body.drawer-open .nav-toggle .nt-menu{display:none}body.drawer-open .nav-toggle .nt-close{display:inline}
+
+/* ---------- 工具题头 ---------- */
+.tool-head{flex:none;border-bottom:1px solid var(--jy-line);background:linear-gradient(180deg,var(--jy-bg),var(--jy-bg-2))}
+.tool-head-in{max-width:var(--jy-shell);margin:0 auto;padding:22px 40px 20px}
+.tool-head .crumb{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 8px;font-size:12.5px;color:var(--jy-ink-3)}
+.tool-head .crumb a{color:var(--jy-ink-3);text-decoration:none}.tool-head .crumb a:hover{color:var(--jy-brand)}
+.tool-head .crumb .sep{color:var(--jy-ink-4)}
+.tool-title-row{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.tool-head h1{margin:0;font:600 clamp(27px,2.8vw,36px)/1.3 var(--jy-serif);letter-spacing:.01em;color:var(--jy-ink)}
+.tool-head .subtitle{margin:6px 0 0;font-size:14px;line-height:1.7;color:var(--jy-ink-3)}
+.tool-badge{display:inline-flex;align-items:center;gap:7px;flex:none;padding:6px 12px;border:1px solid var(--jy-brand-line);border-radius:999px;background:var(--jy-brand-soft);color:var(--jy-brand);font-size:12px;font-weight:600}
+.tool-badge::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--jy-brand-2)}
+
+/* ---------- 全站同款页脚 ---------- */
+.foot{flex:none;border-top:1px solid var(--jy-line);background:var(--jy-bg-2);font-size:13.5px;color:var(--jy-ink-2)}
+.foot-in{max-width:var(--jy-shell);margin:0 auto;padding:42px 32px 34px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1.1fr);gap:36px 56px;align-items:start}
+.foot p.foot-tag{margin:0;line-height:1.9;color:var(--jy-ink-3)}
+.foot-col h6{display:flex;align-items:center;gap:12px;margin:3px 0 14px;font-size:11px;font-weight:600;letter-spacing:.2em;color:var(--jy-ink-3);font-family:var(--jy-sans)}
+.foot-col h6::after{content:"";flex:1;height:1px;background:var(--jy-line)}
+.foot p{margin:0 0 8px;line-height:1.9}
+.foot-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 14px}
+.foot-links a{display:block;padding:5px 0;font-size:13.5px;color:var(--jy-ink-2);white-space:nowrap;text-decoration:none}
+.foot-links a:hover{color:var(--jy-brand)}
+.foot .brandline{display:flex;align-items:center;gap:10px;margin-bottom:14px;font:16px/1.3 var(--jy-serif);color:var(--jy-ink);letter-spacing:.08em}
+.foot .brandline .mark{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;background:var(--jy-brand);color:#fff}
+.foot .brandline .mark svg{width:13px;height:13px}
+.foot-bar{max-width:var(--jy-shell);margin:0 auto;padding:16px 32px 22px;border-top:1px solid var(--jy-line);display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--jy-ink-3)}
+.foot-bar .foot-top{color:var(--jy-ink-3);text-decoration:none;border-bottom:1px solid transparent}.foot-bar .foot-top:hover{color:var(--jy-gold);border-bottom-color:var(--jy-gold-2)}
+
+/* ---------- 抽屉 ---------- */
+.drawer,.scrim{display:none}
+.d-sub{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.d-sub li a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--jy-line);border-radius:10px;color:var(--jy-ink);font-size:13.5px;text-decoration:none}
+.d-sub li a:hover{border-color:var(--jy-ink-4)}
+.d-sub li a em{font-style:normal;font-size:11.5px;color:var(--jy-ink-4)}
+
+/* ---------- ① 风水论断推演：三栏工作台 ---------- */
+.tool-fengshui .work{flex:1 0 auto;min-height:620px}
+.tool-fengshui .toolbar{flex:none;gap:12px;padding:10px 24px;min-height:56px;background:var(--jy-bg);border-bottom:1px solid var(--jy-line);box-shadow:none}
+.tool-fengshui .toolbar h1{display:none}.tool-fengshui .step-tip{font-size:12.5px;color:var(--jy-ink-3)}.tool-fengshui .step-tip b{color:var(--jy-brand);font-weight:600}
+.tool-fengshui .btn{font-size:13px;font-weight:500;border:1px solid var(--jy-brand);border-radius:9px;color:#fff;background:var(--jy-brand);padding:7px 15px;transition:.18s}
+.tool-fengshui .btn:hover{background:var(--jy-brand-2);border-color:var(--jy-brand-2);color:#fff;transform:translateY(-1px)}
+.tool-fengshui .btn.ghost{background:var(--jy-bg);color:var(--jy-ink-2);border-color:var(--jy-line)}
+.tool-fengshui .btn.ghost:hover{background:var(--jy-bg-3);color:var(--jy-ink);border-color:var(--jy-ink-4);transform:none}
+.tool-fengshui .btn.on{background:var(--jy-brand-soft);border-color:var(--jy-brand-line);color:var(--jy-brand)}
+.tool-fengshui .mini{border:1px solid var(--jy-line);color:var(--jy-ink-2);background:var(--jy-bg);border-radius:7px}
+.tool-fengshui .mini:hover{border-color:var(--jy-brand-line);color:var(--jy-brand);background:var(--jy-brand-soft)}
+.tool-fengshui .side{background:var(--jy-bg);color:var(--jy-ink);padding:18px 18px 28px}
+.tool-fengshui .side.steps{width:264px;border-right:1px solid var(--jy-line)}.tool-fengshui .side.info{width:248px;border-left:1px solid var(--jy-line)}
+.tool-fengshui .stepnav{gap:6px;margin-bottom:20px}
+.tool-fengshui .step{gap:10px;font-size:13.5px;padding:9px 11px;border-radius:9px;border:1px solid var(--jy-line);background:var(--jy-bg);color:var(--jy-ink-2)}
+.tool-fengshui .step i{width:21px;height:21px;background:var(--jy-bg-3);color:var(--jy-ink-3);font-family:var(--jy-sans)}
+.tool-fengshui .step:hover{border-color:var(--jy-brand-line);color:var(--jy-ink);background:var(--jy-bg-2)}
+.tool-fengshui .step.on{background:var(--jy-brand-soft);border-color:var(--jy-brand-line);color:var(--jy-brand);font-weight:600}.tool-fengshui .step.on i{background:var(--jy-brand);color:#fff}
+.tool-fengshui .grp-title{font-family:var(--jy-sans);font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--jy-ink);border-left:3px solid var(--jy-gold);padding-left:10px}
+.tool-fengshui .hint{font-size:11.8px;color:var(--jy-ink-3);line-height:1.7}.tool-fengshui .hint.warn{color:var(--jy-sand)}
+.tool-fengshui .info-dot{border-color:var(--jy-line);color:var(--jy-ink-3);background:var(--jy-bg);font-family:var(--jy-sans)}
+.tool-fengshui .info-dot:hover{background:var(--jy-brand);border-color:var(--jy-brand);color:#fff}
+.tool-fengshui .help-modal{background:rgba(9,15,18,.48)}
+.tool-fengshui .help-card{border:1px solid var(--jy-line);border-radius:var(--jy-radius);background:var(--jy-bg);box-shadow:var(--jy-shadow-2)}
+.tool-fengshui .hc-head h3{font:600 18px/1.4 var(--jy-serif);color:var(--jy-ink)}.tool-fengshui .hc-sub,.tool-fengshui .help-card p{color:var(--jy-ink-2)}
+.tool-fengshui .help-card h4{color:var(--jy-brand);font-size:13px}.tool-fengshui .help-card b{color:var(--jy-brand)}
+.tool-fengshui .hc-close{border-color:var(--jy-line);background:var(--jy-bg);color:var(--jy-ink-2)}.tool-fengshui .hc-close:hover{background:var(--jy-sand);border-color:var(--jy-sand)}
+.tool-fengshui .kv,.tool-fengshui .style-row{border-bottom:1px dashed var(--jy-line);color:var(--jy-ink-2)}
+.tool-fengshui .kv span:first-child,.tool-fengshui .style-row>label{color:var(--jy-ink-3)}.tool-fengshui .style-row .pct,.tool-fengshui .theta-out{color:var(--jy-brand-2)}
+.tool-fengshui input[type=number],.tool-fengshui input[type=text]{border:1px solid var(--jy-line);border-radius:8px;color:var(--jy-ink);background:var(--jy-bg)}
+.tool-fengshui .chk{color:var(--jy-ink-2)}.tool-fengshui .field-row{background:var(--jy-bg-2);border-left-width:3px;border-radius:8px;color:var(--jy-ink)}
+.tool-fengshui .field-row.ji{border-left-color:var(--jy-brand-2)}.tool-fengshui .field-row.xiong{border-left-color:var(--jy-sand)}.tool-fengshui .field-row.fu{border-left-color:var(--jy-gold)}.tool-fengshui .field-row .g{color:var(--jy-brand)}
+.tool-fengshui .dir{border:1px solid var(--jy-line);color:var(--jy-ink-2);background:var(--jy-bg);border-radius:8px}
+.tool-fengshui .dir:hover,.tool-fengshui .dir.on{background:var(--jy-brand-soft);border-color:var(--jy-brand-line);color:var(--jy-brand)}
+.tool-fengshui .poly-item,.tool-fengshui .yq-block,.tool-fengshui .yq-opt{border:1px solid var(--jy-line);background:var(--jy-bg);border-radius:10px}
+.tool-fengshui .poly-item.on,.tool-fengshui .yq-opt.on{background:var(--jy-brand-soft);border-color:var(--jy-brand-line);box-shadow:0 0 0 2px rgba(44,106,124,.08)}
+.tool-fengshui .yq-block.off{background:var(--jy-bg-2)}.tool-fengshui .pi-del{border-color:var(--jy-line);background:var(--jy-bg);color:var(--jy-ink-2)}
+.tool-fengshui .pi-del:hover{background:var(--jy-sand-soft);border-color:var(--jy-sand);color:var(--jy-sand)}
+.tool-fengshui .yq-opt .t,.tool-fengshui .yq-head{color:var(--jy-ink)}.tool-fengshui .yq-opt .d,.tool-fengshui .yq-note,.tool-fengshui .yq-res,.tool-fengshui .empty{color:var(--jy-ink-3)}
+.tool-fengshui .yq-head .tag{border:1px solid var(--jy-line);color:var(--jy-ink-3)}.tool-fengshui .yq-chip,.tool-fengshui .yq-res .yq-row{background:var(--jy-bg-2);border-left-color:var(--jy-gold);color:var(--jy-ink)}
+.tool-fengshui .canvas-outer{background:var(--jy-bg-2)}
+.tool-fengshui .canvas-wrap{padding:24px;background-color:var(--jy-bg-2);background-image:linear-gradient(rgba(18,24,27,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(18,24,27,.025) 1px,transparent 1px);background-size:28px 28px}
+.tool-fengshui .canvas-wrap::-webkit-scrollbar-thumb{background:var(--jy-bg-4);border-radius:6px;border:3px solid transparent;background-clip:content-box}
+.tool-fengshui .stage{border:1px solid var(--jy-line);border-radius:12px;background:var(--jy-bg);box-shadow:var(--jy-shadow-1)}
+.tool-fengshui .zoombar{background:rgba(255,255,255,.96);border:1px solid var(--jy-line);border-radius:10px;box-shadow:var(--jy-shadow-1);font-family:var(--jy-sans)}
+.tool-fengshui .zoombar button:hover{background:var(--jy-brand-soft);color:var(--jy-brand)}.tool-fengshui .zoombar .zb-sep{background:var(--jy-line)}
+.tool-fengshui #compass .c-close{border-color:var(--jy-line);background:var(--jy-bg);color:var(--jy-ink-2)}.tool-fengshui #compass .c-close:hover{background:var(--jy-sand);border-color:var(--jy-sand);color:#fff}
+.tool-fengshui .help{flex:none;background:var(--jy-bg);border-top:1px solid var(--jy-line);color:var(--jy-ink-3);font-size:11.8px;padding:8px 24px}.tool-fengshui .help b{color:var(--jy-brand)}
+
+/* ---------- ② 三元命：文档式工具页 ---------- */
+.tool-sanyuan .wrap{max-width:1120px;margin:0 auto;padding:0 40px 56px}.tool-sanyuan .hd,.tool-sanyuan .ft{display:none}
+.tool-sanyuan .disc{margin:24px 0 20px;border:1px solid var(--jy-line);border-radius:var(--jy-radius);background:var(--jy-bg);box-shadow:var(--jy-shadow-1);overflow:hidden}
+.tool-sanyuan .disc-h{color:var(--jy-sand);font-size:13px;letter-spacing:.05em;padding:12px 16px;background:var(--jy-sand-soft);border-bottom:1px solid transparent}
+.tool-sanyuan .disc.open .disc-h{border-bottom-color:#ead9d0}.tool-sanyuan .disc-h svg path,.tool-sanyuan .disc-h svg circle{stroke:var(--jy-sand);fill:var(--jy-sand)}.tool-sanyuan .disc-h .arrow{color:var(--jy-sand)}
+.tool-sanyuan .disc-b{border-top-color:#ead9d0;color:var(--jy-ink-2);background:var(--jy-bg)}.tool-sanyuan .disc-b b{color:var(--jy-sand)}.tool-sanyuan .disc-b .sign{border-top:1px dashed #ead9d0;color:var(--jy-ink-3)}
+.tool-sanyuan .tabs{display:flex;gap:4px;background:var(--jy-bg-2);border:1px solid var(--jy-line);border-radius:12px;padding:5px;margin-bottom:20px}
+.tool-sanyuan .tab{border:0;background:transparent;color:var(--jy-ink-2);font-size:14px;letter-spacing:.02em;border-radius:8px;min-height:42px;transition:.18s}
+.tool-sanyuan .tab:hover{color:var(--jy-brand);background:var(--jy-bg-3)}.tool-sanyuan .tab.on{background:var(--jy-brand-soft);color:var(--jy-brand);font-weight:600;box-shadow:inset 0 0 0 1px var(--jy-brand-line)}
+.tool-sanyuan .card{background:var(--jy-bg);border:1px solid var(--jy-line);border-radius:var(--jy-radius);padding:22px 24px;box-shadow:var(--jy-shadow-1)}.tool-sanyuan .card+.card{margin-top:16px}
+.tool-sanyuan .fld label{font-size:12.5px;color:var(--jy-ink-3);letter-spacing:.04em}
+.tool-sanyuan .fld input,.tool-sanyuan .fld select{height:42px;border:1px solid var(--jy-line);border-radius:9px;background:var(--jy-bg);color:var(--jy-ink);font-size:15px}
+.tool-sanyuan .btn{height:42px;border:0;border-radius:9px;background:var(--jy-brand);color:#fff;font-size:14px;letter-spacing:.06em;box-shadow:none;transition:.18s}
+.tool-sanyuan .btn:hover{background:var(--jy-brand-2);transform:translateY(-1px);box-shadow:var(--jy-shadow-1)}.tool-sanyuan .btn.zhu{background:var(--jy-sand)}.tool-sanyuan .btn.zhu:hover{background:#8d4630}
+.tool-sanyuan .hint{color:var(--jy-ink-3)}.tool-sanyuan .hint b{color:var(--jy-brand)}
+.tool-sanyuan .seg{background:var(--jy-bg-3);border:1px solid var(--jy-line);border-radius:10px}.tool-sanyuan .seg-b{font-size:12.5px;color:var(--jy-ink-2);border-radius:7px}.tool-sanyuan .seg-b.on{background:var(--jy-bg);color:var(--jy-brand);box-shadow:var(--jy-shadow-1)}
+.tool-sanyuan .y1{background:var(--jy-sand)}.tool-sanyuan .y0 b{background:var(--jy-ink)}
+.tool-sanyuan .gua-badge{background:var(--jy-brand-soft);border:1px solid var(--jy-brand-line);border-radius:var(--jy-radius)}
+.tool-sanyuan .gua-badge .gn{font-family:var(--jy-serif);color:var(--jy-brand)}.tool-sanyuan .gua-badge .gd{color:var(--jy-brand-2)}
+.tool-sanyuan .gua-meta h2{font-family:var(--jy-serif);color:var(--jy-ink)}.tool-sanyuan .gua-x{border-left-color:var(--jy-brand-line);color:var(--jy-ink-2)}
+.tool-sanyuan .tag{border-radius:999px;font-size:12px}.tool-sanyuan .tag.si{background:var(--jy-sand-soft);color:var(--jy-sand);border-color:#ead9d0}
+.tool-sanyuan .tag.east{background:var(--jy-brand-soft);color:var(--jy-brand);border-color:var(--jy-brand-line)}.tool-sanyuan .tag.west{background:var(--jy-gold-soft);color:var(--jy-gold);border-color:#eadfc6}
+.tool-sanyuan .sec-t{font-family:var(--jy-serif);color:var(--jy-ink);letter-spacing:.04em}.tool-sanyuan .sec-t::before{background:var(--jy-gold);border-radius:2px}
+.tool-sanyuan .grid9{gap:10px}.tool-sanyuan .cell{border:1px solid var(--jy-line);border-radius:11px;background:var(--jy-bg);box-shadow:var(--jy-shadow-1)}
+.tool-sanyuan .cell .cd,.tool-sanyuan .cell .cl{color:var(--jy-ink-3)}.tool-sanyuan .cell .cg{font-family:var(--jy-serif);color:var(--jy-ink)}
+.tool-sanyuan .cell.mid{background:var(--jy-brand);border-color:var(--jy-brand)}.tool-sanyuan .cell.mid .cd,.tool-sanyuan .cell.mid .cg,.tool-sanyuan .cell.mid .cr{color:#fff}.tool-sanyuan .cell.mid .cl{background:rgba(255,255,255,.2);color:#fff}
+.tool-sanyuan .r-shengqi{background:var(--jy-sand-soft);color:var(--jy-sand)}.tool-sanyuan .r-tianyi{background:var(--jy-gold-soft);color:var(--jy-gold)}.tool-sanyuan .r-yannian{background:var(--jy-brand-soft);color:var(--jy-brand-2)}
+.tool-sanyuan .r-fuwei{background:var(--jy-bg-3);color:var(--jy-ink-2)}.tool-sanyuan .r-huohai{background:var(--jy-bg-3);color:#6e7a80}.tool-sanyuan .r-liusha{background:#e5e9ea;color:#49555c}
+.tool-sanyuan .r-jueming{background:#d9dfe1;color:#2b3539}.tool-sanyuan .r-wugui{background:#cbd4d7;color:var(--jy-ink)}
+.tool-sanyuan .rc{border:1px solid var(--jy-line);border-radius:12px;background:var(--jy-bg);box-shadow:var(--jy-shadow-1)}.tool-sanyuan .rc-n{font-family:var(--jy-serif);color:var(--jy-ink)}
+.tool-sanyuan .rc-s,.tool-sanyuan .rc-use{color:var(--jy-ink-3)}.tool-sanyuan .rc-ctx{background:var(--jy-brand-soft);color:var(--jy-brand)}.tool-sanyuan .rc-tx{color:var(--jy-ink)}
+.tool-sanyuan .rc-pos{background:var(--jy-gold-soft);border-left-color:var(--jy-gold);color:var(--jy-ink-2)}.tool-sanyuan .rc-rel span{color:var(--jy-ink-2)}.tool-sanyuan .rc-rel b{color:var(--jy-brand)}
+.tool-sanyuan .rc-use,.tool-sanyuan .yao-conc{border-top:1px dashed var(--jy-line)}.tool-sanyuan .rc-yao{background:var(--jy-brand-soft);border-left-color:var(--jy-brand-2);color:var(--jy-ink-2)}.tool-sanyuan .rc-yao b{color:var(--jy-brand)}
+.tool-sanyuan .yao-cmp{border:1px solid var(--jy-line);border-radius:12px;background:var(--jy-bg)}.tool-sanyuan .yc-h{background:var(--jy-bg-3);color:var(--jy-brand);font-size:11.5px}.tool-sanyuan .yc-row{border-top:1px solid var(--jy-line-2)}
+.tool-sanyuan .yc-row.chg{background:var(--jy-sand-soft)}.tool-sanyuan .yc-fl,.tool-sanyuan .yc-pos{color:var(--jy-ink-3)}.tool-sanyuan .yc-row.chg .yc-fl{color:var(--jy-sand)}
+.tool-sanyuan .yao-conc{color:var(--jy-ink-2)}.tool-sanyuan .yao-conc b{color:var(--jy-sand)}
+.tool-sanyuan .pair-g,.tool-sanyuan .pair-res{border:1px solid var(--jy-line);border-radius:12px;background:var(--jy-bg);box-shadow:var(--jy-shadow-1)}
+.tool-sanyuan .pair-g .pg{font-family:var(--jy-serif);color:var(--jy-brand)}.tool-sanyuan .pair-g .pd,.tool-sanyuan .pair-res .pr-u{color:var(--jy-ink-3)}.tool-sanyuan .pair-op{color:var(--jy-gold)}.tool-sanyuan .pair-res .pr-r{font-family:var(--jy-serif);color:var(--jy-ink)}
+.tool-sanyuan .chart-wrap,.tool-sanyuan .tb-wrap{border:1px solid var(--jy-line);border-radius:12px;background:var(--jy-bg)}.tool-sanyuan .chart-note,.tool-sanyuan .stat{color:var(--jy-ink-2)}.tool-sanyuan .scroll-tip{color:var(--jy-gold)}
+.tool-sanyuan .yr-tb th{color:var(--jy-ink-3);background:var(--jy-bg);border-bottom:1px solid var(--jy-line)}.tool-sanyuan .yr-tb td{border-bottom:1px solid var(--jy-line-2);color:var(--jy-ink)}.tool-sanyuan .yr-tb tr.now{background:var(--jy-brand-soft)}
+.tool-sanyuan .yr-tb .g{font-family:var(--jy-serif)}.tool-sanyuan .yr-tb .lv{color:var(--jy-ink-2)}.tool-sanyuan .wh{color:var(--jy-sand)}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:900px){
+  :root{--jy-nav-h:56px}
+  .nav-in{padding:0 16px;gap:12px}.nav-links{display:none}.nav-toggle{display:flex}.brand-text{display:none}
+  .tool-head-in{padding:18px 20px 16px}.tool-title-row{align-items:flex-start}
+  .foot-in{grid-template-columns:1fr 1fr;padding:34px 20px 26px;gap:28px 30px}.foot-brand{grid-column:1/-1}.foot-bar{padding:15px 20px 20px}
+  .drawer{display:block;position:fixed;top:0;left:0;bottom:0;z-index:420;width:min(84vw,320px);background:var(--jy-bg);border-right:1px solid var(--jy-line);transform:translateX(-101%);transition:transform .32s cubic-bezier(.32,.72,0,1);overflow-y:auto;padding-bottom:calc(26px + env(safe-area-inset-bottom));box-shadow:0 0 44px rgba(18,24,27,.14)}
+  body.drawer-open .drawer{transform:none}
+  .scrim{display:block;position:fixed;inset:0;z-index:410;background:rgba(9,15,18,.44);opacity:0;pointer-events:none;transition:opacity .3s}
+  body.drawer-open .scrim{opacity:1;pointer-events:auto}body.drawer-open{overflow:hidden}
+  .drawer-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 12px 12px 16px;background:var(--jy-bg);border-bottom:1px solid var(--jy-line)}
+  .drawer-head .logo{font-size:15.5px}
+  .drawer-close{width:36px;height:36px;flex:none;padding:0;border:1px solid var(--jy-line);border-radius:9px;background:var(--jy-bg);color:var(--jy-ink-2);font-size:19px;line-height:1;cursor:pointer}
+  .drawer-body{padding:14px 12px 8px}
+  .drawer-body .side-title{margin:22px 0 8px;padding-left:2px;font-size:11px;font-weight:600;letter-spacing:.14em;color:var(--jy-ink-3)}
+  .d-home{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border:1px solid var(--jy-line);border-radius:10px;color:var(--jy-ink);font-size:14.5px;background:var(--jy-bg);text-decoration:none}
+  .d-home em{font-style:normal;font-size:11.5px;color:var(--jy-ink-4);letter-spacing:.08em}.d-home.on{border-color:var(--jy-brand-line);background:var(--jy-brand-soft)}
+  .d-lines{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+  .d-line{display:flex;align-items:center;gap:11px;padding:11px 12px;border:1px solid var(--jy-line);border-radius:10px;color:var(--jy-ink);text-decoration:none}
+  .d-line b{width:27px;height:27px;flex:none;border-radius:8px;display:grid;place-items:center;background:var(--jy-bg-3);color:var(--c,var(--jy-brand));font-family:var(--jy-serif);font-weight:600;font-size:13px}
+  .d-line .d-t{display:flex;flex-direction:column;line-height:1.34;font-size:14.5px}.d-line em{font-style:normal;font-size:11.5px;color:var(--jy-ink-4);letter-spacing:.03em}
+  .d-line.on{border-color:var(--jy-brand-line);background:var(--jy-brand-soft)}.d-line.on b{background:var(--jy-brand-soft);border:1px solid var(--jy-brand-line)}
+}
+@media (max-width:760px){
+  .tool-fengshui{overflow:auto;-webkit-overflow-scrolling:touch}
+  .tool-fengshui .toolbar{flex-wrap:wrap;padding:8px 12px;row-gap:6px}.tool-fengshui .step-tip{display:none}
+  .tool-fengshui .work{flex-direction:column;min-height:0}.tool-fengshui .side{width:100%!important;border-right:0;border-left:0;border-bottom:1px solid var(--jy-line);max-height:none}
+  .tool-fengshui .side.info{border-top:1px solid var(--jy-line)}.tool-fengshui .canvas-outer{flex:none;min-height:60vh}.tool-fengshui .canvas-wrap{padding:14px;overflow:auto}
+  .tool-fengshui .zoombar{position:static;margin:8px 0 0 12px}.tool-fengshui .help{padding:8px 14px}
+  .tool-sanyuan .wrap{padding:0 18px 42px}.tool-sanyuan .card{padding:18px 16px}
+  .foot-in{grid-template-columns:1fr;gap:24px}.foot-brand{grid-column:auto}.foot-links{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:480px){
+  .tool-head-in{padding:16px 14px 14px}.tool-head h1{font-size:25px}.tool-badge{font-size:11px;padding:5px 9px}
+  .foot-in{padding:28px 16px 22px}.foot-bar{padding:14px 16px 18px}
+  .tool-fengshui .btn{font-size:12px;padding:6px 10px}.tool-sanyuan .tabs{gap:2px;padding:4px}.tool-sanyuan .tab{font-size:12.5px;letter-spacing:0}.tool-sanyuan .form{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.tool-fengshui *,.tool-sanyuan *{transition:none!important;animation:none!important}}
+</style></head>
+<body id="top" class="tool-page tool-sanyuan">
+<header class="nav" id="nav"><div class="nav-in"><a class="logo" href="../../index.html"><span class="mark"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.1" stroke="currentColor" stroke-width="1.2"/><path d="M8 2.1 L9.3 8 L8 13.9 L6.7 8 Z" fill="currentColor"/><path d="M2.1 8 L8 6.7 L13.9 8 L8 9.3 Z" fill="currentColor" opacity=".38"/><circle cx="8" cy="8" r="1.2" fill="#c9a86a"/></svg></span>金锁玉关<span class="brand-text">　<em>二十四山</em></span></a><nav class="nav-links"><a class="" href="../../section-Ⅰ.html">Ⅰ 课程线</a><a class="" href="../../section-Ⅱ.html">Ⅱ 卦山线</a><a class="" href="../../section-Ⅲ.html">Ⅲ 作业线</a><a class="" href="../../section-Ⅳ.html">Ⅳ 导图线</a><a class="" href="../../section-Ⅴ.html">Ⅴ 经文线</a><a class="" href="../../section-Ⅵ.html">Ⅵ 技法线</a><a class="" href="../../section-Ⅶ.html">Ⅶ 可视化线</a><a class="" href="../../section-附.html">附 附录</a><a class="on" href="../../section-Ⅷ.html">Ⅷ 工具线</a></nav><div class="nav-right"><a class="btn-line" href="../../section-Ⅷ.html">Ⅷ 工具线</a><button class="nav-toggle" id="navToggle" type="button" aria-label="打开导航" aria-expanded="false" aria-controls="drawer"><span class="nt-bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="nt-menu">菜单</span><span class="nt-close">关闭</span></button></div></div></header><div class="tool-head"><div class="tool-head-in"><div class="crumb"><a href="../../index.html">总览</a><span class="sep">/</span><a href="../../section-Ⅷ.html">Ⅷ 工具线</a><span class="sep">/</span><span>三元命</span></div><div class="tool-title-row"><div><h1>三元命</h1><p class="subtitle">按出生年份与性别推命卦，查看单人命卦、两人合参与前后十年流年。</p></div><span class="tool-badge">单人命卦 · 两人磁场 · 流年推演 · 本地运行</span></div></div></div>
+<div class="wrap">
+
+<header class="hd">
+  <svg class="taiji" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="太极图">
+    <circle cx="50" cy="50" r="49" fill="#ffffff"/>
+    <path d="M50 1 A49 49 0 0 1 50 99 Z" fill="#2c6a7c"/>
+    <circle cx="50" cy="74.5" r="24.5" fill="#ffffff"/>
+    <circle cx="50" cy="25.5" r="24.5" fill="#2c6a7c"/>
+    <circle cx="50" cy="25.5" r="6.5" fill="#ffffff"/>
+    <circle cx="50" cy="74.5" r="6.5" fill="#2c6a7c"/>
+    <circle cx="50" cy="50" r="49" fill="none" stroke="#2c6a7c" stroke-width="1.6"/>
+  </svg>
+  <h1>三元命 · 磁场推演</h1>
+  <p class="sub">依八宅大游年歌，推命卦、断八方、演流年</p>
+</header>
+
+<!-- ========== 免责声明 ========== -->
+<div class="disc" id="disc">
+  <div class="disc-h">
+    <svg width="16" height="16" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+      <path d="M10 1.6L19 18H1L10 1.6z" fill="none" stroke="#a3543a" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M10 7.2v5" stroke="#a3543a" stroke-width="1.7" stroke-linecap="round"/>
+      <circle cx="10" cy="15.1" r="1.05" fill="#a3543a"/>
+    </svg>
+    <span>免责声明 · 使用前请先阅读</span>
+    <span class="arrow">▲</span>
+  </div>
+  <div class="disc-b"><p>本工具为传统文化推演，<b>非预测、非占断、不构成任何决策依据</b>；所有计算仅作文化研究与趣味参考。</p>
+    <p>本工具所依据的「三元命卦」「八宅大游年」「玄空飞星」等，皆属中国传统民俗与术数文化范畴，
+       源于古人对天地人关系的经验性归纳与哲思推演，<b>并无现代科学依据，亦未经任何实证检验</b>。
+       此处仅作文化研究与趣味参考之用。</p>
+    <ul>
+      <li>本工具输出的一切结论<b>仅供参考与娱乐</b>，不构成医学、心理学、法律、投资、婚姻、置业、择业等任何领域的专业建议或决策依据。</li>
+      <li>请<b>切勿据此作出重大人生决策</b>——包括但不限于婚恋嫁娶、购房搬迁、投资理财、就医用药、职业选择、出行择日。凡事请以现实情况与理性判断为先。</li>
+      <li>健康问题请遵医嘱，心理困扰请寻求专业咨询，法律与财务事务请咨询持牌专业人士。</li>
+      <li>术数流派众多，同一命卦在不同流派、不同师承下的论断常有出入。本工具仅取八宅一说，不敢自诩唯一正解。</li>
+      <li>命理之说无论如何推演，皆不能替代个人的努力、判断与选择。<b>祸福无门，惟人自召。</b></li>
+      <li>本工具为纯前端页面，所有计算均在本地浏览器完成，<b>不收集、不上传、不存储</b>任何输入信息。</li>
+    </ul>
+    <p class="sign">— 传统文化论断，仅供参考，切勿当真 —</p>
+  </div>
+</div>
+
+<nav class="tabs">
+  <button class="tab on" data-p="single">单人命卦</button>
+  <button class="tab" data-p="pair">两人磁场</button>
+  <button class="tab" data-p="flow">流年推演</button>
+</nav>
+
+<!-- ========== ① 单人命卦 ========== -->
+<section class="panel on" id="p-single">
+  <div class="card">
+    <div class="form">
+      <div class="fld">
+        <label for="s-year">出生年份</label>
+        <input type="number" id="s-year" value="1990" min="1900" max="2100" inputmode="numeric" autocomplete="off">
+      </div>
+      <div class="fld">
+        <label for="s-sex">性别</label>
+        <select id="s-sex">
+          <option value="male">男</option>
+          <option value="female">女</option>
+        </select>
+      </div>
+      <button class="btn" id="s-go">推演</button>
+    </div>
+    <p class="hint">以立春为界，立春前出生者按上一年计算。命卦法：男 <b>11 − 年份数字根</b>；女 <b>1900 年代 4 + 年份数字根、2000 年起 3 + 年份数字根</b>（注：2000 年后系数降 1），遇 5 男寄坤、女寄艮。</p>
+  </div>
+  <div class="out" id="s-out"></div>
+</section>
+
+<!-- ========== ② 两人磁场 ========== -->
+<section class="panel" id="p-pair">
+  <div class="card">
+    <div class="form">
+      <div class="fld">
+        <label for="a-year">甲方年份</label>
+        <input type="number" id="a-year" value="1990" min="1900" max="2100" inputmode="numeric" autocomplete="off">
+      </div>
+      <div class="fld">
+        <label for="a-sex">甲方性别</label>
+        <select id="a-sex">
+          <option value="male">男</option>
+          <option value="female">女</option>
+        </select>
+      </div>
+      <div class="fld">
+        <label for="b-year">乙方年份</label>
+        <input type="number" id="b-year" value="1992" min="1900" max="2100" inputmode="numeric" autocomplete="off">
+      </div>
+      <div class="fld">
+        <label for="b-sex">乙方性别</label>
+        <select id="b-sex">
+          <option value="female">女</option>
+          <option value="male">男</option>
+        </select>
+      </div>
+      <button class="btn zhu" id="p-go">合参</button>
+    </div>
+    <p class="hint">命卦相同者为伏位；东西四命同类者气场相近，为相配之基。同一磁场施于伴侣、亲人、同道，其用各异，详见下方分解。</p>
+  </div>
+  <div class="out" id="p-out"></div>
+</section>
+
+<!-- ========== ③ 流年推演 ========== -->
+<section class="panel" id="p-flow">
+  <div class="card">
+    <div class="form">
+      <div class="fld">
+        <label for="f-year">出生年份</label>
+        <input type="number" id="f-year" value="1990" min="1900" max="2100" inputmode="numeric" autocomplete="off">
+      </div>
+      <div class="fld">
+        <label for="f-sex">性别</label>
+        <select id="f-sex">
+          <option value="male">男</option>
+          <option value="female">女</option>
+        </select>
+      </div>
+      <div class="fld">
+        <label for="f-mid">中心年份</label>
+        <input type="number" id="f-mid" value="2026" min="1900" max="2100" inputmode="numeric" autocomplete="off">
+      </div>
+      <button class="btn" id="f-go">推演前后十年</button>
+    </div>
+    <p class="hint">流年卦与本命卦同式：<b>男命 11 − 年份数字根，女命 1900 年代 4+、2000 年起 3+ 年份数字根</b>，逐年逆行；<b>依本人性别而分</b>，遇 5 则男寄坤、女寄艮。「年星」一列另列玄空飞星入中，供参照。</p>
+  </div>
+  <div class="out" id="f-out"></div>
+</section>
+
+<footer class="ft">
+  三元命卦：取公元年份数字根 d，男命 <b>11 − d</b>，女命 <b>1900 年代 4+d、2000 年起 3+d</b>；遇 5 男寄坤 2、女寄艮 8<br>
+  八方关系依八宅大游年歌 · 流年参玄空飞星入中
+  <div class="fx">传统文化推演，非占断、非决策依据；所有计算均在本地完成，不采集任何数据</div>
+</footer>
+
+</div>
+
+<script src="app.js"></script>
+<footer class="foot"><div class="foot-in"><div class="foot-brand"><div class="brandline"><span class="mark"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.1" stroke="currentColor" stroke-width="1.2"/><path d="M8 2.1 L9.3 8 L8 13.9 L6.7 8 Z" fill="currentColor"/><path d="M2.1 8 L8 6.7 L13.9 8 L8 9.3 Z" fill="currentColor" opacity=".38"/><circle cx="8" cy="8" r="1.2" fill="#c9a86a"/></svg></span>金锁玉关 · 二十四山</div><p class="foot-tag">二十四山为全图，当前精讲六卦十八山。<br>Ⅰ–Ⅵ 逐线成篇，Ⅶ 是视图，Ⅷ 是站内工具。</p></div><div class="foot-col"><h6>导航</h6><div class="foot-links"><a href="../../section-Ⅰ.html">Ⅰ 课程线</a><a href="../../section-Ⅱ.html">Ⅱ 卦山线</a><a href="../../section-Ⅲ.html">Ⅲ 作业线</a><a href="../../section-Ⅳ.html">Ⅳ 导图线</a><a href="../../section-Ⅴ.html">Ⅴ 经文线</a><a href="../../section-Ⅵ.html">Ⅵ 技法线</a><a href="../../section-Ⅶ.html">Ⅶ 可视化线</a><a href="../../section-附.html">附 附录</a><a href="../../section-Ⅷ.html">Ⅷ 工具线</a></div></div><div class="foot-col"><h6>本页</h6><p>所属　Ⅷ 工具线</p><p>位置　三元命</p></div></div><div class="foot-bar"><span>金锁玉关 · 二十四山</span><a class="foot-top" href="#top">回到顶部 ↑</a></div></footer>
+<div class="drawer" id="drawer" aria-hidden="true" aria-label="站点导航"><div class="drawer-head"><a class="logo" href="../../index.html"><span class="mark"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.1" stroke="currentColor" stroke-width="1.2"/><path d="M8 2.1 L9.3 8 L8 13.9 L6.7 8 Z" fill="currentColor"/><path d="M2.1 8 L8 6.7 L13.9 8 L8 9.3 Z" fill="currentColor" opacity=".38"/><circle cx="8" cy="8" r="1.2" fill="var(--gold-2)"/></svg></span>金锁玉关</a><button class="drawer-close" id="drawerClose" type="button" aria-label="关闭导航">&times;</button></div><div class="drawer-body"><a class="d-home" href="../../index.html"><span>总览 · 二十四山全图</span><em>首页</em></a><p class="side-title">各 线</p><ul class="d-lines"><li><a class="d-line" href="../../section-Ⅰ.html" style="--c:#2c6a7c"><b>Ⅰ</b><span class="d-t">课程线<em>理法 · 技法 · 案例</em></span></a></li><li><a class="d-line" href="../../section-Ⅱ.html" style="--c:#8a6a3a"><b>Ⅱ</b><span class="d-t">卦山线<em>坎 · 坤 · 震 · 巽 · 乾 · 兑 十八山</em></span></a></li><li><a class="d-line" href="../../section-Ⅲ.html" style="--c:#7a4a52"><b>Ⅲ</b><span class="d-t">作业线<em>回答原文 · 老师解答</em></span></a></li><li><a class="d-line" href="../../section-Ⅳ.html" style="--c:#3f6b7a"><b>Ⅳ</b><span class="d-t">导图线<em>骨架 · 脉络 · 一卦一图</em></span></a></li><li><a class="d-line" href="../../section-Ⅴ.html" style="--c:#5c4a72"><b>Ⅴ</b><span class="d-t">经文线<em>我的经文 · 老师经文</em></span></a></li><li><a class="d-line" href="../../section-Ⅵ.html" style="--c:#8d5b34"><b>Ⅵ</b><span class="d-t">技法线<em>兼山 · 对宫 · 飘转 · 深挖</em></span></a></li><li><a class="d-line" href="../../section-Ⅶ.html" style="--c:#4a6b8a"><b>Ⅶ</b><span class="d-t">可视化线<em>断事为主 · 罗盘常驻</em></span></a></li><li><a class="d-line on" href="../../section-Ⅷ.html" style="--c:#6b5a7a"><b>Ⅷ</b><span class="d-t">工具线<em>风水论断推演 · 三元命</em></span></a></li></ul><p class="side-title">附 录</p><ul class="d-lines"><li><a class="d-line" href="../../section-附.html" style="--c:#5a6068"><b>附</b><span class="d-t">附录<em>技法 · 术语 · 速查</em></span></a></li></ul><p class="side-title">本 线 工 具</p><ul class="d-sub"><li><a href="../风水论断推演/index.html"><span>风水论断推演</span><em>进入</em></a></li><li><a href="../三元命/index.html"><span>三元命</span><em>进入</em></a></li></ul></div></div><div class="scrim" id="scrim"></div>
+<script src="../../script.js"></script>
+</body>
+</html>
