@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>风水论断推演 · 金锁玉关</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="toolbar">
+    <h1>风水论断推演</h1>
+    <span class="step-tip" id="stepTip"></span>
+    <div class="spacer"></div>
+    <button class="btn" id="downloadBtn">下载图片</button>
+    <button class="btn ghost" id="resetBtn">全部重置</button>
+  </header>
+
+  <div class="work">
+    <!-- ============ 左栏：步骤 + 设置 ============ -->
+    <aside class="side steps">
+      <nav class="stepnav">
+        <button class="step on" data-step="1"><i>1</i>上传户型图</button>
+        <button class="step" data-step="2"><i>2</i>正四方判断</button>
+        <button class="step" data-step="3"><i>3</i>九宫格划分</button>
+        <button class="step" data-step="4"><i>4</i>拱合处理</button>
+        <button class="step" data-step="5"><i>5</i>应期推导</button>
+      </nav>
+
+      <div class="stepbody">
+        <!-- 步骤 1 -->
+        <section data-pane="1">
+          <h2 class="grp-title first">户型图<button type="button" class="info-dot" data-help="s1" title="使用说明">i</button></h2>
+          <button class="btn wide" id="uploadBtn">上传图片</button>
+          <input type="file" id="file" accept="image/*" hidden />
+          <button class="btn ghost wide sub" id="fitBtn">适配画布</button>
+          <div class="hint">图片只作底图，不参与任何推导。</div>
+        </section>
+
+        <!-- 步骤 2 -->
+        <section data-pane="2" hidden>
+          <h2 class="grp-title first">朝向（八方位 · 度数）<button type="button" class="info-dot" data-help="s2" title="使用说明">i</button></h2>
+          <div class="dirgrid" id="dirGrid">
+            <button class="dir" data-rot="0" title="朝南 · 0°">南</button>
+            <button class="dir" data-rot="45" title="朝西南 · 45°">西南</button>
+            <button class="dir" data-rot="90" title="朝西 · 90°">西</button>
+            <button class="dir" data-rot="135" title="朝西北 · 135°">西北</button>
+            <button class="dir" data-rot="180" title="朝北 · 180°">北</button>
+            <button class="dir" data-rot="225" title="朝东北 · 225°">东北</button>
+            <button class="dir" data-rot="270" title="朝东 · 270°">东</button>
+            <button class="dir" data-rot="315" title="朝东南 · 315°">东南</button>
+          </div>
+          <input type="number" id="thetaInput" min="0" max="360" step="1" value="0" />
+          <input type="range" class="full sub" id="thetaRange" min="0" max="360" step="1" value="0" />
+          <span class="theta-out" id="thetaOut"></span>
+          <div class="hint">上＝南、下＝北、左＝东、右＝西；角度自正上方（＝正南）起顺时针，0°＝朝南、90°＝朝西。</div>
+
+          <h2 class="grp-title sub">方位罗盘（辅助工具）<button type="button" class="info-dot" data-help="s2c" title="使用说明">i</button></h2>
+          <button class="btn wide" id="compassBtn">添加罗盘</button>
+          <div id="compassCtl" hidden>
+            <div class="style-row">
+              <label>大小</label>
+              <input type="range" id="cSize" min="180" max="860" value="360" />
+              <span class="pct" id="cSizeOut">360</span>
+            </div>
+            <div class="style-row">
+              <label>透明</label>
+              <input type="range" id="cAlpha" min="10" max="100" value="85" />
+              <span class="pct" id="cAlphaOut">85%</span>
+            </div>
+            <div class="style-row">
+              <label>线色</label>
+              <input type="color" id="cColor" value="#12181b" />
+              <label>刻度</label>
+              <input type="color" id="cTick" value="#2c6a7c" />
+            </div>
+            <label class="chk"><input type="checkbox" id="cCorner" checked /> 高亮四隅角区间</label>
+            <button class="btn ghost wide sub" id="cCenterBtn">罗盘回到画布中心</button>
+          </div>
+          <div class="hint">浮在画布上可直接拖动；显示时会连同罗盘一起合进导出图。</div>
+
+          <h2 class="grp-title sub">中轴线（辅助工具）<button type="button" class="info-dot" data-help="s2a" title="使用说明">i</button></h2>
+          <button class="btn wide" id="axisBtn">添加中轴线</button>
+          <div id="axisCtl" hidden>
+            <div class="style-row">
+              <label>角度</label>
+              <button class="mini" id="axisDegM" title="逆时针 1°">−1°</button>
+              <input type="number" id="axisDeg" min="0" max="359" step="1" value="0" />
+              <button class="mini" id="axisDegP" title="顺时针 1°">+1°</button>
+            </div>
+            <input type="range" class="full" id="axisRange" min="0" max="359" step="1" value="0" />
+            <span class="theta-out" id="axisOut">轴线 0°</span>
+            <div class="style-row">
+              <label>粗细</label>
+              <input type="range" id="axisW" min="1" max="10" step="0.5" value="2" />
+              <span class="pct" id="axisWOut">2</span>
+            </div>
+            <div class="style-row">
+              <label>颜色</label>
+              <input type="color" id="axisColor" value="#a3543a" />
+              <label>透明</label>
+              <input type="range" id="axisAlpha" min="10" max="100" value="90" />
+              <span class="pct" id="axisAlphaOut">90%</span>
+            </div>
+            <div class="style-row">
+              <label>延长</label>
+              <input type="range" id="axisExt" min="20" max="50" step="1" value="30" />
+              <span class="pct" id="axisExtOut">30%</span>
+            </div>
+            <label class="chk"><input type="checkbox" id="axisDash" checked /> 超出户型边缘的一段用虚线</label>
+            <div class="btnrow">
+              <button class="btn ghost" id="axisAutoBtn">自动识别</button>
+              <button class="btn ghost" id="axisCenterBtn">回户型中心</button>
+            </div>
+            <button class="btn ghost wide sub" id="axisSnapBtn">一键归正（图纸与轴线对齐）</button>
+            <button class="btn ghost wide sub" id="axisResetBtn">重置中轴线</button>
+          </div>
+          <div class="hint">拖中心点移动、拖金色圆点旋转；显示时会合进导出图。</div>
+        </section>
+
+        <!-- 步骤 3 -->
+        <section data-pane="3" hidden>
+          <h2 class="grp-title first">显示内容<button type="button" class="info-dot" data-help="s3" title="使用说明">i</button></h2>
+          <button class="btn wide" id="rulerBtn">＋ 廿四山尺（金锁维度）</button>
+          <div id="rulerCtl" hidden>
+            <div class="style-row">
+              <label>透明</label>
+              <input type="range" id="rulerAlpha" min="5" max="60" value="22" />
+              <span class="pct" id="rulerAlphaOut">22%</span>
+            </div>
+            <div class="style-row">
+              <label>朝向</label>
+              <input type="range" id="rulerRot" min="0" max="359" value="0" />
+              <span class="pct" id="rulerRotOut">0°</span>
+            </div>
+            <label class="chk"><input type="checkbox" id="rulerName" checked /> 显示山名与度数</label>
+            <label class="chk"><input type="checkbox" id="rulerRing" checked /> 显示卦名与爻画</label>
+            <div class="hint">圆心默认贴太极点：拖白色天池可整体移动，拖外框金点或用「朝向」滑块可转动对齐房屋方向；点任意扇形（山／卦）在右栏读见水、见砂论断。廿四山标准分度不随转动改变。八宅七星与金锁山尺是两套维度，可同时对照。</div>
+            <button class="btn ghost wide sub" id="rulerCenterBtn">尺子铺满户型</button>
+            <button class="btn ghost wide sub" id="rulerResetBtn">圆心归位 · 朝向归零</button>
+          </div>
+          <h2 class="grp-title sub">九宫显示</h2>
+          <label class="chk"><input type="checkbox" id="guaChk" checked /> 显示卦象爻画</label>
+          <label class="chk"><input type="checkbox" id="textChk" checked /> 显示卦名与磁场文字</label>
+          <label class="chk"><input type="checkbox" id="rulerChk" checked /> 显示标尺刻度</label>
+          <h2 class="grp-title sub">九宫样式</h2>
+          <div class="style-row">
+            <label>线颜色</label>
+            <input type="color" id="lineColor" value="#12181b" />
+            <label>透明</label>
+            <input type="range" id="lineAlpha" min="0" max="100" value="50" />
+            <span class="pct" id="lineAlphaOut">50%</span>
+          </div>
+          <div class="style-row">
+            <label>背景色</label>
+            <input type="color" id="bgColor" value="#2c6a7c" />
+            <label>透明</label>
+            <input type="range" id="bgAlpha" min="0" max="100" value="0" />
+            <span class="pct" id="bgAlphaOut">0%</span>
+          </div>
+          <div class="hint">透明度 0% ＝ 完全透明，只剩线，便于与底图对照。</div>
+          <h2 class="grp-title sub">宫格文字</h2>
+          <div class="style-row">
+            <label>爻画</label>
+            <input type="color" id="guaColor" value="#12181b" />
+            <label>透明</label>
+            <input type="range" id="guaAlpha" min="0" max="100" value="100" />
+            <span class="pct" id="guaAlphaOut">100%</span>
+          </div>
+          <div class="style-row">
+            <label>卦名</label>
+            <input type="color" id="nameColor" value="#12181b" />
+            <label>透明</label>
+            <input type="range" id="nameAlpha" min="0" max="100" value="100" />
+            <span class="pct" id="nameAlphaOut">100%</span>
+          </div>
+          <label class="chk"><input type="checkbox" id="haloChk" checked /> 描边衬托（深色墙面/承重墙上清晰可辨）</label>
+          <div class="hint">深色墙面上改用浅色；「描边衬托」会自动反色描一圈。</div>
+          <h2 class="grp-title sub">操作</h2>
+          <button class="btn ghost wide" id="detectCenterBtn">识别太极点</button>
+          <button class="btn ghost wide sub" id="gridResetBtn">重置网格</button>
+          <div class="hint">拖格线或金色太极点贴合墙体；「识别太极点」归到外框几何中心。</div>
+        </section>
+
+        <!-- 步骤 4 -->
+        <section data-pane="4" hidden>
+          <h2 class="grp-title first">拱合多边形<button type="button" class="info-dot" data-help="s4" title="使用说明">i</button></h2>
+          <button class="btn wide" id="addPolyBtn">+ 新增拱合区</button>
+          <div class="hint" id="drawTip">点击按钮后，在画布上依次点击添加顶点；点回起点或双击闭合；按 Esc 取消。</div>
+          <div class="sub">
+            <label class="chk"><input type="checkbox" id="snapChk" checked /> 顶点吸附九宫格线</label>
+            <label class="chk"><input type="checkbox" id="labelChk" checked /> 显示区域名称</label>
+            <label class="chk"><input type="checkbox" id="hegeChk" checked /> 显示拱合图层</label>
+            <label class="chk"><input type="checkbox" id="textChk3" checked /> 显示上一步九宫文字</label>
+          </div>
+          <h2 class="grp-title sub">区域列表</h2>
+          <div id="polyList"></div>
+          <div class="hint">名称可自由填写（如「客厅」「主卧」）；吉凶由你自己判断，本工具不作推导。</div>
+        </section>
+
+        <!-- 步骤 5 -->
+        <section data-pane="5" hidden>
+          <h2 class="grp-title first">推导方式（可多选）<button type="button" class="info-dot" data-help="s5" title="使用说明">i</button></h2>
+          <div class="yq-opts">
+            <label class="yq-opt" data-mode="chong">
+              <input type="checkbox" id="yqChong" />
+              <span>
+                <span class="t">对冲</span>
+                <span class="d">地支相隔六位而相冲，共六组：子午·丑未·寅申·卯酉·辰戌·巳亥</span>
+              </span>
+            </label>
+            <label class="yq-opt" data-mode="sanhe">
+              <input type="checkbox" id="yqSanhe" />
+              <span>
+                <span class="t">三合</span>
+                <span class="d">三支成局，共四组：申子辰·亥卯未·寅午戌·巳酉丑</span>
+              </span>
+            </label>
+            <label class="yq-opt" data-mode="liuhe">
+              <input type="checkbox" id="yqLiuhe" />
+              <span>
+                <span class="t">六合</span>
+                <span class="d">两支相合，共六组：子丑·寅亥·卯戌·辰酉·巳申·午未</span>
+              </span>
+            </label>
+          </div>
+          <div class="hint">三种关系互不排斥，可同时勾选；右栏按关系分类展开，不混列。</div>
+
+          <h2 class="grp-title sub">结果展示</h2>
+          <label class="chk"><input type="checkbox" id="yqStructure" checked /> 显示关系对照（结构参考）</label>
+          <div class="hint">取消后每类只保留推导结果，页面更干净。</div>
+
+          <h2 class="grp-title sub">操作</h2>
+          <button class="btn wide" id="yqRunBtn">开始推导</button>
+          <button class="btn ghost wide sub" id="yqClearBtn">清空结果</button>
+          <div class="hint" id="yqTip">当前仅展示地支关系结构与分类框架，不输出应期结论。</div>
+        </section>
+      </div>
+    </aside>
+
+    <!-- ============ 中栏：画布 ============ -->
+    <div class="canvas-outer">
+    <div class="canvas-wrap" id="canvasWrap">
+      <div class="stage" id="stage">
+        <canvas id="cvImg"></canvas>
+        <canvas id="cvRuler"></canvas>
+        <canvas id="cvGrid"></canvas>
+        <canvas id="cvHege"></canvas>
+        <canvas id="cvOverlay"></canvas>
+      </div>
+      <!-- 方位罗盘：辅助量具，独立于三层画布，可添加/移除，不参与导出 -->
+      <div id="compass" class="hidden">
+        <svg id="cSvg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg"></svg>
+        <button class="c-close" id="cClose" title="移除罗盘">×</button>
+      </div>
+    </div>
+      <!-- 缩放条：只改「看的方式」，不动任何数据；100% ＝ 适配画布 -->
+      <div class="zoombar" id="zoomBar">
+        <button id="zoomOut" title="缩小（⌘／Ctrl + 滚轮）">−</button>
+        <button id="zoomPct" title="点击回到 100%（适配画布）">100%</button>
+        <button id="zoomIn" title="放大（⌘／Ctrl + 滚轮）">＋</button>
+        <span class="zb-sep"></span>
+        <button id="zoomFit" title="适配画布（快捷键 0）">适配</button>
+      </div>
+    </div>
+
+    <!-- ============ 右栏：信息 ============ -->
+    <aside class="side info">
+      <h2 class="grp-title first">朝向信息</h2>
+      <div class="kv"><span>图纸角度</span><span id="pInput">0°</span></div>
+      <div class="kv"><span>朝向</span><span id="pOri">朝南 · 坐北</span></div>
+      <div class="kv"><span>最近方位</span><span id="pSnap">0°（朝南）</span></div>
+      <div class="hint" style="margin-top:6px">九宫格固定：上＝南、下＝北、左＝东、右＝西；角度自正上方（南）起顺时针。</div>
+
+      <div id="axisInfoWrap" hidden>
+        <h2 class="grp-title sub">中轴线</h2>
+        <div class="kv"><span>轴线角</span><span id="axDegV">0°</span></div>
+        <div class="kv"><span>户型主轴</span><span id="axMainV">—</span></div>
+        <div class="kv"><span>图纸偏差</span><span id="axDiffV">—</span></div>
+      </div>
+
+      <div id="rulerInfoWrap" hidden>
+        <h2 class="grp-title sub">廿四山 · 金锁论断</h2>
+        <div id="shanInfo" class="empty">点尺上任意扇形——外圈点山、内圈点卦，这里读见水／见砂论断。</div>
+      </div>
+
+      <h2 class="grp-title sub">伏位磁场</h2>
+      <div id="fuArea" class="empty">尚未设定伏位。在画布上点击某一宫设为伏位，其余七宫自动排布七星磁场。</div>
+      <div id="fieldList" class="field-list"></div>
+
+      <h2 class="grp-title sub">拱合区</h2>
+      <div id="hegeInfo" class="field-list"></div>
+
+      <h2 class="grp-title sub">应期推导</h2>
+      <div id="yqInfo" class="field-list"></div>
+    </aside>
+  </div>
+
+  <div class="help">
+    <b>五步流程：</b>① <b>上传户型图</b>——落在底层，仅作底图；② <b>正四方判断</b>——用「朝向度数」把图纸转到上南下北，配一只可拖动、可缩放的透明罗盘（1° 细分刻度、四正四隅标记、内圈八卦环），核对朝向是否落在正四向或偏到四隅角；再加一条穿过户型正中心的<b>中轴线</b>（两条互相垂直的线，线端按 20%–50% 伸出户型边缘，末梢与罗盘刻度逐格对照），拖中心点移动、拖金色圆点旋转，也可以直接输度数，右栏读出「图纸相对轴线差几度」，「一键归正」把图纸转到与轴线平行；罗盘与中轴线都是辅助量具、可随时添加或移除，不影响任何后续步骤；③ <b>九宫格划分</b>——拖动格线与太极点贴合墙体，可开标尺读比例，可只留卦象爻画（乾三连、坤六断）而隐藏文字；此步可叠加<b>廿四山尺（金锁维度）</b>——圆心默认贴太极点，24 山各 15° 自圆心放射成扇形、同卦三山同色贯穿到外缘，圆弧分出外圈山名刻度带与内圈卦名带、中心留白色天池；拖天池可整体移动尺子，拖外框金点或用「朝向」滑块可整尺转动对齐房屋方向（廿四山标准分度不随转动改变），透明度可调；点任意扇形（山／卦）在右栏读见水、见砂论断并可跳详情；八宅七星（宫级磁场）与金锁廿四山（山级砂水）是两套维度，同时对照、互不覆盖；④ <b>拱合处理</b>——手绘多边形（支持 L 型）把户型按功能重新划块，这是最终的磁场划分；⑤ <b>应期推导</b>——勾选对冲／三合／六合（可多选），右栏按关系分类展开，互不混列。朝向旋转只作用于户型图层，九宫格的数据与阵型不受影响。画布缩放只改「看的方式」、不动任何数据：右下角 <b>➖／100%／➕／适配</b>，⌘／Ctrl＋滚轮或触控板双指捏合、手机双指开合、键盘 +／-／0；普通滚轮与拖动滚动条＝平移画布，100% 即「适配画布」。<b>下载图片</b>——所见即所得：把中间画布合成一张 PNG（户型图 + 当前显示的廿四山尺 + 九宫格 + 拱合，另加当前显示的中轴线与方位罗盘——罗盘按屏幕上的实际位置光栅化后合成），自动按内容裁边，尺子整圆、中轴线端与罗盘都在裁剪范围内，只去掉拖拽手柄、旋转金点、选中红框这类编辑辅助。
+  </div>
+
+  <!-- 步骤说明弹窗：左栏每块标题右侧的 ⓘ 打开 -->
+  <div class="help-modal" id="helpModal" hidden>
+    <div class="help-card" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+      <div class="hc-head">
+        <h3 id="helpTitle"></h3>
+        <button type="button" class="hc-close" id="helpClose" title="关闭（Esc）">×</button>
+      </div>
+      <div class="hc-sub" id="helpSub"></div>
+      <div id="helpBody"></div>
+    </div>
+  </div>
+
+<script src="app.js"></script>
+</body>
+</html>

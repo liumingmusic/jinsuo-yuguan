@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-build.py — 把根目录六条线下的 Markdown 渲染成静态站点（本地双击可看，也能直接推 GitHub Pages）。
+build.py — 把根目录各线下的 Markdown 与独立工具页构建成静态站点（本地双击可看，也能直接推 GitHub Pages）。
 
 设计原则：
   1. 内容只有一份，就是 Markdown；本脚本只做渲染，绝不反向写回内容。
@@ -17,7 +17,7 @@ build.py — 把根目录六条线下的 Markdown 渲染成静态站点（本地
 import os, re, sys, json, math, shutil, html, glob, time, hashlib, datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SRC_DIR = ROOT  # 六条线平铺在根目录；目录名见 SECTIONS，collect_pages 按名取子目录
+SRC_DIR = ROOT  # 各线平铺在根目录；目录名见 SECTIONS，collect_pages 按名取子目录
 MIND_DIR = os.path.join(ROOT, "Ⅳ-导图线")
 # 思维导图只按卦梳理：编号 00 的「九山总览」不生成页面、不进任何索引
 # （md 文件保留不删；以后想放回来，把这个元组清空即可）。
@@ -32,6 +32,13 @@ JINGWEN_SECTION = "Ⅴ-经文线"
 # 先后天八卦切换、洛书/先天数、阴阳、方位、象意、二十四山、节气与卦爻辞，
 # 集中在一页里查阅；站内入口从各页 slug 派生，正文仍只在原线里。
 VIS_SECTION = "Ⅶ-可视化线"
+# Ⅷ 工具线：独立 HTML 工具，不经过 Markdown 渲染；构建时复制并注入金锁全站外壳与视觉重皮。
+# 每个工具一个目录，内部固定为 index.html / styles.css / app.js 三层。
+TOOL_SECTION = "Ⅷ-工具线"
+TOOL_PAGES = (
+    ("01 风水论断推演", "风水论断推演"),
+    ("02 三元命", "三元命"),
+)
 # 经文的唯一来源。Ⅴ-经文线/*.md 投影到 Ⅱ 卦山线、Ⅲ 作业线、Ⅳ 导图线三处，
 # 三处内容必须一致，所以只此一份 md，别处不要另写。
 #
@@ -50,9 +57,10 @@ OUT_DIR = os.path.join(ROOT, "站点")
 IMG_DIR = os.path.join(ROOT, "_数据", "图片")
 VENDOR_SRC = os.path.join(ROOT, "_工具", "vendor")
 
-# 六条线的元信息：目录名 -> (编号, 标题, 短名, 主色)
-# Ⅵ 追加在 Ⅴ 之后、附录之前：现有五线的 num/slug/锚点一律不变。
-# 顺序即导航顺序：Ⅰ 课程线 → Ⅱ 卦山线 → Ⅲ 作业线 → Ⅳ 导图线 → Ⅴ 经文线 → 附录
+# 各线的元信息：目录名 -> (编号, 标题, 短名, 主色)
+# Ⅷ 工具线追加在附录之后：旧线 num/slug/锚点一律不变。
+# 顺序即导航顺序：Ⅰ 课程线 → Ⅱ 卦山线 → Ⅲ 作业线 → Ⅳ 导图线 → Ⅴ 经文线
+# → Ⅵ 技法线 → Ⅶ 可视化线 → 附录 → Ⅷ 工具线
 SECTIONS = [
     ("Ⅰ-课程线", "Ⅰ", "课程线", "理法 · 技法 · 案例", "#2c6a7c"),
     ("Ⅱ-卦山线", "Ⅱ", "卦山线", "坎 · 坤 · 震 · 巽 · 乾 · 兑 十八山", "#8a6a3a"),
@@ -62,6 +70,7 @@ SECTIONS = [
     ("Ⅵ-技法线", "Ⅵ", "技法线", "兼山 · 对宫 · 飘转 · 深挖", "#8d5b34"),
     (VIS_SECTION, "Ⅶ", "可视化线", "断事为主 · 罗盘常驻", "#4a6b8a"),
     ("附录", "附", "附录", "技法 · 术语 · 速查", "#5a6068"),
+    (TOOL_SECTION, "Ⅷ", "工具线", "风水论断推演 · 三元命", "#6b5a7a"),
 ]
 
 # 配图占位的小罗盘图标（跟随 CSS currentColor，占位框里是金色）
@@ -2537,6 +2546,69 @@ GUA_DIM = {
 }
 
 
+def shan_ruler_data():
+    """给「风水论断推演」的廿四山尺提供单一源数据。
+
+    山级一句话、度数、五行、状态来自附录《二十四山速查》表；
+    卦级总纲与见水/见砂总断来自 GUA_DIM（本身来自 Ⅱ 卦体段）。
+    只读取、不改写任何 md。艮离二卦与未讲六山统一标「暂未开讲」，不编造。
+    度数即工具罗盘 cpt() 的角度：子 0° 在下(北)、午 180° 在上(南)，二者同口径。
+    """
+    src = os.path.join(ROOT, "附录", "03 二十四山速查.md")
+    if not os.path.exists(src):
+        return {"shan": [], "gua": {}}
+    text = open(src, encoding="utf-8").read()
+    section = text.split("## 二十四山表", 1)
+    if len(section) < 2:
+        return {"shan": [], "gua": {}}
+    section = section[1].split("\n## ", 1)[0]
+
+    # 站点页 slug：山 -> Ⅱ 卦页锚点，用于「查看详情」；附录03 作兜底
+    shan = []
+    for line in section.splitlines():
+        line = line.strip()
+        if not line.startswith("| ") or "---" in line or line.startswith("| 山 "):
+            continue
+        cells = [c.strip() for c in line.strip("|").split("|")]
+        if len(cells) < 6:
+            continue
+        name_cell, gua, rng, wuxing, brief, status = cells[:6]
+        m = re.match(r"\[([^\]]+)\]\(([^)]+)\)", name_cell)
+        name = (m.group(1) if m else name_cell).strip()
+        href = ("../../" + m.group(2)) if m else "../../附-03-03二十四山速查.html"
+        # 中心度数：区间起点 + 7.5（子山 352.5–7.5 起点跨 0，中心即 0）
+        dm = re.match(r"([\d.]+)°", rng)
+        deg = round((float(dm.group(1)) + 7.5) % 360, 1) if dm else 0
+        shan.append({
+            "n": name, "g": gua, "deg": deg, "range": rng,
+            "wx": wuxing, "brief": brief,
+            "ok": ("已成篇" in status), "href": href,
+        })
+
+    # 卦级：总纲 + 见水 + 见砂，取自 GUA_DIM；中心度数＝卦内中间山（天元龙）
+    middle = {"坎": "子", "坤": "坤", "震": "卯", "巽": "巽",
+              "乾": "乾", "兑": "酉", "艮": "艮", "离": "午"}
+    deg_of = {s["n"]: s["deg"] for s in shan}
+    gua_pages = {
+        "坎": "Ⅱ-01-01坎卦壬子癸.html", "坤": "Ⅱ-02-02坤卦未坤申.html",
+        "震": "Ⅱ-03-03震卦甲卯乙.html", "巽": "Ⅱ-04-04巽卦辰巽巳.html",
+        "乾": "Ⅱ-05-05乾卦戌乾亥.html", "兑": "Ⅱ-06-06兑卦庚酉辛.html",
+    }
+    gua = {}
+    for g in ["坎", "坤", "震", "巽", "乾", "兑", "艮", "离"]:
+        d = GUA_DIM.get(g)
+        gua[g] = {
+            "lead": d["lead"] if d else "这一轮课尚未讲到，暂未开讲。",
+            "w": d["w"] if d else "",
+            "s": d["s"] if d else "",
+            "dim": d["d"] if d else [],
+            "deg": deg_of.get(middle[g], 0),
+            "ok": bool(d),
+            "href": "../../" + gua_pages[g] if g in gua_pages else "../../附-03-03二十四山速查.html",
+        }
+    return {"shan": shan, "gua": gua}
+
+
 def _desk_dims(name):
     rows = DESK_DIM.get(name) or []
     return [{"k": k, "b": r[0], "s": r[1], "w": r[2], "q": r[3]}
@@ -3025,8 +3097,162 @@ def build_vis_index(pages, mind_pages, jw_pages):
     )
 
 
+def tool_shell(slug):
+    """两个工具共用金锁全站顶栏、抽屉、题头与页脚。
+
+    工具产物在 站点/工具/<工具名>/，站内链接统一加 ../../；工具内部资源仍用
+    相对路径，不影响独立打开。脚本只复用全站抽屉交互，不加载全站 style.css
+    （避免与工具自身的 .btn/.card/.side 规则互相顶掉）。
+    """
+    meta = {
+        "风水论断推演": ("上传户型图，校正正四方，划分九宫，手绘拱合，查看磁场与地支关系结构。", "五步工作台 · 画布可导出"),
+        "三元命": ("按出生年份与性别推命卦，查看单人命卦、两人合参与前后十年流年。", "单人命卦 · 两人磁场 · 流年推演"),
+    }
+    subtitle, badge = meta.get(slug, ("站内本地运行工具。", "Ⅷ 工具线"))
+    logo_svg = (
+        '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true">'
+        '<circle cx="8" cy="8" r="6.1" stroke="currentColor" stroke-width="1.2"/>'
+        '<path d="M8 2.1 L9.3 8 L8 13.9 L6.7 8 Z" fill="currentColor"/>'
+        '<path d="M2.1 8 L8 6.7 L13.9 8 L8 9.3 Z" fill="currentColor" opacity=".38"/>'
+        '<circle cx="8" cy="8" r="1.2" fill="#c9a86a"/>'
+        '</svg>'
+    )
+    nav_links = build_nav(TOOL_SECTION).replace('href="section-', 'href="../../section-')
+    tool_links = "".join(
+        f'<li><a href="../{html.escape(s, quote=True)}/index.html"><span>{html.escape(s)}</span><em>进入</em></a></li>'
+        for _, s in TOOL_PAGES
+    )
+    drawer_sub = f'<p class="side-title">本 线 工 具</p><ul class="d-sub">{tool_links}</ul>'
+    drawer = build_drawer(TOOL_SECTION, drawer_sub)
+    drawer = drawer.replace('href="section-', 'href="../../section-')
+    drawer = drawer.replace('href="index.html"', 'href="../../index.html"')
+    foot_links = foot_sections().replace('href="section-', 'href="../../section-')
+    head = (
+        '<header class="nav" id="nav">'
+        '<div class="nav-in">'
+        f'<a class="logo" href="../../index.html"><span class="mark">{logo_svg}</span>'
+        '金锁玉关<span class="brand-text">　<em>二十四山</em></span></a>'
+        f'<nav class="nav-links">{nav_links}</nav>'
+        '<div class="nav-right">'
+        '<a class="btn-line" href="../../section-Ⅷ.html">Ⅷ 工具线</a>'
+        '<button class="nav-toggle" id="navToggle" type="button" aria-label="打开导航" aria-expanded="false" aria-controls="drawer">'
+        '<span class="nt-bars" aria-hidden="true"><i></i><i></i><i></i></span>'
+        '<span class="nt-menu">菜单</span><span class="nt-close">关闭</span></button>'
+        '</div></div></header>'
+        '<div class="tool-head"><div class="tool-head-in">'
+        '<div class="crumb"><a href="../../index.html">总览</a><span class="sep">/</span>'
+        '<a href="../../section-Ⅷ.html">Ⅷ 工具线</a><span class="sep">/</span>'
+        f'<span>{html.escape(slug)}</span></div>'
+        '<div class="tool-title-row"><div>'
+        f'<h1>{html.escape(slug)}</h1><p class="subtitle">{html.escape(subtitle)}</p></div>'
+        f'<span class="tool-badge">{html.escape(badge)} · 本地运行</span>'
+        '</div></div></div>'
+    )
+    foot = (
+        '<footer class="foot"><div class="foot-in">'
+        '<div class="foot-brand"><div class="brandline">'
+        f'<span class="mark">{logo_svg}</span>金锁玉关 · 二十四山</div>'
+        '<p class="foot-tag">二十四山为全图，当前精讲六卦十八山。<br>Ⅰ–Ⅵ 逐线成篇，Ⅶ 是视图，Ⅷ 是站内工具。</p></div>'
+        f'<div class="foot-col"><h6>导航</h6><div class="foot-links">{foot_links}</div></div>'
+        f'<div class="foot-col"><h6>本页</h6><p>所属　Ⅷ 工具线</p><p>位置　{html.escape(slug)}</p></div>'
+        '</div><div class="foot-bar"><span>金锁玉关 · 二十四山</span>'
+        '<a class="foot-top" href="#top">回到顶部 ↑</a></div></footer>'
+    )
+    return head, foot, drawer + '<div class="scrim" id="scrim"></div>'
+
+
+def copy_tool_pages():
+    """复制工具线三件套，并统一注入金锁顶栏、页脚、抽屉与视觉外壳。"""
+    shell_css = tpl("tool-nav.css")
+    copied = 0
+    for src_name, slug in TOOL_PAGES:
+        src_dir = os.path.join(ROOT, TOOL_SECTION, src_name)
+        if not os.path.isdir(src_dir):
+            print(f"  ⚠ 缺少工具目录：{src_dir}")
+            continue
+        dst_dir = os.path.join(OUT_DIR, "工具", slug)
+        os.makedirs(dst_dir, exist_ok=True)
+        for f in ("index.html", "styles.css", "app.js"):
+            src = os.path.join(src_dir, f)
+            if not os.path.exists(src):
+                print(f"  ⚠ 缺少工具文件：{src}")
+                continue
+            shutil.copy2(src, os.path.join(dst_dir, f))
+
+        css_path = os.path.join(dst_dir, "styles.css")
+        ver = hashlib.md5(open(css_path, "rb").read()).hexdigest()[:8]
+        html_path = os.path.join(dst_dir, "index.html")
+        page = open(html_path, encoding="utf-8").read()
+        page = page.replace('href="styles.css"', f'href="styles.css?v={ver}"')
+        page = page.replace("</head>", f"<style>{shell_css}</style></head>")
+        body_class = "tool-fengshui" if slug == "风水论断推演" else "tool-sanyuan"
+        # 廿四山尺：单一源数据注入（附录03 + GUA_DIM），只有风水工具需要
+        if slug == "风水论断推演":
+            ruler = json.dumps(shan_ruler_data(), ensure_ascii=False,
+                               separators=(",", ":")).replace("</", "<\\/")
+            page = page.replace("</head>",
+                                f"<script>window.__SHAN_DATA__={ruler};</script></head>", 1)
+        head, foot, overlay = tool_shell(slug)
+        page = page.replace(
+            "<body>",
+            f'<body id="top" class="tool-page {body_class}">\n{head}',
+            1,
+        )
+        page = page.replace(
+            "</body>",
+            f'{foot}\n{overlay}\n<script src="../../script.js"></script>\n</body>',
+            1,
+        )
+        open(html_path, "w", encoding="utf-8").write(page)
+        copied += 1
+    return copied
+
+
+def build_tool_index():
+    """Ⅷ 工具线落地页：两个站内工具，不做外链。"""
+    cards = []
+    for i, (src_name, slug) in enumerate(TOOL_PAGES, 1):
+        if slug == "风水论断推演":
+            lead = "上传户型图，校正正四方，划分九宫，叠加廿四山尺读金锁论断，手绘拱合，查看八卦磁场与地支关系结构。"
+            bullets = ["上传 · 校正 · 划格 · 拱合，五步走完", "廿四山尺：可拖可转对齐方向，点扇区读见水／见砂论断", "八宅七星与金锁廿四山双维度对照，结果可导出 PNG", "应期模块只展示关系结构，不输出应期结论"]
+        else:
+            lead = "按出生年份与性别推命卦，查看单人命卦、两人合参与前后十年流年。"
+            bullets = ["单人命卦 · 两人磁场 · 流年推演", "八宅大游年歌与玄空飞星参照", "纯本地计算，不上传出生信息"]
+        lis = "".join(f"<li>{html.escape(b)}</li>" for b in bullets)
+        cards.append(
+            f'<a class="card" href="工具/{slug}/index.html">'
+            f'<div class="k">Ⅷ · {i:02d}</div>'
+            f'<h3>{html.escape(slug)}</h3>'
+            f'<p>{html.escape(lead)}</p>'
+            f'<ul>{lis}</ul>'
+            f'<span class="go">进入工具　→</span></a>'
+        )
+    body = f'<div class="cards tool-cards">{"".join(cards)}</div>'
+    body += (
+        '<div class="mind-how">'
+        '<span class="eyebrow">使 用 边 界</span>'
+        '<h2>工具在本站运行，不把数据交给服务器</h2>'
+        '<p>两个工具都已经完整放进本站：图片、样式、脚本和计算逻辑都在站内，'
+        '不是跳到别的网站。户型图与出生信息只在当前浏览器里处理。</p>'
+        '<ul class="mh-list">'
+        '<li><span class="mh-k">看</span><div><h3>先认工具，再下论断</h3>'
+        '<p>风水论断推演负责把户型图转成可读的九宫与磁场图；三元命负责命卦与流年推演。'
+        '它们是查盘工具，不替代现实判断。</p></div></li>'
+        '<li><span class="mh-k">维</span><div><h3>两套维度，分层对照</h3>'
+        '<p>八宅七星看宫级磁场，金锁廿四山尺看山级砂水，两者层级不同、可同屏对照，'
+        '不互相覆盖。廿四山尺的论断取自本站《二十四山速查》与卦山线，未讲到的山卦标「暂未开讲」。</p></div></li>'
+        '<li><span class="mh-k">界</span><div><h3>应期只展示关系结构</h3>'
+        '<p>风水论断推演的「应期推导」当前呈现对冲、三合、六合的关系分类，'
+        '不生成具体年、月、日结论。</p></div></li>'
+        '<li><span class="mh-k">参</span><div><h3>三元命作文化参考</h3>'
+        '<p>三元命输出属于传统文化推演，不构成医疗、法律、投资、婚恋、置业等决策依据。</p></div></li>'
+        '</ul></div>'
+    )
+    return body
+
+
 def build_nav(current=""):
-    """顶栏导航：七条线 + 附录。"""
+    """顶栏导航：各线 + 附录 + 工具线。"""
     parts = []
     for d, num, short, desc, color in SECTIONS:
         on = " on" if d == current else ""
@@ -3072,7 +3298,7 @@ def build_drawer(current="", sub=""):
         '<div class="drawer-body">'
         f'<a class="d-home{on_home}" href="index.html"><span>总览 · 二十四山全图</span>'
         '<em>首页</em></a>'
-        '<p class="side-title">五 条 线</p>'
+        '<p class="side-title">各 线</p>'
         '<ul class="d-lines">' + "".join(items) + '</ul>'
         '<p class="side-title">附 录</p>'
         '<ul class="d-lines">' + "".join(extra) + '</ul>'
@@ -3095,7 +3321,7 @@ def drawer_sub(items, active_file=""):
 
 
 def foot_sections():
-    """页脚导航：六条线 + 附录，与顶栏完全一致。"""
+    """页脚导航：各线 + 附录 + 工具线，与顶栏完全一致。"""
     return "".join(
         f'<a href="section-{num}.html">{num} {short}</a>' for d, num, short, desc, color in SECTIONS
     )
@@ -3791,7 +4017,7 @@ def collect_pages():
 
 def build():
     if not os.path.isdir(os.path.join(ROOT, "Ⅰ-课程线")):
-        print("找不到六条线目录，检查根目录结构")
+        print("找不到课程线目录，检查根目录结构")
         return
 
     if os.path.isdir(OUT_DIR):
@@ -3854,6 +4080,8 @@ def build():
         print("各线目录下没有 md 文件")
         return
 
+    # 工具线是独立 HTML，不走 Markdown；在栏目页之前复制好，索引才能直接连到它。
+    tool_count = copy_tool_pages()
     PAGE_TMPL = tpl("page.html")
     HW_ITEMS = homework_items()
 
@@ -4039,6 +4267,14 @@ def build():
             items = []
             body = build_vis_index(pages, mind_pages, jw_pages)
             sec_layout = " vis-wide"
+        elif d == TOOL_SECTION:
+            # Ⅷ 工具线：条目是独立 HTML 工具，drawer_sub 用「工具/名/index」拼出站内地址。
+            items = [
+                {"slug": f"工具/{slug}/index", "order": i, "title": slug, "file": src_name}
+                for i, (src_name, slug) in enumerate(TOOL_PAGES, 1)
+            ]
+            body = build_tool_index()
+            sec_layout = " sec-wide"
         else:
             items = [p for p in pages if p["section"] == d]
             cards = "".join(
@@ -4066,6 +4302,7 @@ def build():
                     pager='<span class="empty"></span>',
                     foot_line=f"{num} {short}",
                     foot_pos=("一张视图 · 不存正文" if d == VIS_SECTION
+                              else f"{tool_count} 个工具 · 本地运行" if d == TOOL_SECTION
                               else f"本节共 {len(items)} 篇"),
                     foot_sections=foot_sections(),
                     drawer=build_drawer(d, drawer_sub(items)),
@@ -4075,7 +4312,7 @@ def build():
     # 首页
     build_index(pages, mind_pages, jw_pages)
 
-    print(f"\n构建完成：{len(pages)} 页正文 + {len(mind_pages)} 张导图 -> {os.path.relpath(OUT_DIR, ROOT)}/")
+    print(f"\n构建完成：{len(pages)} 页正文 + {len(mind_pages)} 张导图 + {tool_count} 个工具 -> {os.path.relpath(OUT_DIR, ROOT)}/")
     return pages, mind_pages
 
 
@@ -4780,6 +5017,9 @@ def _parts(pages, mind_pages, jw_pages):
             continue
         if d == VIS_SECTION:
             # Ⅶ 是视图不是内容线，不占「六条线怎么分」的卡片；入口在读法说明与导航里
+            continue
+        if d == TOOL_SECTION:
+            # Ⅷ 是独立工具，不占正文线卡片；从顶栏／抽屉的工具线入口进。
             continue
         if d == MIND_SECTION:
             cnt, unit = len(mind_pages), "张"
