@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 900" width="1500" height="900">
+<defs>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="currentColor"/></marker>
+<marker id="dot" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6"><circle cx="4" cy="4" r="3" fill="currentColor"/></marker>
+</defs>
+<rect width="1500" height="900" fill="#f7f2e4"/>
+<rect width="1500" height="900" fill="#efe6d0" opacity="0.35"/>
+<rect width="1500" height="900" filter="url(#grain)" opacity="0.55"/>
+<rect x="34" y="34" width="1432" height="832" fill="none" stroke="#c3b79b" stroke-width="1.6"/>
+<rect x="46" y="46" width="1408" height="808" fill="none" stroke="#c3b79b" stroke-width="0.8" opacity="0.75"/>
+<line x1="34" y1="34" x2="60" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="34" x2="34" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1466" y1="34" x2="1440" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1466" y1="34" x2="1466" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="866" x2="60" y2="866" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="866" x2="34" y2="840" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1466" y1="866" x2="1440" y2="866" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1466" y1="866" x2="1466" y2="840" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="750" y1="130" x2="750" y2="790" stroke="#c3b79b" stroke-width="2" opacity="1" stroke-linecap="round"/>
+<line x1="240" y1="400" x2="1300" y2="400" stroke="#2b2a25" stroke-width="5" opacity="1" stroke-linecap="round"/>
+<polygon points="1300,400 1250,380 1250,420,1300,400" fill="#2b2a25" stroke="#2b2a25" stroke-width="3" opacity="1"/>
+<text x="770" y="360" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="22" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">欲望</text>
+<path d="M300,430 Q280,480 320,500" fill="none" stroke="#2f6076" stroke-width="1.8" stroke-dasharray="5 5"/>
+<path d="M320,500 C300,510 290,540 310,560 C330,580 360,570 362,546" fill="#fbf7ea" stroke="#2b2a25" stroke-width="2"/>
+<path d="M180,520 A26,20 0 0 0 232,520 L228,556 Q206,566 184,556 Z" fill="#e6eef0" stroke="#2f6076" stroke-width="2"/>
+<line x1="206" y1="470" x2="206" y2="500" stroke="#2f6076" stroke-width="2.2" opacity="1" stroke-linecap="round"/>
+<line x1="120" y1="560" x2="150" y2="620" stroke="#9c4b33" stroke-width="3" opacity="1" stroke-linecap="round"/>
+<polygon points="120,560 108,546 130,542,120,560" fill="#9c4b33" stroke="#9c4b33" stroke-width="2" opacity="1"/>
+<text x="280" y="250" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="22" fill="#2f6076" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">见水 · 以欲为手段</text>
+<text x="280" y="288" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#8d8471" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">清醒 · 有方向 · 逐梦</text>
+<path d="M1020.0,470.0 Q1064.0,420.5 1096.0,380.0 Q1120.0,414.2 1152.0,390.8 Q1188.0,432.2 1220.0,470.0 Z" fill="#f4e7e0" stroke="#9c4b33" stroke-width="2.4" opacity="1"/>
+<line x1="1060" y1="470" x2="1060" y2="420" stroke="#9c4b33" stroke-width="3" opacity="1" stroke-linecap="round"/>
+<line x1="1110" y1="470" x2="1110" y2="406" stroke="#9c4b33" stroke-width="3" opacity="1" stroke-linecap="round"/>
+<line x1="1160" y1="470" x2="1160" y2="424" stroke="#9c4b33" stroke-width="3" opacity="1" stroke-linecap="round"/>
+<polygon points="1220,520 1260,512 1250,540,1220,520" fill="#fbf7ea" stroke="#2b2a25" stroke-width="1.8" opacity="1"/>
+<line x1="1258" y1="516" x2="1240" y2="534" stroke="#2b2a25" stroke-width="1.2" opacity="1" stroke-linecap="round"/>
+<text x="1130" y="250" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="22" fill="#9c4b33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">见砂 · 以欲为目的</text>
+<text x="1130" y="288" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#8d8471" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">失控 · 桃花劫 · 破财</text>
+<path d="M150,640.0 Q210.0,638.4 270.0,640.0 T390.0,640.0" fill="none" stroke="#2f6076" stroke-width="2.2" opacity="1" stroke-linecap="round"/><path d="M150,650.0 Q210.0,648.4 270.0,650.0 T390.0,650.0" fill="none" stroke="#2f6076" stroke-width="2.2" opacity="1" stroke-linecap="round"/>
+<text x="270" y="646" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="15" fill="#8d8471" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">水位线</text>
+<line x1="880" y1="640" x2="1120" y2="640" stroke="#9c4b33" stroke-width="3" opacity="1" stroke-linecap="round"/>
+<text x="1130" y="646" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="15" fill="#8d8471" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">砂线</text>
+<text x="750" y="740" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="21" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">卯砂 = 方向 ／ 卯水 = 破财</text>
+<text x="750" y="860" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#a67c33" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">箭的方向没变——变的只是落进手里还是落进沙里；酉山不论吉凶，吉凶在有没有方向</text></svg>

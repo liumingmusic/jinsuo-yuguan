@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 900" width="1500" height="900">
+<defs>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="currentColor"/></marker>
+<marker id="dot" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6"><circle cx="4" cy="4" r="3" fill="currentColor"/></marker>
+</defs>
+<rect width="1500" height="900" fill="#f7f2e4"/>
+<rect width="1500" height="900" fill="#efe6d0" opacity="0.35"/>
+<rect width="1500" height="900" filter="url(#grain)" opacity="0.55"/>
+<rect x="34" y="34" width="1432" height="832" fill="none" stroke="#c3b79b" stroke-width="1.6"/>
+<rect x="46" y="46" width="1408" height="808" fill="none" stroke="#c3b79b" stroke-width="0.8" opacity="0.75"/>
+<line x1="34" y1="34" x2="60" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="34" x2="34" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1466" y1="34" x2="1440" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1466" y1="34" x2="1466" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="866" x2="60" y2="866" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="866" x2="34" y2="840" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1466" y1="866" x2="1440" y2="866" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1466" y1="866" x2="1466" y2="840" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="750" y1="130" x2="750" y2="790" stroke="#a67c33" stroke-width="2.2" opacity="1" stroke-linecap="round"/>
+<text x="750" y="110" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">同一汪水 · 分岔在兼山</text>
+<circle cx="280" cy="355.2" r="11.0" fill="none" stroke="#2b2a25" stroke-width="1.9"/><line x1="280" y1="366.25" x2="280" y2="397.7" stroke="#2b2a25" stroke-width="2.125" opacity="1" stroke-linecap="round"/><line x1="280" y1="373.9" x2="261.3" y2="401.1" stroke="#2b2a25" stroke-width="1.87" opacity="1" stroke-linecap="round"/><line x1="280" y1="373.9" x2="298.7" y2="401.1" stroke="#2b2a25" stroke-width="1.87" opacity="1" stroke-linecap="round"/><line x1="280" y1="397.7" x2="264.7" y2="430" stroke="#2b2a25" stroke-width="2.125" opacity="1" stroke-linecap="round"/><line x1="280" y1="397.7" x2="295.3" y2="430" stroke="#2b2a25" stroke-width="2.125" opacity="1" stroke-linecap="round"/>
+<line x1="310" y1="370" x2="360" y2="356" stroke="#2b2a25" stroke-width="2.4" opacity="1" stroke-linecap="round"/>
+<polygon points="360,356 392,350 380,372" fill="#fbf7ea" stroke="#2b2a25" stroke-width="1.8" opacity="1"/>
+<text x="280" y="340" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="14" fill="#8d8471" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">抚琴</text>
+<circle cx="520" cy="355.2" r="11.0" fill="none" stroke="#2b2a25" stroke-width="1.9"/><line x1="520" y1="366.25" x2="520" y2="397.7" stroke="#2b2a25" stroke-width="2.125" opacity="1" stroke-linecap="round"/><line x1="520" y1="373.9" x2="501.3" y2="401.1" stroke="#2b2a25" stroke-width="1.87" opacity="1" stroke-linecap="round"/><line x1="520" y1="373.9" x2="538.7" y2="401.1" stroke="#2b2a25" stroke-width="1.87" opacity="1" stroke-linecap="round"/><line x1="520" y1="397.7" x2="504.7" y2="430" stroke="#2b2a25" stroke-width="2.125" opacity="1" stroke-linecap="round"/><line x1="520" y1="397.7" x2="535.3" y2="430" stroke="#2b2a25" stroke-width="2.125" opacity="1" stroke-linecap="round"/>
+<rect x="560" y="350" width="90" height="60" rx="0" fill="#fbf7ea" stroke="#2b2a25" stroke-width="2" opacity="1"/>
+<line x1="575" y1="370" x2="635" y2="370" stroke="#2b2a25" stroke-width="1.2" opacity="1" stroke-linecap="round"/>
+<line x1="575" y1="390" x2="620" y2="390" stroke="#2b2a25" stroke-width="1.2" opacity="1" stroke-linecap="round"/>
+<text x="560" y="340" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="14" fill="#8d8471" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">写药方</text>
+<circle cx="760" cy="355.2" r="11.0" fill="none" stroke="#2b2a25" stroke-width="1.9"/><line x1="760" y1="366.25" x2="760" y2="397.7" stroke="#2b2a25" stroke-width="2.125" opacity="1" stroke-linecap="round"/><line x1="760" y1="373.9" x2="741.3" y2="401.1" stroke="#2b2a25" stroke-width="1.87" opacity="1" stroke-linecap="round"/><line x1="760" y1="373.9" x2="778.7" y2="401.1" stroke="#2b2a25" stroke-width="1.87" opacity="1" stroke-linecap="round"/><line x1="760" y1="397.7" x2="744.7" y2="430" stroke="#2b2a25" stroke-width="2.125" opacity="1" stroke-linecap="round"/><line x1="760" y1="397.7" x2="775.3" y2="430" stroke="#2b2a25" stroke-width="2.125" opacity="1" stroke-linecap="round"/>
+<path d="M735.0,430.0 Q763.6,386.0 784.4,350.0 Q800.0,380.4 820.8,359.6 Q844.2,396.4 865.0,430.0 Z" fill="#f4e7e0" stroke="#9c4b33" stroke-width="2.4" opacity="1"/>
+<text x="760" y="340" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="14" fill="#8d8471" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">倚山看云</text>
+<path d="M180,560 C300,545 600,545 720,560" fill="none" stroke="#2f6076" stroke-width="3"/>
+<text x="450" y="640" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="21" fill="#2f6076" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">单寅水 · 心玲巧</text>
+<text x="450" y="680" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#8d8471" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">医药中医 · 琴棋书画</text><text x="450" y="708" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#8d8471" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">泉石隐居</text>
+<circle cx="920" cy="360" r="46" fill="none" stroke="#9c4b33" stroke-width="2.6" opacity="1"/>
+<circle cx="920" cy="360" r="12" fill="none" stroke="#9c4b33" stroke-width="2" opacity="1"/>
+<circle cx="1030" cy="380" r="40" fill="none" stroke="#9c4b33" stroke-width="2.6" opacity="1"/>
+<circle cx="1030" cy="380" r="10" fill="none" stroke="#9c4b33" stroke-width="2" opacity="1"/>
+<line x1="920.0" y1="406.0" x2="920.0" y2="418.0" stroke="#9c4b33" stroke-width="2" opacity="1" stroke-linecap="round"/>
+<line x1="880.1628314259158" y1="383.0" x2="869.7705265805025" y2="389.0" stroke="#9c4b33" stroke-width="2" opacity="1" stroke-linecap="round"/>
+<line x1="880.1628314259158" y1="337.0" x2="869.7705265805025" y2="331.0" stroke="#9c4b33" stroke-width="2" opacity="1" stroke-linecap="round"/>
+<line x1="920.0" y1="314.0" x2="920.0" y2="302.0" stroke="#9c4b33" stroke-width="2" opacity="1" stroke-linecap="round"/>
+<line x1="959.8371685740842" y1="337.0" x2="970.2294734194975" y2="331.0" stroke="#9c4b33" stroke-width="2" opacity="1" stroke-linecap="round"/>
+<line x1="959.8371685740842" y1="383.0" x2="970.2294734194975" y2="389.0" stroke="#9c4b33" stroke-width="2" opacity="1" stroke-linecap="round"/>
+<line x1="1030.0" y1="420.0" x2="1030.0" y2="432.0" stroke="#9c4b33" stroke-width="2" opacity="1" stroke-linecap="round"/>
+<line x1="995.3589838486224" y1="400.0" x2="984.9666790032092" y2="406.0" stroke="#9c4b33" stroke-width="2" opacity="1" stroke-linecap="round"/>
+<line x1="995.3589838486224" y1="360.0" x2="984.9666790032092" y2="354.0" stroke="#9c4b33" stroke-width="2" opacity="1" stroke-linecap="round"/>
+<line x1="1030.0" y1="340.0" x2="1030.0" y2="328.0" stroke="#9c4b33" stroke-width="2" opacity="1" stroke-linecap="round"/>
+<line x1="1064.6410161513775" y1="360.0" x2="1075.0333209967907" y2="354.0" stroke="#9c4b33" stroke-width="2" opacity="1" stroke-linecap="round"/>
+<line x1="1064.6410161513775" y1="400.0" x2="1075.0333209967907" y2="406.0" stroke="#9c4b33" stroke-width="2" opacity="1" stroke-linecap="round"/>
+<circle cx="1160" cy="409.6" r="10.4" fill="none" stroke="#2b2a25" stroke-width="1.8"/><line x1="1160" y1="420.0" x2="1160" y2="449.6" stroke="#2b2a25" stroke-width="2.0" opacity="1" stroke-linecap="round"/><line x1="1160" y1="427.2" x2="1142.4" y2="452.8" stroke="#2b2a25" stroke-width="1.7600000000000002" opacity="1" stroke-linecap="round"/><line x1="1160" y1="427.2" x2="1177.6" y2="452.8" stroke="#2b2a25" stroke-width="1.7600000000000002" opacity="1" stroke-linecap="round"/><line x1="1160" y1="449.6" x2="1145.6" y2="480" stroke="#2b2a25" stroke-width="2.0" opacity="1" stroke-linecap="round"/><line x1="1160" y1="449.6" x2="1174.4" y2="480" stroke="#2b2a25" stroke-width="2.0" opacity="1" stroke-linecap="round"/>
+<rect x="1120" y="400" width="80" height="40" rx="0" fill="#fbf7ea" stroke="#2b2a25" stroke-width="2" opacity="1"/>
+<line x1="1130" y1="415" x2="1190" y2="415" stroke="#2b2a25" stroke-width="1.2" opacity="1" stroke-linecap="round"/>
+<path d="M1150,390 C1142,372 1158,368 1152,352 M1166,392 C1160,376 1174,370 1170,356" fill="none" stroke="#9c4b33" stroke-width="1.8"/>
+<path d="M1250,380 Q1270,400 1250,420 Q1230,440 1250,460" fill="none" stroke="#9c4b33" stroke-width="2.4"/>
+<line x1="1250" y1="460" x2="1250" y2="470" stroke="#8d8471" stroke-width="2.4" opacity="1" stroke-linecap="round"/>
+<text x="1150" y="640" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#9c4b33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">寅甲两兼水 · 缺根筋</text>
+<text x="1150" y="680" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#9c4b33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">寅戌水见申砂 · 工作狂</text>
+<text x="1150" y="540" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="15" fill="#8d8471" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">埋首案牍 · 头顶冒火</text>
+<text x="750" y="860" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#a67c33" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">左边是生活，右边是失衡——寅水本身是雅，兼错山就变成懒或狂</text></svg>

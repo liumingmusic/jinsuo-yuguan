@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1300" width="1000" height="1300">
+<defs>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="currentColor"/></marker>
+<marker id="dot" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6"><circle cx="4" cy="4" r="3" fill="currentColor"/></marker>
+</defs>
+<rect width="1000" height="1300" fill="#f7f2e4"/>
+<rect width="1000" height="1300" fill="#efe6d0" opacity="0.35"/>
+<rect width="1000" height="1300" filter="url(#grain)" opacity="0.55"/>
+<rect x="34" y="34" width="932" height="1232" fill="none" stroke="#c3b79b" stroke-width="1.6"/>
+<rect x="46" y="46" width="908" height="1208" fill="none" stroke="#c3b79b" stroke-width="0.8" opacity="0.75"/>
+<line x1="34" y1="34" x2="60" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="34" x2="34" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="966" y1="34" x2="940" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="966" y1="34" x2="966" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="1266" x2="60" y2="1266" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="1266" x2="34" y2="1240" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="966" y1="1266" x2="940" y2="1266" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="966" y1="1266" x2="966" y2="1240" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<text x="500" y="130" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="27" fill="#2b2a25" text-anchor="middle" font-weight="500" letter-spacing="3" opacity="1">延展定级三档</text>
+<line x1="120" y1="1100" x2="660" y2="1100" stroke="#c3b79b" stroke-width="2" opacity="1" stroke-linecap="round"/>
+<rect x="140" y="1066" width="500" height="34" rx="0" fill="#efe6d2" stroke="#c3b79b" stroke-width="1.4" opacity="1"/>
+<rect x="200" y="1020" width="140" height="50" rx="0" fill="#e6eef0" stroke="#2f6076" stroke-width="2" opacity="1"/>
+<circle cx="230" cy="1044" r="12" fill="none" stroke="#2b2a25" stroke-width="1.6" opacity="1"/>
+<circle cx="760" cy="1060" r="26" fill="#f6efdc" stroke="#a67c33" stroke-width="2" opacity="1"/><text x="760" y="1067.7" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="22" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">1</text>
+<text x="830" y="1054" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#2f6076" text-anchor="start" font-weight="500" letter-spacing="0" opacity="1">只有水 · 无形煞</text>
+<text x="830" y="1086" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="16" fill="#2b2a25" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">本卦 · 肾</text>
+<line x1="120" y1="830" x2="660" y2="830" stroke="#c3b79b" stroke-width="2" opacity="1" stroke-linecap="round"/>
+<rect x="140" y="796" width="500" height="34" rx="0" fill="#efe6d2" stroke="#c3b79b" stroke-width="1.4" opacity="1"/>
+<path d="M260,796.0 Q300,730.0 340,796.0 Z" fill="#e6eef0" stroke="#9c4b33" stroke-width="2"/>
+<path d="M275,770.0 Q300,790.0 325,770.0" fill="none" stroke="#2f6076" stroke-width="1.6"/>
+<circle cx="760" cy="790" r="26" fill="#f6efdc" stroke="#a67c33" stroke-width="2" opacity="1"/><text x="760" y="797.7" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="22" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">2</text>
+<text x="830" y="784" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#2f6076" text-anchor="start" font-weight="500" letter-spacing="0" opacity="1">形煞、量又大</text>
+<text x="830" y="816" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="16" fill="#2b2a25" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">先天卦 · 肾＋脾胃</text>
+<line x1="120" y1="560" x2="660" y2="560" stroke="#c3b79b" stroke-width="2" opacity="1" stroke-linecap="round"/>
+<rect x="140" y="526" width="500" height="34" rx="0" fill="#efe6d2" stroke="#c3b79b" stroke-width="1.4" opacity="1"/>
+<path d="M240,526.0 Q270,470.0 300,526.0 Q330,470.0 360,526.0 Z" fill="#9c8b6b" stroke="#9c4b33" stroke-width="2"/>
+<line x1="280" y1="460" x2="292" y2="420" stroke="#8d8471" stroke-width="1.6" opacity="1" stroke-linecap="round" stroke-dasharray="4 4"/>
+<line x1="310" y1="460" x2="322" y2="420" stroke="#8d8471" stroke-width="1.6" opacity="1" stroke-linecap="round" stroke-dasharray="4 4"/>
+<line x1="340" y1="460" x2="352" y2="420" stroke="#8d8471" stroke-width="1.6" opacity="1" stroke-linecap="round" stroke-dasharray="4 4"/>
+<circle cx="760" cy="520" r="26" fill="#f6efdc" stroke="#a67c33" stroke-width="2" opacity="1"/><text x="760" y="527.7" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="22" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">3</text>
+<text x="830" y="514" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#9c4b33" text-anchor="start" font-weight="500" letter-spacing="0" opacity="1">脏、臭</text>
+<text x="830" y="546" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="16" fill="#2b2a25" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">病与煞并上</text><text x="830" y="572" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="16" fill="#2b2a25" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">百分之百的病</text>
+<text x="500" y="1270" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="18" fill="#a67c33" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">有形煞、有量、又脏又臭，就是百分之百的病</text></svg>

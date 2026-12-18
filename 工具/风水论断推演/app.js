@@ -74,9 +74,16 @@
   const Z_PIX_MAX = 8192;             // 单层 canvas 最长边像素上限，防四层一起爆内存
   const DPR = Math.min(window.devicePixelRatio || 1, 2);
   let exporting = false;   // 导出期间隐藏拖拽手柄等编辑辅助元素
+  // 本地自动保存：脏标记 + 3s 轮询（beforeunload 兜底），详见 saveState()
+  let dirty = false;
+  function markDirty(){ dirty = true; }
 
   /* ================= 图层状态（完全独立） ================= */
-  const imgLayer = { img:null, rot:0, scale:1, x:WORLD_W/2, y:WORLD_H/2 };
+  const imgLayer = { img:null, rot:0, scale:1, x:WORLD_W/2, y:WORLD_H/2, visible:true };
+  // 户型图裁剪：rect 用「图片像素坐标」{x1,y1,x2,y2}。确认时把该区域从原图裁出，
+  // 生成一张新图替换 imgLayer.img —— 旋转/导出/中轴线识别等下游逻辑都只读 imgLayer.img，
+  // 于是自动基于裁剪后的图，不必各自改一遍。编辑框本身只是叠加的辅助层，不进导出。
+  const crop = { on:false, rect:null, drag:null, MIN:24 };
   const gridLayer = {
     cx: WORLD_W/2, cy: WORLD_H/2,
     v: [-310, -310/3, 310/3, 310],
@@ -86,15 +93,25 @@
   const hege = {
     polys: [], selId: null, draft: null,
     snap: true, showLabel: true, visible: true, seq: 0,
-    drag: null
+    drag: null,
+    lastTapT: 0, lastTapX: 0, lastTapY: 0   // 触屏双击收口判定
   };
+  // 砂水手绘与门位（金锁 2.4.3）：多边形与拱合共用一套绘制/编辑机制，用 kind 区分。
+  const SW_COLOR = { '砂': '#a3543a', '水': '#2c6a7c' };
+  const sw = { visible: true, draftKind: null };   // draftKind：正要画的砂/水
+  const doorSt = { pt: null, pick: false, visible: true };  // 门位标记，落山判定随罗盘圆心/朝向动态计算
   // 廿四山尺：金锁维度，独立于八宅七星。数据由 build.py 从附录03+GUA_DIM 单一源注入。
   const SHAN_DATA = window.__SHAN_DATA__ || { shan: [], gua: {} };
   const SHAN_BY_DEG = {};
   SHAN_DATA.shan.forEach(function(s){ SHAN_BY_DEG[s.deg] = s; });
   const ruler = {
     on: false, alpha: 0.22, showName: true, showRing: true,
+    shanSize: 14, guaSize: 17, shanColor: '#12181b', guaInk: '#1b3a46',
     radius: 330, sel: null, selType: null, selKey: null,
+    hls: {},        // 跳转高亮（可多选并存）：{ dig:{gua,shan}, flo:{...}, opp:{...}, 'j-子':{...} }
+    groups: {},     // 组局高亮（桃花局/四库联动）：{ taohua:true, siku:true }
+    lianOn: false,  // 连宫模式（七星 2.3.3）：逐宫点选连成一线
+    lian: [],       // 连线中的卦名序列
     dx: 0, dy: 0,   // 圆心相对太极点的偏移：拖白色天池时改变，默认贴太极点
     rot: 0          // 整尺旋转角（度，顺时针为正）：拖外框金点 / 左栏滑块改变，用于对齐房屋朝向
   };
@@ -102,6 +119,44 @@
   function rulerCenter(){ return { x: gridLayer.cx + ruler.dx, y: gridLayer.cy + ruler.dy }; }
   // 盘上角度 -> 屏幕角度：旋转只改「盘转了多少」，不改廿四山标准分度
   function rDeg(deg){ return deg + ruler.rot; }
+  // 立向：坐山轴线 = 画布正下方 = 屏幕角 0，故坐山 D 对应 rot = -D；off 为山内 ±7.5° 微调
+  function circDiff(a, b){ return ((a - b + 540) % 360) - 180; }
+  function sitInfoOfRot(rot){
+    const axis = norm360(-rot);
+    let best = null, bd = 1e9;
+    SHAN_DATA.shan.forEach(function(s){
+      const d = Math.abs(circDiff(axis, s.deg));
+      if(d < bd){ bd = d; best = s; }
+    });
+    return { shan: best, off: best ? circDiff(axis, best.deg) : 0 };
+  }
+  function syncSitUI(){
+    const sel = document.getElementById('sitShan');
+    if(!sel || !SHAN_DATA.shan.length) return;
+    const info = sitInfoOfRot(ruler.rot);
+    sel.value = info.shan.n;
+    const off = Math.round(info.off * 10) / 10;
+    document.getElementById('sitOff').value = Math.max(-7.4, Math.min(7.4, off));
+    document.getElementById('sitOffOut').textContent =
+      '坐' + info.shan.n + ' ' + (off > 0 ? '+' : '') + off.toFixed(1) + '°';
+  }
+  function sitApply(){
+    const sel = document.getElementById('sitShan');
+    if(!sel || !sel.value) return;
+    const s = SHAN_DATA.shan.find(function(x){ return x.n === sel.value; });
+    if(!s) return;
+    const off = parseFloat(document.getElementById('sitOff').value) || 0;
+    setRulerRot(-(s.deg + off));
+  }
+  (function initSit(){
+    const sel = document.getElementById('sitShan');
+    if(!sel) return;
+    sel.innerHTML = SHAN_DATA.shan.map(function(s){
+      return '<option value="' + s.n + '">' + s.n + '山 · ' + s.g + '</option>';
+    }).join('');
+    sel.addEventListener('change', sitApply);
+    document.getElementById('sitOff').addEventListener('input', sitApply);
+  })();
   // norm360 复用下方中轴线一节的既有定义（同一作用域，函数声明提升）
   // 应期推导状态（承载「多选 + 分类呈现」的关系结构）
   const yingqi = {
@@ -156,7 +211,7 @@
 
   /* ================= 画布层 ================= */
   const LAYERS = {};
-  ['cvImg','cvRuler','cvGrid','cvHege','cvOverlay'].forEach(function(id){
+  ['cvImg','cvRuler','cvGrid','cvHege','cvOverlay','cvCrop'].forEach(function(id){
     const cv = document.getElementById(id);
     LAYERS[id] = { cv: cv, ctx: cv.getContext('2d'), id: id };
   });
@@ -179,11 +234,14 @@
       cv.style.width = sw; cv.style.height = sh;
     });
   }
-  // 当前容器下的「适配画布」比例
+  // 当前容器下的「适配画布」比例（内边距动态读取，适配结果不溢出、不出滚动条）
   function fitScaleOfWorld(){
     const wrap = document.getElementById('canvasWrap');
-    const availW = Math.max(240, wrap.clientWidth - 36);
-    const availH = Math.max(200, wrap.clientHeight - 36);
+    const cs = getComputedStyle(wrap);
+    const padX = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+    const padY = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
+    const availW = Math.max(240, wrap.clientWidth  - padX - 2);
+    const availH = Math.max(200, wrap.clientHeight - padY - 2);
     return Math.max(0.2, Math.min(availW / WORLD_W, availH / WORLD_H));
   }
   function maxScaleAllowed(){
@@ -427,10 +485,17 @@
   }
 
   /* ================= 图层①：户型图 ================= */
+  // 空画布提示：没上传户型图就显示，上传后隐去；只按底图有无判断。
+  function updateEmpty(){
+    const el = document.getElementById('canvasEmpty');
+    if(el) el.hidden = !!imgLayer.img;
+  }
   function renderImage(){
+    markDirty();
+    updateEmpty();
     const ctx = begin(LAYERS.cvImg);
     ctx.clearRect(0, 0, WORLD_W, WORLD_H);
-    if(!imgLayer.img) return;
+    if(!imgLayer.img || !imgLayer.visible) return;
     const dw = imgLayer.img.width * imgLayer.scale;
     const dh = imgLayer.img.height * imgLayer.scale;
     ctx.save();
@@ -439,6 +504,228 @@
     ctx.drawImage(imgLayer.img, -dw/2, -dh/2, dw, dh);
     ctx.restore();
   }
+
+  /* ================= 户型图裁剪 =================
+     裁剪只在步骤①进行：进入裁剪态后 cvCrop 覆盖一层深色遮罩，中间挖出「选区」窗口，
+     窗口四角／四边可拖动。选区用图片像素坐标保存，与世界坐标互逆换算（含图纸旋转）。
+     确认时把选区烘焙成一张新 Image 替换 imgLayer.img，之后所有下游逻辑自动生效。 */
+  // 世界坐标 -> 图片像素坐标（imageToWorld 的逆，裁剪拖动用）
+  function worldToImage(wx, wy){
+    const im = imgLayer.img;
+    const dx = wx - imgLayer.x, dy = wy - imgLayer.y;
+    const a = imgLayer.rot * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a);
+    const lx = dx*ca + dy*sa, ly = -dx*sa + dy*ca;   // 逆旋转
+    return { x: lx / imgLayer.scale + im.width/2, y: ly / imgLayer.scale + im.height/2 };
+  }
+  // 选区四角（图片像素）投到世界坐标：顺序 左上→右上→右下→左下
+  function cropCorners(){
+    const r = crop.rect;
+    return [
+      imageToWorld(r.x1, r.y1), imageToWorld(r.x2, r.y1),
+      imageToWorld(r.x2, r.y2), imageToWorld(r.x1, r.y2)
+    ];
+  }
+  // 八个拖拽手柄：四角 + 四边中点，返回世界坐标
+  function cropHandles(){
+    const r = crop.rect, mx = (r.x1+r.x2)/2, my = (r.y1+r.y2)/2;
+    const defs = [
+      ['nw', r.x1, r.y1], ['n', mx, r.y1], ['ne', r.x2, r.y1],
+      ['e',  r.x2, my],   ['se', r.x2, r.y2], ['s', mx, r.y2],
+      ['sw', r.x1, r.y2], ['w', r.x1, my]
+    ];
+    return defs.map(function(d){
+      const w = imageToWorld(d[1], d[2]);
+      return { k:d[0], x:w.x, y:w.y };
+    });
+  }
+  function renderCrop(){
+    const ctx = begin(LAYERS.cvCrop);
+    ctx.clearRect(0, 0, WORLD_W, WORLD_H);
+    if(!crop.on || !imgLayer.img || !crop.rect) return;
+    const q = cropCorners(), r = crop.rect;
+    const im = imgLayer.img;
+    const GOLD = '#a67c3d';
+
+    // ① 遮罩：整个世界压暗，再用 destination-out 挖出选区窗口（露出下层底图）
+    ctx.save();
+    ctx.fillStyle = 'rgba(12,18,22,.58)';
+    ctx.fillRect(0, 0, WORLD_W, WORLD_H);
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.beginPath();
+    ctx.moveTo(q[0].x, q[0].y);
+    for(let i=1;i<4;i++) ctx.lineTo(q[i].x, q[i].y);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+
+    // ② 选区边框 + 九宫参考线
+    ctx.save();
+    ctx.strokeStyle = GOLD; ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    ctx.moveTo(q[0].x, q[0].y);
+    for(let i=1;i<4;i++) ctx.lineTo(q[i].x, q[i].y);
+    ctx.closePath(); ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,255,255,.5)'; ctx.lineWidth = 1;
+    for(let i=1;i<=2;i++){
+      const fx = r.x1 + (r.x2 - r.x1) * i / 3;
+      const a = imageToWorld(fx, r.y1), b = imageToWorld(fx, r.y2);
+      ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+      const fy = r.y1 + (r.y2 - r.y1) * i / 3;
+      const c = imageToWorld(r.x1, fy), d = imageToWorld(r.x2, fy);
+      ctx.beginPath(); ctx.moveTo(c.x,c.y); ctx.lineTo(d.x,d.y); ctx.stroke();
+    }
+
+    // ③ 手柄：四角实心方、四边中点圆点（导出时整层不参与，无需判断 exporting）
+    cropHandles().forEach(function(h){
+      const corner = h.k.length === 2;
+      ctx.beginPath();
+      if(corner) ctx.rect(h.x - 5.5, h.y - 5.5, 11, 11);
+      else ctx.arc(h.x, h.y, 5, 0, Math.PI*2);
+      ctx.fillStyle = '#ffffff'; ctx.fill();
+      ctx.lineWidth = 2; ctx.strokeStyle = GOLD; ctx.stroke();
+    });
+    ctx.restore();
+
+    // ④ 选区尺寸读数（贴在窗口上边外侧）
+    const wpx = Math.max(1, Math.round(r.x2 - r.x1));
+    const hpx = Math.max(1, Math.round(r.y2 - r.y1));
+    const info = document.getElementById('cropInfo');
+    if(info){
+      const pct = Math.round(wpx*hpx / (im.width*im.height) * 100);
+      info.innerHTML = '选区 <b>' + wpx + ' × ' + hpx + '</b> px　·　保留约 <b>' + pct + '%</b>　·　原图 ' + im.width + ' × ' + im.height + ' px';
+    }
+  }
+
+  // 把选区约束在图内并守住最小尺寸（拖动／新建共用）
+  function clampCropRect(r, im){
+    const W = im.width, H = im.height, M = crop.MIN;
+    r.x1 = Math.max(0, Math.min(W, r.x1)); r.x2 = Math.max(0, Math.min(W, r.x2));
+    r.y1 = Math.max(0, Math.min(H, r.y1)); r.y2 = Math.max(0, Math.min(H, r.y2));
+    if(r.x2 - r.x1 < M){ if(r.x1 <= W - M) r.x1 = r.x2 - M; else r.x2 = r.x1 + M; }
+    if(r.y2 - r.y1 < M){ if(r.y1 <= H - M) r.y1 = r.y2 - M; else r.y2 = r.y1 + M; }
+    if(r.x1 < 0){ r.x1 = 0; r.x2 = M; }
+    if(r.x2 > W){ r.x2 = W; r.x1 = W - M; }
+    if(r.y1 < 0){ r.y1 = 0; r.y2 = M; }
+    if(r.y2 > H){ r.y2 = H; r.y1 = H - M; }
+  }
+  function defaultCropRect(im){
+    const m = Math.round(Math.min(im.width, im.height) * 0.06);
+    return { x1:m, y1:m, x2:im.width - m, y2:im.height - m };
+  }
+  function enterCrop(){
+    if(!imgLayer.img) return;
+    crop.on = true; crop.rect = defaultCropRect(imgLayer.img); crop.drag = null;
+    const ctl = document.getElementById('cropCtl'); if(ctl) ctl.hidden = false;
+    const b = document.getElementById('cropBtn'); if(b) b.classList.add('on');
+    setStep(1);
+    renderCrop();
+  }
+  function exitCrop(){
+    crop.on = false; crop.drag = null; crop.rect = null;
+    const ctl = document.getElementById('cropCtl'); if(ctl) ctl.hidden = true;
+    const b = document.getElementById('cropBtn'); if(b) b.classList.remove('on');
+    stageEl.style.cursor = '';
+    renderCrop();
+  }
+  // 确认：把选区烘焙成新图。裁剪结果当作「一张新底图」居中适配画布——
+  // 与刚上传时一致，九宫格默认也在世界中心，二者自然对齐。朝向沿用裁剪前的值（步骤①通常为 0）。
+  function applyCrop(){
+    if(!crop.on || !imgLayer.img) return;
+    const im = imgLayer.img, r = crop.rect;
+    const sx = Math.max(0, Math.floor(r.x1)), sy = Math.max(0, Math.floor(r.y1));
+    const sw = Math.max(1, Math.min(im.width  - sx, Math.round(r.x2) - sx));
+    const sh = Math.max(1, Math.min(im.height - sy, Math.round(r.y2) - sy));
+    const off = document.createElement('canvas');
+    off.width = sw; off.height = sh;
+    off.getContext('2d').drawImage(im, sx, sy, sw, sh, 0, 0, sw, sh);
+    const ni = new Image();
+    ni.onload = function(){
+      imgLayer.img = ni;
+      imgLayer.scale = Math.min(WORLD_W * 0.86 / ni.width, WORLD_H * 0.86 / ni.height);
+      imgLayer.x = WORLD_W / 2;
+      imgLayer.y = WORLD_H / 2;
+      gridLayer.fuwei = null;
+      exitCrop();
+      setTheta(imgLayer.rot);
+      renderAll(); renderPanel(); autoGrow();
+    };
+    ni.src = off.toDataURL('image/png');
+  }
+  function handleCursor(k){
+    if(k === 'nw' || k === 'se') return 'nwse-resize';
+    if(k === 'ne' || k === 'sw') return 'nesw-resize';
+    if(k === 'n'  || k === 's' ) return 'ns-resize';
+    return 'ew-resize';
+  }
+  // 拖动单个手柄：只动它管的两条边，另一边锁住并守最小间距
+  function dragCropHandle(k, px, py){
+    const r = crop.rect, im = imgLayer.img, M = crop.MIN;
+    px = Math.max(0, Math.min(im.width, px));
+    py = Math.max(0, Math.min(im.height, py));
+    if(k.indexOf('w') >= 0) r.x1 = Math.min(px, r.x2 - M);
+    if(k.indexOf('e') >= 0) r.x2 = Math.max(px, r.x1 + M);
+    if(k.indexOf('n') >= 0) r.y1 = Math.min(py, r.y2 - M);
+    if(k.indexOf('s') >= 0) r.y2 = Math.max(py, r.y1 + M);
+  }
+
+  // 事件：只在裁剪态响应，与步骤③/④/⑦的首层 mousedown 门控互不干扰
+  stageEl.addEventListener('pointerdown', function(e){
+    if(!crop.on) return;
+    if(e.target !== stageEl && e.target.tagName !== 'CANVAS') return;
+    const p = getPos(e), hs = cropHandles();
+    for(let i=0;i<hs.length;i++){
+      if(Math.hypot(p.x - hs[i].x, p.y - hs[i].y) < grabPx(13)){
+        crop.drag = { mode:'handle', k:hs[i].k };
+        stageEl.style.cursor = 'grabbing'; e.preventDefault(); return;
+      }
+    }
+    const ip = worldToImage(p.x, p.y), r = crop.rect;
+    if(ip.x >= r.x1 && ip.x <= r.x2 && ip.y >= r.y1 && ip.y <= r.y2){
+      crop.drag = { mode:'move', ox:ip.x, oy:ip.y,
+                    orig:{ x1:r.x1, y1:r.y1, x2:r.x2, y2:r.y2 } };
+      stageEl.style.cursor = 'grabbing'; e.preventDefault(); return;
+    }
+    crop.drag = { mode:'new', sx:ip.x, sy:ip.y };
+    crop.rect = { x1:ip.x, y1:ip.y, x2:ip.x, y2:ip.y };
+    clampCropRect(crop.rect, imgLayer.img);
+    renderCrop(); e.preventDefault();
+  });
+  window.addEventListener('pointermove', function(e){
+    if(!crop.on || !imgLayer.img) return;
+    const p = getPos(e);
+    if(!crop.drag){
+      // 悬停光标反馈
+      let cur = 'crosshair';
+      const hs = cropHandles();
+      for(let i=0;i<hs.length;i++){
+        if(Math.hypot(p.x - hs[i].x, p.y - hs[i].y) < grabPx(13)){ cur = handleCursor(hs[i].k); break; }
+      }
+      if(cur === 'crosshair'){
+        const ip = worldToImage(p.x, p.y), r = crop.rect;
+        if(ip.x >= r.x1 && ip.x <= r.x2 && ip.y >= r.y1 && ip.y <= r.y2) cur = 'move';
+      }
+      stageEl.style.cursor = cur;
+      return;
+    }
+    const ip = worldToImage(p.x, p.y), d = crop.drag, r = crop.rect, im = imgLayer.img;
+    if(d.mode === 'handle'){
+      dragCropHandle(d.k, ip.x, ip.y);
+    } else if(d.mode === 'move'){
+      const w = d.orig.x2 - d.orig.x1, h = d.orig.y2 - d.orig.y1;
+      r.x1 = Math.max(0, Math.min(im.width  - w, d.orig.x1 + (ip.x - d.ox))); r.x2 = r.x1 + w;
+      r.y1 = Math.max(0, Math.min(im.height - h, d.orig.y1 + (ip.y - d.oy))); r.y2 = r.y1 + h;
+    } else {
+      r.x1 = Math.min(d.sx, ip.x); r.x2 = Math.max(d.sx, ip.x);
+      r.y1 = Math.min(d.sy, ip.y); r.y2 = Math.max(d.sy, ip.y);
+      clampCropRect(r, im);
+    }
+    renderCrop();
+  });
+  window.addEventListener('pointerup', function(){
+    if(!crop.on || !crop.drag) return;
+    crop.drag = null;
+    stageEl.style.cursor = 'crosshair';
+  });
 
   /* ================= 图层①b：廿四山尺（金锁维度） =================
      整圆一枚，24 山各 15° 自圆心放射成楔形扇区；同卦三山同色、
@@ -490,9 +777,10 @@
     const lineA = Math.min(0.85, A * 1.7 + 0.16);
     const textA = Math.min(1, 0.5 + A * 1.5);   // 山名/卦名有可读性下限，不随透明一起消失
     const holeA = Math.min(0.96, 0.55 + A);     // 天池恒白，太极点始终清楚
-    const guaInk = '#1b3a46';                   // 内圈文字用墨青，与九宫墨黑大字分层
+    const guaInk = ruler.guaInk;                // 内圈文字颜色可配置，与九宫墨黑大字分层
 
     // ① 24 山楔形：自天池边缘放射到外缘，同卦三山同色贯穿
+    //    深挖/飘转/对宫目标叠金色（可多选并存），把读者的眼睛引到跳转落点（导出不带高亮）
     SHAN_DATA.shan.forEach(function(s){
       const col = guaColorOf(s.g);
       const isSel = (ruler.selType === 'shan' && ruler.selKey === s.n) ||
@@ -500,7 +788,84 @@
       wedgePath(ctx, cx, cy, rHole, R, rDeg(s.deg - 7.5), rDeg(s.deg + 7.5));
       ctx.fillStyle = rgba(col, isSel ? Math.min(0.92, A + 0.46) : A);
       ctx.fill();
+      const hitHl = hlList().find(function(h){
+        return h.gua === s.g && (h.shan == null || h.shan === s.n);
+      });
+      const hitGrp = groupHit(s.n);
+      if(!exporting && (hitHl || hitGrp)){
+        ctx.fillStyle = rgba('#a67c3d', Math.min(0.5, A + 0.36));
+        ctx.fill();
+      }
     });
+    // ①b 高亮目标外框金弧（标识位置）＋ 左上角图例（集中列文字，绝不遮盘面）
+    if(!exporting){
+      const MODE_LBL = { dig: '深挖', flo: '飘转', opp: '对宫' };
+      const items = [];
+      hlList().forEach(function(h){
+        const lbl = MODE_LBL[h.mode] ||
+          (h.mode && h.mode.indexOf('j-') === 0 ? '兼山' : null);
+        if(!lbl) return;
+        if(h.shan){
+          const hs = SHAN_DATA.shan.find(function(x){ return x.n === h.shan; });
+          if(!hs) return;
+          const half = 7.5, d0 = rDeg(hs.deg - half), d1 = rDeg(hs.deg + half);
+          ctx.strokeStyle = 'rgba(166,124,61,.95)';
+          ctx.lineWidth = 3.4;
+          ctx.beginPath();
+          ctx.arc(cx, cy, R * 0.985, (90 + d0) * Math.PI / 180, (90 + d1) * Math.PI / 180);
+          ctx.stroke();
+          items.push(lbl + ' → ' + hs.n + '山（' + hs.g + '卦）');
+        } else if(SHAN_DATA.gua[h.gua]){
+          const hg = SHAN_DATA.gua[h.gua];
+          const d0 = rDeg(hg.deg - 22.5), d1 = rDeg(hg.deg + 22.5);
+          ctx.strokeStyle = 'rgba(166,124,61,.95)';
+          ctx.lineWidth = 3.4;
+          ctx.beginPath();
+          ctx.arc(cx, cy, R * 0.985, (90 + d0) * Math.PI / 180, (90 + d1) * Math.PI / 180);
+          ctx.stroke();
+          items.push(lbl + ' → ' + h.gua + '卦');
+        }
+      });
+      // 组局高亮：同组四山画同一圈金弧，图例按组出一行
+      activeGroups().forEach(function(k){
+        const g = GROUPS[k];
+        g.members.forEach(function(n){
+          const hs = SHAN_DATA.shan.find(function(x){ return x.n === n; });
+          if(!hs) return;
+          const d0 = rDeg(hs.deg - 7.5), d1 = rDeg(hs.deg + 7.5);
+          ctx.strokeStyle = 'rgba(166,124,61,.85)';
+          ctx.lineWidth = 2.6;
+          ctx.beginPath();
+          ctx.arc(cx, cy, R * 0.955, (90 + d0) * Math.PI / 180, (90 + d1) * Math.PI / 180);
+          ctx.stroke();
+        });
+        items.push(g.label + ' · ' + g.members.join(''));
+      });
+      if(items.length){
+        ctx.font = '600 13px ' + getFont();
+        let wMax = 0;
+        items.forEach(function(t){ wMax = Math.max(wMax, ctx.measureText(t).width); });
+        const lh = 20, padX = 11, padY = 9;
+        const bw = wMax + padX * 2, bh = items.length * lh + padY * 2;
+        const bx = 16, by = 14;
+        ctx.fillStyle = 'rgba(255,255,255,.9)';
+        ctx.strokeStyle = 'rgba(166,124,61,.6)';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        if(ctx.roundRect){
+          ctx.roundRect(bx, by, bw, bh, 8);
+        } else {
+          ctx.rect(bx, by, bw, bh);
+        }
+        ctx.fill(); ctx.stroke();
+        ctx.fillStyle = 'rgba(140,100,40,1)';
+        ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+        items.forEach(function(t, i){
+          ctx.fillText(t, bx + padX, by + padY + lh * i + lh / 2);
+        });
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';   // 恢复全局对齐约定
+      }
+    }
 
     // ② 径向分隔：24 条山界（细，仅山名带）＋ 8 条卦界（粗，贯穿全半径）
     ctx.lineWidth = 0.8;
@@ -567,43 +932,49 @@
       ctx.fillStyle = '#ffffff'; ctx.fill();
     }
 
-    // ⑤ 外带：山名 + 度数
+    // ⑤ 外带：山名 + 度数（字号/颜色可配置）
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     if(ruler.showName){
       const band = R - rGua;
+      const degSize = Math.max(8, Math.round(ruler.shanSize * 9 / 14));
       SHAN_DATA.shan.forEach(function(s){
         const pn = shanPt(cx, cy, rDeg(s.deg), rGua + band * 0.60);
-        ctx.font = '600 14px ' + getFont();
-        ctx.fillStyle = rgba('#12181b', textA);
-        textHalo(ctx, s.n, pn.x, pn.y, '#12181b');
+        ctx.font = '600 ' + ruler.shanSize + 'px ' + getFont();
+        ctx.fillStyle = rgba(ruler.shanColor, textA);
+        textHalo(ctx, s.n, pn.x, pn.y, ruler.shanColor);
         const pd = shanPt(cx, cy, rDeg(s.deg), rGua + band * 0.20);
-        ctx.font = '500 9px ' + getFont();
-        ctx.fillStyle = rgba('#12181b', textA * 0.8);
-        textHalo(ctx, s.deg + '°', pd.x, pd.y, '#12181b');
+        ctx.font = '500 ' + degSize + 'px ' + getFont();
+        ctx.fillStyle = rgba(ruler.shanColor, textA * 0.8);
+        textHalo(ctx, s.deg + '°', pd.x, pd.y, ruler.shanColor);
       });
     }
-    // ⑥ 内带：方位名 + 卦名 + 爻画
+    // ⑥ 内带：方位名 + 卦名 + 爻画（字号/颜色可配置）
     if(ruler.showRing){
       const gband = rGua - rHole;
+      const dirSize = Math.max(9, Math.round(ruler.guaSize * 10 / 17));
+      const yaoSc = ruler.guaSize / 17;
       Object.keys(SHAN_DATA.gua).forEach(function(g){
         const gd = SHAN_DATA.gua[g];
         const pdir = shanPt(cx, cy, rDeg(gd.deg), rHole + gband * 0.80);
-        ctx.font = '500 10px ' + getFont();
+        ctx.font = '500 ' + dirSize + 'px ' + getFont();
         ctx.fillStyle = rgba(guaInk, textA * 0.9);
         textHalo(ctx, GUA_DIR[g] || '', pdir.x, pdir.y, guaInk);
         const pname = shanPt(cx, cy, rDeg(gd.deg), rHole + gband * 0.52);
-        ctx.font = '600 17px ' + getFont();
+        ctx.font = '600 ' + ruler.guaSize + 'px ' + getFont();
         ctx.fillStyle = rgba(guaInk, textA);
         textHalo(ctx, g, pname.x, pname.y, guaInk);
         const pyao = shanPt(cx, cy, rDeg(gd.deg), rHole + gband * 0.24);
-        drawGua(ctx, g, pyao.x, pyao.y, Math.min(30, gband * 0.26), 5.5, 2.0,
+        drawGua(ctx, g, pyao.x, pyao.y, Math.min(30, gband * 0.26) * yaoSc, 5.5 * yaoSc, 2.0 * yaoSc,
                 rgba(guaInk, textA), guaInk);
       });
     }
+    // 砂水/门位的落山标签随罗盘圆心与朝向变化，这里同步重画一次（renderHege 不回调本函数，无递归）
+    if(typeof renderHege === 'function') renderHege();
   }
 
   /* ================= 图层②：九宫格 ================= */
   function renderGrid(){
+    markDirty();
     const ctx = begin(LAYERS.cvGrid);
     ctx.clearRect(0, 0, WORLD_W, WORLD_H);
     if(!theme.showGrid) return;
@@ -629,6 +1000,19 @@
     ctx.lineWidth = 2.2;
     ctx.strokeStyle = rgba(theme.lineColor, Math.min(1, theme.lineAlpha + 0.22));
     ctx.strokeRect(cx + v[0], cy + h[0], boxW, boxH);
+
+    // 连宫贯通高亮：连线中的宫铺金底
+    if(ruler.lian && ruler.lian.length){
+      for(let r = 0; r < 3; r++){
+        for(let c = 0; c < 3; c++){
+          const g = GRID[r][c];
+          if(g && ruler.lian.indexOf(g) >= 0){
+            ctx.fillStyle = 'rgba(166,124,61,.22)';
+            ctx.fillRect(cx + v[c] + 4, cy + h[r] + 4, v[c+1] - v[c] - 8, h[r+1] - h[r] - 8);
+          }
+        }
+      }
+    }
 
     // 宫位：卦象 + 卦名 + 磁场
     const colC = [(v[0]+v[1])/2, (v[1]+v[2])/2, (v[2]+v[3])/2].map(function(x){ return cx + x; });
@@ -804,28 +1188,75 @@
     for(let i=0;i<hege.polys.length;i++){ if(hege.polys[i].id === id) return hege.polys[i]; }
     return null;
   }
-  function addPoly(name){
+  function addPoly(name, kind, color){
     hege.seq++;
     const id = 'hg' + hege.seq;
-    const color = POLY_COLORS[(hege.seq - 1) % POLY_COLORS.length];
-    const poly = { id: id, name: name || ('区域 ' + hege.seq), color: color, alpha: 0.28, pts: [] };
+    const col = color || POLY_COLORS[(hege.seq - 1) % POLY_COLORS.length];
+    const poly = { id: id, name: name || ('区域 ' + hege.seq), color: col, alpha: 0.28, pts: [], kind: kind || '拱合' };
     hege.polys.push(poly);
     return poly;
   }
   function removePoly(id){
+    pushUndo();
     hege.polys = hege.polys.filter(function(p){ return p.id !== id; });
     if(hege.selId === id) hege.selId = null;
-    renderHege(); renderPolyList(); renderHegeInfo();
+    renderHege(); renderPolyList(); renderHegeInfo(); updateStepDots();
   }
 
+  /* ================= 撤销 / 重做 =================
+     覆盖：拱合与砂水多边形（加点、闭合、拖动、删除）与门位。
+     快照为轻量 JSON，上限 50 步；九宫格几何与罗盘属「布局参数」，
+     由自动保存兜底，不进撤销栈。 */
+  const undoStack = [], redoStack = [];
+  function snapNow(){
+    return JSON.stringify({ polys: hege.polys, seq: hege.seq, door: doorSt.pt });
+  }
+  function commitUndo(preSnap){
+    undoStack.push(preSnap);
+    if(undoStack.length > 50) undoStack.shift();
+    redoStack.length = 0;
+    markDirty();
+  }
+  function pushUndo(){ commitUndo(snapNow()); }
+  function applySnap(s){
+    const o = JSON.parse(s);
+    hege.polys = o.polys || []; hege.seq = o.seq || 0;
+    hege.draft = null; hege.selId = null;
+    doorSt.pt = o.door || null;
+    renderHege(); renderPolyList(); renderSwList(); renderHegeInfo();
+    updateSwBtns(); updateDrawBtn(); updateDoorUI(); renderDoorInfo(); updateStepDots();
+    markDirty();
+  }
+  function doUndo(){
+    if(!undoStack.length) return;
+    redoStack.push(snapNow());
+    applySnap(undoStack.pop());
+  }
+  function doRedo(){
+    if(!redoStack.length) return;
+    undoStack.push(snapNow());
+    applySnap(redoStack.pop());
+  }
+  const undoBtnEl = document.getElementById('undoBtn'), redoBtnEl = document.getElementById('redoBtn');
+  if(undoBtnEl) undoBtnEl.addEventListener('click', doUndo);
+  if(redoBtnEl) redoBtnEl.addEventListener('click', doRedo);
+
   function renderHege(){
+    markDirty();
     const ctx = begin(LAYERS.cvHege);
     ctx.clearRect(0, 0, WORLD_W, WORLD_H);
-    if(!hege.visible) return;
 
+    // 三类多边形共用一套绘制：拱合（hege.visible）/ 砂水（sw.visible）分闸
+    const showPoly = function(p){
+      if(p.kind === '拱合') return hege.visible;
+      return sw.visible;
+    };
+    let drew = false;
     hege.polys.forEach(function(poly){
       if(poly.pts.length < 3) return;
       if(hege.draft && hege.draft.poly.id === poly.id) return;  // 绘制中的先不落成实体
+      if(!showPoly(poly)) return;
+      drew = true;
       const sel = (poly.id === hege.selId) && !exporting;
       ctx.save();
       ctx.beginPath();
@@ -895,19 +1326,44 @@
       }
       ctx.restore();
     }
+
+    // 门位标记：金环定位 + 落山名标签，位置随罗盘圆心/朝向动态落山
+    if(doorSt.pt && doorSt.visible && !exporting){
+      const ds = shanAtPoint(doorSt.pt.x, doorSt.pt.y);
+      ctx.save();
+      ctx.beginPath(); ctx.arc(doorSt.pt.x, doorSt.pt.y, 11, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(166,124,61,.22)'; ctx.fill();
+      ctx.strokeStyle = '#a67c3d'; ctx.lineWidth = 3; ctx.stroke();
+      ctx.beginPath(); ctx.arc(doorSt.pt.x, doorSt.pt.y, 3.5, 0, Math.PI * 2);
+      ctx.fillStyle = '#a67c3d'; ctx.fill();
+      const lbl = '门' + (ds ? ' · ' + ds.n + '山' : '');
+      ctx.font = '600 15px ' + getFont();
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      const tw = ctx.measureText(lbl).width;
+      ctx.fillStyle = 'rgba(255,255,255,.94)';
+      ctx.strokeStyle = 'rgba(166,124,61,.7)'; ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      if(ctx.roundRect) ctx.roundRect(doorSt.pt.x - tw/2 - 8, doorSt.pt.y - 41, tw + 16, 24, 12);
+      else ctx.rect(doorSt.pt.x - tw/2 - 8, doorSt.pt.y - 41, tw + 16, 24);
+      ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#8a6a2a';
+      ctx.fillText(lbl, doorSt.pt.x, doorSt.pt.y - 29);
+      ctx.restore();
+    }
   }
 
-  function renderAll(){ renderImage(); renderRuler(); renderGrid(); renderHege(); renderAxis(); }
+  function renderAll(){ renderImage(); renderRuler(); renderGrid(); renderHege(); renderAxis(); renderCrop(); }
 
   /* ================= 渲染左栏区域列表 ================= */
-  function visiblePolys(){
+  function visiblePolys(kind){
     return hege.polys.filter(function(p){
+      if(kind && p.kind !== kind) return false;
       return !(hege.draft && hege.draft.poly.id === p.id);
     });
   }
   function renderPolyList(){
     const box = document.getElementById('polyList');
-    const list = visiblePolys();
+    const list = visiblePolys('拱合');
     box.innerHTML = '';
     if(!list.length){
       box.innerHTML = '<div class="empty">尚未添加拱合区。</div>';
@@ -926,7 +1382,7 @@
           '<input type="range" class="pi-alpha" min="5" max="90" value="' + Math.round(poly.alpha * 100) + '">' +
           '<span class="pi-pct">' + Math.round(poly.alpha * 100) + '%</span>' +
         '</div>';
-      row.addEventListener('mousedown', function(e){
+      row.addEventListener('pointerdown', function(e){
         if(e.target && e.target.classList.contains('pi-del')) return;
         hege.selId = poly.id;
         const items = box.querySelectorAll('.poly-item');
@@ -954,6 +1410,7 @@
 
   /* ================= 渲染右栏信息 ================= */
   function renderPanel(){
+    markDirty();
     const g = dirDev(imgLayer.rot), dev = Math.abs(g.dev);
     const near = (((g.idx * 45) - 180) % 360 + 360) % 360;   // 最近方位对应的图纸角度
     document.getElementById('pInput').textContent = imgLayer.rot + '°';
@@ -986,7 +1443,7 @@
   }
   function renderHegeInfo(){
     const box = document.getElementById('hegeInfo');
-    const list = visiblePolys();
+    const list = visiblePolys('拱合');
     box.innerHTML = '';
     if(!list.length){
       box.innerHTML = '<div class="empty">尚无拱合区。</div>';
@@ -1015,6 +1472,7 @@
   function renderYingqi(){
     const box = document.getElementById('yqInfo');
     box.innerHTML = '';
+    updateStepDots();
     const anyOn = YQ_MODES.some(yqModeOn);
 
     const head = document.createElement('div');
@@ -1082,7 +1540,8 @@
   let activeStep = 1;
   function setStep(n){
     activeStep = n;
-    if(hege.draft && n !== 4) cancelDraft();
+    if(crop.on && n !== 1) exitCrop();   // 离开步骤①即退出裁剪（未确认的选区不生效）
+    if(hege.draft && n !== 4 && n !== 9) cancelDraft();
     // 九宫格划分这一步必须看得见格子，进入即补上；其余步骤尊重用户显隐选择
     if(n === 3 && !theme.showGrid) syncGrid(true);
     const steps = document.querySelectorAll('.step');
@@ -1094,21 +1553,28 @@
       panes[i].hidden = (+panes[i].dataset.pane !== n);
     }
     document.getElementById('stepTip').innerHTML = '当前：<b>' + STEP_NAME[n] + '</b>';
+    // 右栏按体系对等显示：朝向/中轴线常驻；2.3 显示七星内容，2.4 显示金锁内容，互不混列
+    const secQ = document.getElementById('secQixing');
+    const secJ = document.getElementById('secJinsuo');
+    if(secQ) secQ.hidden = !(n >= 3 && n <= 6);
+    if(secJ) secJ.hidden = !(n >= 7 && n <= 9);
     LAYERS.cvGrid.cv.style.pointerEvents = (n === 3) ? 'auto' : 'none';
-    LAYERS.cvHege.cv.style.pointerEvents = (n === 4) ? 'auto' : 'none';
+    LAYERS.cvHege.cv.style.pointerEvents = (n === 4 || n === 9) ? 'auto' : 'none';
     LAYERS.cvGrid.cv.style.cursor = (n === 3) ? 'crosshair' : 'default';
-    LAYERS.cvHege.cv.style.cursor = (n === 4) ? 'crosshair' : 'default';
+    LAYERS.cvHege.cv.style.cursor = (n === 4 || n === 9) ? 'crosshair' : 'default';
     const rShow = document.getElementById('rulerShowChk');
     if(rShow) rShow.checked = ruler.on;
     // 罗盘与中轴线都是浮在画布上的量具，跨步骤常驻，不随步骤切换显隐；
     // 但只有第②步把中轴线图层开放给指针，免得挡住后续步骤的拖动编辑。
     updateAxisPointer();
+    syncLayerPanel();
+    updateStepDots();
     if(n === 5) revealYq();
   }
   // 右栏「论断分析」在折叠线以下时，切到 2.3.3 自动滚到可见处
   function revealYq(){
     const box = document.getElementById('yqInfo');
-    const side = box.parentElement;
+    const side = box && box.closest('.side.info');
     if(!side) return;
     const r = box.getBoundingClientRect(), sr = side.getBoundingClientRect();
     if(r.top >= sr.top - 2 && r.bottom <= sr.bottom + 2) return;   // 已完整可见就不动
@@ -1131,6 +1597,8 @@
     const sl = document.getElementById('rulerRot'), out = document.getElementById('rulerRotOut');
     if(sl) sl.value = deg;
     if(out) out.textContent = deg + '°';
+    syncSitUI();
+    markDirty();
     renderRuler();
   }
   // 归位：圆心回太极点、朝向回零、重算铺满半径
@@ -1144,6 +1612,7 @@
   }
   function setRuler(on){
     ruler.on = on;
+    markDirty();
     document.getElementById('rulerCtl').hidden = !on;
     document.getElementById('rulerInfoWrap').hidden = !on;
     const btn = document.getElementById('rulerBtn');
@@ -1154,9 +1623,10 @@
     if(on){
       fitRulerRadius();
     } else {
-      ruler.sel = null; ruler.selType = null; ruler.selKey = null; renderShanInfo();
+      ruler.sel = null; ruler.selType = null; ruler.selKey = null; ruler.hls = {}; ruler.groups = {}; renderShanInfo();
     }
     renderRuler();
+    if(typeof syncLayerPanel === 'function') syncLayerPanel();
   }
   document.getElementById('rulerBtn').addEventListener('click', function(){ setRuler(!ruler.on); });
   document.getElementById('rulerAlpha').addEventListener('input', function(e){
@@ -1169,6 +1639,22 @@
   });
   document.getElementById('rulerRing').addEventListener('change', function(e){
     ruler.showRing = e.target.checked; renderRuler();
+  });
+  document.getElementById('rShanSize').addEventListener('input', function(e){
+    ruler.shanSize = +e.target.value;
+    document.getElementById('rShanSizeOut').textContent = e.target.value;
+    renderRuler();
+  });
+  document.getElementById('rGuaSize').addEventListener('input', function(e){
+    ruler.guaSize = +e.target.value;
+    document.getElementById('rGuaSizeOut').textContent = e.target.value;
+    renderRuler();
+  });
+  document.getElementById('rShanColor').addEventListener('input', function(e){
+    ruler.shanColor = e.target.value; renderRuler();
+  });
+  document.getElementById('rGuaColor').addEventListener('input', function(e){
+    ruler.guaInk = e.target.value; renderRuler();
   });
   document.getElementById('rulerCenterBtn').addEventListener('click', function(){
     fitRulerRadius(); renderRuler();
@@ -1204,9 +1690,302 @@
     });
     return bd <= 22.5 ? { type:'gua', key:bg, data:SHAN_DATA.gua[bg] } : null;
   }
+  // 六维标签顺序（与 build.py DESK_DIM_KEYS / 卦体六维一致）
+  const DIM_ORDER = ['身体', '性格', '六亲', '事业财运', '婚姻', '形煞'];
+  // 跳转操作区：按钮放左栏操作区（2.4.1），选中任意山/卦后出现；点一次高亮目标，再点取消
+  const GUA_OPP = { '坎':'离', '离':'坎', '震':'兑', '兑':'震', '巽':'乾', '乾':'巽', '坤':'艮', '艮':'坤' };
+  function shanOppName(n){
+    const s = SHAN_DATA.shan.find(function(x){ return x.n === n; });
+    if(!s) return null;
+    const od = (s.deg + 180) % 360;
+    const o = SHAN_DATA.shan.find(function(x){ return Math.abs(delta360(x.deg, od)) < 0.01; });
+    return o ? o : null;
+  }
+  // 同位山：目标卦里同元位的山（地元取地元、天元取天元、人元取人元）
+  // 与三点定位口径一致：壬(坎·地元)先天位庚(兑·地元)、甲(震·地元)先天位丙(离·地元)
+  function shanPeer(n, gk){
+    const s = SHAN_DATA.shan.find(function(x){ return x.n === n; });
+    if(!s) return null;
+    const own = SHAN_DATA.shan.filter(function(x){ return x.g === s.g; });
+    const i = own.indexOf(s);
+    const list = SHAN_DATA.shan.filter(function(x){ return x.g === gk; });
+    return list[i] || null;
+  }
+  // 兼山：按罗盘分度的相邻山（各 15°，山界 ±7.5° 内为兼向）。跨卦界的相邻同样成立。
+  function shanAdj(n, dir){
+    const list = SHAN_DATA.shan.slice().sort(function(a, b){ return a.deg - b.deg; });
+    const i = list.findIndex(function(x){ return x.n === n; });
+    if(i < 0) return null;
+    return list[(i + dir + list.length) % list.length] || null;
+  }
+  // 画布任一点落在廿四山哪一山：随罗盘圆心/朝向动态判定
+  function shanAtPoint(x, y){
+    if(!SHAN_DATA.shan.length) return null;
+    const c = rulerCenter();
+    const dx = x - c.x, dy = y - c.y;
+    if(Math.hypot(dx, dy) < 1) return null;
+    const deg = norm360(Math.atan2(-dx, dy) * 180 / Math.PI - ruler.rot);
+    let best = null, bd = 99;
+    SHAN_DATA.shan.forEach(function(s){
+      const d = Math.abs(delta360(deg, s.deg));
+      if(d < bd){ bd = d; best = s; }
+    });
+    return bd <= 7.5 ? best : null;
+  }
+  // 组局：桃花局＝子午卯酉四正；四库联动＝辰戌丑未四墓库。只标关系结构，不写吉凶。
+  const GROUPS = {
+    taohua: { label: '桃花局', members: ['子', '午', '卯', '酉'],
+              note: '四正桃花局：子、午、卯、酉四个正位同属一组，罗盘上两两对冲。' },
+    siku:   { label: '四库联动', members: ['辰', '戌', '丑', '未'],
+              note: '四库联动：辰、戌、丑、未为四墓库，散在四隅宫，本组把它们连成一组看。' }
+  };
+  function activeGroups(){
+    return Object.keys(ruler.groups || {}).filter(function(k){ return ruler.groups[k] && GROUPS[k]; });
+  }
+  function groupHit(n){
+    const names = activeGroups();
+    for(let i = 0; i < names.length; i++){
+      if(GROUPS[names[i]].members.indexOf(n) >= 0) return names[i];
+    }
+    return null;
+  }
+  // 跳转高亮列表（可多选并存）：ruler.hls 按模式各存一份目标
+  function hlList(){
+    return Object.keys(ruler.hls || {}).map(function(m){
+      const v = ruler.hls[m];
+      return { mode: m, gua: v.gua, shan: v.shan == null ? null : v.shan };
+    });
+  }
+  function renderJumpOps(){
+    const wrap = document.getElementById('jumpOpsWrap');
+    const box = document.getElementById('jumpOps');
+    if(!wrap || !box) return;
+    const gbox = document.getElementById('groupOps');
+    const gk = ruler.selType === 'shan' ? (ruler.sel && ruler.sel.g) : ruler.selKey;
+    const src = (ruler.sel && gk) ? SHAN_DATA.gua[gk] : null;
+    if(!ruler.on || !ruler.sel || !src){ wrap.hidden = true; box.innerHTML = ''; if(gbox) gbox.innerHTML = ''; return; }
+    const onCls = function(m){ return ruler.hls && ruler.hls[m] ? ' on' : ''; };
+    const shanMode = ruler.selType === 'shan';
+    let digTo = src.dig, floTo = src.flo, oppBtn = '', jianBtns = '';
+    if(shanMode){
+      const pd = shanPeer(ruler.selKey, src.dig), pf = shanPeer(ruler.selKey, src.flo);
+      if(pd) digTo = pd.n + '山';
+      if(pf) floTo = pf.n + '山';
+      const o = shanOppName(ruler.selKey);
+      if(o) oppBtn = '<button type="button" class="rk-jump' + onCls('opp') + '" data-jump="opp">对宫 → ' + o.n + '山</button>';
+      // 兼山：两个相邻山各一枚按钮，按钮文案直接写目标山名，不猜左右
+      [-1, 1].forEach(function(dir){
+        const a = shanAdj(ruler.selKey, dir);
+        if(a) jianBtns += '<button type="button" class="rk-jump' + onCls('j-' + a.n) + '" data-jump="j-' + a.n + '">兼 → ' + a.n + '山</button>';
+      });
+    } else {
+      digTo = src.dig + '卦'; floTo = src.flo + '卦';
+      if(GUA_OPP[ruler.selKey]){
+        oppBtn = '<button type="button" class="rk-jump' + onCls('opp') + '" data-jump="opp">对宫 → ' + GUA_OPP[ruler.selKey] + '卦</button>';
+      }
+    }
+    box.innerHTML =
+      '<button type="button" class="rk-jump' + onCls('dig') + '" data-jump="dig">深挖 → ' + digTo + '</button>' +
+      '<button type="button" class="rk-jump' + onCls('flo') + '" data-jump="flo">飘转 → ' + floTo + '</button>' +
+      oppBtn + jianBtns;
+    // 组局高亮：桃花局 / 四库联动（山级组，山与卦选中时都可用）
+    if(gbox){
+      gbox.innerHTML = Object.keys(GROUPS).map(function(k){
+        const g = GROUPS[k];
+        const on = ruler.groups && ruler.groups[k];
+        return '<button type="button" class="rk-jump' + (on ? ' on' : '') + '" data-group="' + k + '">' +
+               g.label + '（' + g.members.join('') + '）</button>';
+      }).join('');
+    }
+    wrap.hidden = false;
+  }
+  function jumpInfoHtml(){
+    // 多选并存：每个激活的跳转各出一块信息
+    return hlList().map(function(hl){ return jumpInfoOne(hl); }).join('');
+  }
+  function jumpInfoOne(hl){
+    if(!hl) return '';
+    // 兼山：mode 形如 'j-子'，目标山论断并给相邻关系说明（只做结构，不自撰兼向吉凶）
+    if(hl.mode && hl.mode.indexOf('j-') === 0){
+      const t = SHAN_DATA.shan.find(function(x){ return x.n === hl.shan; });
+      if(!t) return '';
+      const tg = SHAN_DATA.gua[t.g];
+      const sameGua = ruler.sel && ruler.sel.g === t.g;
+      return '<div class="rk-jumpinfo">' +
+        '<div class="rk-jt">兼山 → ' + t.n + '山<span class="rk-jm">' + t.g + '卦 · 山界 ±7.5° 兼向' +
+          (sameGua ? ' · 同卦' : ' · 跨卦界') + '</span></div>' +
+        '<div class="rk-brief">' + t.brief + '</div>' +
+        (tg && tg.ok ? '<div class="rk-dim"><span>见水</span>' + tg.w + '</div>' +
+                        '<div class="rk-dim"><span>见砂</span>' + tg.s + '</div>' : '') +
+        '<a class="rk-link" href="' + (t.ok ? t.href : tg.href) + '" target="_blank" rel="noopener">查看' + t.n + '山' + (t.ok ? '详情' : '所在卦详情') + '　→</a>' +
+        '</div>';
+    }
+    if(hl.mode === 'opp'){
+      // 对宫双向并置：本位与对宫左右对照，一眼读出砂水互应
+      if(hl.shan){
+        const t = SHAN_DATA.shan.find(function(x){ return x.n === hl.shan; });
+        if(t && ruler.selType === 'shan'){
+          const tg = SHAN_DATA.gua[t.g];
+          const sg = SHAN_DATA.gua[ruler.sel.g];
+          const col = function(name, tag, brief, gd, href){
+            return '<div class="rk-duo-col"><div class="rk-duo-n">' + name + '<span>' + tag + '</span></div>' +
+              (brief ? '<div class="rk-brief">' + brief + '</div>' : '') +
+              (gd && gd.ok ? '<div class="rk-dim"><span>见水</span>' + gd.w + '</div>' +
+                              '<div class="rk-dim"><span>见砂</span>' + gd.s + '</div>' : '') +
+              (href ? '<a class="rk-link" href="' + href + '" target="_blank" rel="noopener">详情　→</a>' : '') +
+              '</div>';
+          };
+          return '<div class="rk-jumpinfo rk-duo">' +
+            '<div class="rk-jt">对宫对照 · ' + ruler.sel.n + ' ⇄ ' + t.n +
+              '<span class="rk-jm">山位对冲 · 砂水互应</span></div>' +
+            '<div class="rk-duo-grid">' +
+            col(ruler.sel.n + '山 · 本位', ruler.sel.g + '卦', ruler.sel.brief, sg, ruler.sel.ok ? ruler.sel.href : '') +
+            col(t.n + '山 · 对宫', t.g + '卦', t.brief, tg, t.href) +
+            '</div></div>';
+        }
+        if(t){
+          const tg = SHAN_DATA.gua[t.g];
+          return '<div class="rk-jumpinfo">' +
+            '<div class="rk-jt">对宫 → ' + t.n + '山<span class="rk-jm">' + t.g + '卦 · 山位对冲 · 砂水互应</span></div>' +
+            '<div class="rk-brief">' + t.brief + '</div>' +
+            (tg && tg.ok ? '<div class="rk-dim"><span>见水</span>' + tg.w + '</div>' +
+                            '<div class="rk-dim"><span>见砂</span>' + tg.s + '</div>' : '') +
+            '<a class="rk-link" href="' + t.href + '" target="_blank" rel="noopener">查看' + t.n + '山详情　→</a>' +
+            '</div>';
+        }
+      } else if(ruler.selType === 'gua' && hl.gua){
+        const tg = SHAN_DATA.gua[hl.gua];
+        const sg = SHAN_DATA.gua[ruler.selKey];
+        const gcol = function(gk, gd, tag){
+          const names = SHAN_DATA.shan.filter(function(s){ return s.g === gk; }).map(function(s){ return s.n; }).join('·');
+          return '<div class="rk-duo-col"><div class="rk-duo-n">' + gk + '卦 · ' + tag + '<span>' + names + '</span></div>' +
+            (gd && gd.ok ? '<div class="rk-brief">' + gd.lead + '</div>' +
+              '<div class="rk-dim"><span>见水</span>' + gd.w + '</div>' +
+              '<div class="rk-dim"><span>见砂</span>' + gd.s + '</div>' : '') +
+            (gd ? '<a class="rk-link" href="' + gd.href + '" target="_blank" rel="noopener">详情　→</a>' : '') +
+            '</div>';
+        };
+        return '<div class="rk-jumpinfo rk-duo">' +
+          '<div class="rk-jt">对宫对照 · ' + ruler.selKey + ' ⇄ ' + hl.gua +
+            '<span class="rk-jm">卦位对冲 · 砂水互应</span></div>' +
+          '<div class="rk-duo-grid">' +
+          gcol(ruler.selKey, sg, '本位') + gcol(hl.gua, tg, '对宫') +
+          '</div></div>';
+      }
+      return '';
+    }
+    const gk = ruler.selType === 'shan' ? ruler.sel.g : ruler.selKey;
+    const src = SHAN_DATA.gua[gk];
+    const tgt = SHAN_DATA.gua[hl.gua];
+    const isDig = hl.mode === 'dig';
+    const tag = isDig ? '外部能量 · 应方位 · 往先天找因' : '内部能量 · 应人 · 跳到先天位';
+    // 山对山：目标山单楔高亮，右栏显示目标山简介＋卦体见水见砂
+    if(hl.shan){
+      const t = SHAN_DATA.shan.find(function(x){ return x.n === hl.shan; });
+      if(t) return '<div class="rk-jumpinfo">' +
+        '<div class="rk-jt">' + (isDig ? '深挖' : '飘转') + ' → ' + t.n + '山' +
+          '<span class="rk-jm">' + t.g + '卦 · ' + tag + '</span></div>' +
+        '<div class="rk-brief">' + t.brief + '</div>' +
+        (tgt && tgt.ok ? '<div class="rk-dim"><span>见水</span>' + tgt.w + '</div>' +
+                          '<div class="rk-dim"><span>见砂</span>' + tgt.s + '</div>' : '') +
+        (src && src.jnote ? '<div class="rk-jnote">' + src.jnote + '</div>' : '') +
+        '<a class="rk-link" href="' + (t.ok ? t.href : tgt.href) + '" target="_blank" rel="noopener">查看' + t.n + '山' + (t.ok ? '详情' : '所在卦详情') + '　→</a>' +
+        '</div>';
+    }
+    return '<div class="rk-jumpinfo">' +
+      '<div class="rk-jt">' + (isDig ? '深挖' : '飘转') + ' → ' + hl.gua + '卦' +
+        '<span class="rk-jm">' + tag + '</span></div>' +
+      (tgt && tgt.ok ? '<div class="rk-dim"><span>见水</span>' + tgt.w + '</div>' +
+                        '<div class="rk-dim"><span>见砂</span>' + tgt.s + '</div>' : '') +
+      (src && src.jnote ? '<div class="rk-jnote">' + src.jnote + '</div>' : '') +
+      (tgt ? '<a class="rk-link" href="' + tgt.href + '" target="_blank" rel="noopener">查看' + hl.gua + '卦详情　→</a>' : '') +
+      '</div>';
+  }
+  // 多角度速览：山级六维（身体/性格/…）逐维给总述＋见砂＋见水；丑艮寅未单列的回退卦体六维
+  function dimsHtml(shan, gd){
+    if(shan && shan.dm && shan.dm.length){
+      return shan.dm.map(function(d){
+        return '<div class="rk-dim2"><b>' + d.k + '</b><span>' + d.b + '</span></div>' +
+          (d.s ? '<div class="rk-dim"><span>见砂</span>' + d.s + '</div>' : '') +
+          (d.w ? '<div class="rk-dim"><span>见水</span>' + d.w + '</div>' : '');
+      }).join('');
+    }
+    if(gd && gd.ok && gd.dim && gd.dim.length){
+      return gd.dim.map(function(v, i){
+        if(!v || v === '—') return '';
+        return '<div class="rk-dim2"><b>' + DIM_ORDER[i] + '</b><span>' + v + '</span></div>';
+      }).join('');
+    }
+    return '';
+  }
+  // 经文联直读：该山「我的经文」见砂/见水全联，原句不改；没注入（离卦未开讲）就不出现
+  function jwVerseHtml(s){
+    if(!s || !s.jwx || (!s.jwx.js.length && !s.jwx.jw.length)) return '';
+    const grp = function(label, lines, cls){
+      if(!lines.length) return '';
+      return '<div class="rk-jwg">' +
+        '<div class="rk-jwh"><span class="' + (cls || '') + '">' + label + '</span>' +
+        '<a class="rk-jwa" href="' + s.jwx.href + '" target="_blank" rel="noopener">Ⅴ 经文线 ↗</a></div>' +
+        '<div class="rk-jwv">' + lines.map(function(l, i){
+          return '<p><i>' + (i + 1) + '</i><span>' + l + '</span></p>';
+        }).join('') + '</div></div>';
+    };
+    return '<details class="rk-jwdet" open><summary>经文联 · 我的经文</summary>' +
+      grp('见砂', s.jwx.js, 'rk-s') + grp('见水', s.jwx.jw, 'rk-w') +
+      '</details>';
+  }
+  // 组局说明：激活的桃花局/四库联动，各出一块，成员可点选落山
+  function groupInfoHtml(){
+    const names = activeGroups();
+    if(!names.length) return '';
+    return names.map(function(k){
+      const g = GROUPS[k];
+      const chips = g.members.map(function(n){
+        const s = SHAN_DATA.shan.find(function(x){ return x.n === n; });
+        const on = ruler.selType === 'shan' && ruler.selKey === n;
+        return '<button type="button" class="rk-chip' + (on ? ' on' : '') + '" data-pick="' + n + '">' +
+               n + '山<span>' + (s ? s.g : '') + '</span></button>';
+      }).join('');
+      return '<div class="rk-jumpinfo"><div class="rk-jt">' + g.label +
+        '<span class="rk-jm">' + g.members.join(' · ') + '</span></div>' +
+        '<div class="rk-brief">' + g.note + '</div>' +
+        '<div class="rk-chips">' + chips + '</div></div>';
+    }).join('');
+  }
+  // 化解与技法：山级原句条目（Ⅱ/Ⅵ 收录）＋ 通用化解框架（附录技法总章）。
+  // 都没有的时候整节不出现；只收原文，不代写。
+  function hxHtml(s){
+    const gen = SHAN_DATA.hxGen || [];
+    const own = (s && s.hx && s.hx.lines) ? s.hx.lines : [];
+    if(!own.length && !gen.length) return '';
+    const li = function(t, i){
+      const num = t.match(/^(\d+)\./);
+      return '<p>' + (num ? '<i>' + num[1] + '</i><span>' + t.slice(num[0].length) + '</span>'
+                          : '<i>' + (i + 1) + '</i><span>' + t + '</span>') + '</p>';
+    };
+    const links = [];
+    if(s && s.ok && s.href) links.push('<a class="rk-jwa" href="' + s.href + '" target="_blank" rel="noopener">Ⅱ 正文 ↗</a>');
+    if(s && s.hx && s.hx.liu) links.push('<a class="rk-jwa" href="' + s.hx.liu + '" target="_blank" rel="noopener">Ⅵ 技法 ↗</a>');
+    if(SHAN_DATA.hxHref) links.push('<a class="rk-jwa" href="' + SHAN_DATA.hxHref + '" target="_blank" rel="noopener">技法总章 ↗</a>');
+    let body = '';
+    if(links.length){
+      body += '<div class="rk-hxlinks">' + links.join('') + '</div>';
+    }
+    if(own.length){
+      body += '<div class="rk-hxg"><div class="rk-jwh"><span>本山条目</span></div>' +
+        '<div class="rk-jwv">' + own.map(li).join('') + '</div></div>';
+    }
+    if(gen.length){
+      body += '<div class="rk-hxg"><div class="rk-jwh"><span>通用框架 · 技法总章</span></div>' +
+        '<div class="rk-jwv">' + gen.map(li).join('') + '</div></div>';
+    }
+    return '<details class="rk-jwdet"><summary>化解与技法' +
+      (own.length ? ' · 本山 ' + own.length + ' 条' : ' · 通用框架') + '</summary>' + body + '</details>';
+  }
   function renderShanInfo(){
     const box = document.getElementById('shanInfo');
     if(!box) return;
+    renderJumpOps();
     if(!ruler.sel){
       box.className = 'empty';
       box.textContent = '点尺上任意扇形——外圈点山、内圈点卦，这里读见水／见砂论断。';
@@ -1217,37 +1996,118 @@
       const s = ruler.sel;
       const gd = SHAN_DATA.gua[s.g] || null;
       const status = s.ok ? '已成篇' : '暂未开讲';
+      const dims = dimsHtml(s, gd);
       box.innerHTML =
         '<div class="rk-head"><b>' + s.n + '山</b><span class="rk-tag">' + s.g + '卦 · ' + s.wx + '</span></div>' +
         '<div class="kv"><span>度数区间</span><span>' + s.range + '</span></div>' +
         '<div class="kv"><span>状态</span><span>' + status + '</span></div>' +
         '<div class="rk-brief">' + s.brief + '</div>' +
         (gd && gd.ok ?
-          '<div class="rk-sub">本卦（' + s.g + '卦）总断 · 山级细断见本山详情</div>' +
+          '<div class="rk-sub">本卦（' + s.g + '卦）总断</div>' +
           '<div class="rk-dim"><span>见水</span>' + gd.w + '</div>' +
           '<div class="rk-dim"><span>见砂</span>' + gd.s + '</div>'
           : '') +
-        (s.ok ? '<a class="rk-link" href="' + s.href + '" target="_blank" rel="noopener">查看本山详情　→</a>'
+        (hlList().length ? jumpInfoHtml() : '') +
+        groupInfoHtml() +
+        (dims ? '<div class="rk-sub">多角度速览' + (s.dm ? '' : '（山级未单列 · 先看卦体六维）') + '</div>' + dims : '') +
+        jwVerseHtml(s) +
+        hxHtml(s) +
+        (s.ok ? '<a class="rk-link" href="' + s.href + '" target="_blank" rel="noopener">查看本山见水见砂详情　→</a>'
               : '<div class="rk-muted">这一轮课尚未讲到本山，暂未开讲。</div>');
     } else {
       const g = ruler.sel;
       const gk = ruler.selKey;
       const names = SHAN_DATA.shan.filter(function(s){ return s.g === gk; }).map(function(s){ return s.n; }).join('·');
       const status = g.ok ? '已成篇' : '暂未开讲';
+      const dims = g.ok && g.dim ? g.dim.map(function(v, i){
+        return (!v || v === '—') ? '' : '<div class="rk-dim2"><b>' + DIM_ORDER[i] + '</b><span>' + v + '</span></div>';
+      }).join('') : '';
       box.innerHTML =
         '<div class="rk-head"><b>' + gk + '卦</b><span class="rk-tag">' + names + '</span></div>' +
         '<div class="kv"><span>状态</span><span>' + status + '</span></div>' +
         '<div class="rk-brief">' + g.lead + '</div>' +
         (g.ok ?
           '<div class="rk-dim"><span>见水</span>' + g.w + '</div>' +
-          '<div class="rk-dim"><span>见砂</span>' + g.s + '</div>' +
-          '<a class="rk-link" href="' + g.href + '" target="_blank" rel="noopener">查看本卦详情　→</a>'
-          : '<div class="rk-muted">离卦这一轮课尚未讲到，暂未开讲。</div>');
+          '<div class="rk-dim"><span>见砂</span>' + g.s + '</div>' : '') +
+        (hlList().length ? jumpInfoHtml() : '') +
+        groupInfoHtml() +
+        (dims ? '<div class="rk-sub">多角度速览</div>' + dims : '') +
+        (g.ok ? '<a class="rk-link" href="' + g.href + '" target="_blank" rel="noopener">查看本卦见水见砂详情　→</a>'
+              : '<div class="rk-muted">离卦这一轮课尚未讲到，暂未开讲。</div>');
     }
   }
+  // 深挖/飘转/对宫/兼山（左栏操作区）：点一次高亮目标（尺面＋右栏展示跳转论断），再点一次取消
+  const jumpOpsEl = document.getElementById('jumpOps');
+  if(jumpOpsEl) jumpOpsEl.addEventListener('click', function(e){
+    const btn = e.target.closest('[data-jump]');
+    if(!btn || !ruler.sel) return;
+    const mode = btn.dataset.jump;
+    // 兼山：mode 'j-子'，目标即相邻山
+    if(mode.indexOf('j-') === 0){
+      const tn = mode.slice(2);
+      const t = SHAN_DATA.shan.find(function(x){ return x.n === tn; });
+      if(!t) return;
+      const cur = ruler.hls[mode];
+      if(cur && cur.shan === tn) delete ruler.hls[mode];
+      else ruler.hls[mode] = { gua: t.g, shan: tn };
+      renderRuler(); renderShanInfo();
+      return;
+    }
+    let to = null, shan = null;
+    if(mode === 'opp'){
+      if(ruler.selType === 'shan'){
+        const o = shanOppName(ruler.selKey);
+        if(!o) return;
+        to = o.g; shan = o.n;
+      } else {
+        to = GUA_OPP[ruler.selKey];
+        if(!to) return;
+      }
+    } else {
+      const srcKey = ruler.selType === 'shan' ? ruler.sel.g : ruler.selKey;
+      const src = SHAN_DATA.gua[srcKey];
+      if(!src) return;
+      const gto = mode === 'dig' ? src.dig : src.flo;
+      if(ruler.selType === 'shan'){
+        const peer = shanPeer(ruler.selKey, gto);   // 山对山：同元位取山
+        if(!peer) return;
+        to = peer.g; shan = peer.n;
+      } else {
+        to = gto;   // 卦对卦
+      }
+    }
+    // 多选并存：按模式独立 toggle，互不清除其他已激活的跳转
+    const cur = ruler.hls[mode];
+    const same = cur && cur.gua === to && (cur.shan || null) === (shan || null);
+    if(same) delete ruler.hls[mode];
+    else ruler.hls[mode] = { gua: to, shan: shan };
+    renderRuler(); renderShanInfo();
+  });
+  // 组局高亮（桃花局/四库联动）：独立开关，与跳转高亮并存
+  const groupOpsEl = document.getElementById('groupOps');
+  if(groupOpsEl) groupOpsEl.addEventListener('click', function(e){
+    const btn = e.target.closest('[data-group]');
+    if(!btn) return;
+    ruler.groups[btn.dataset.group] = !ruler.groups[btn.dataset.group];
+    renderRuler(); renderShanInfo();
+  });
+  // 组局说明里的成员芯片：点一下落选中山（组局保持激活，方便逐个看成员）
+  const shanInfoEl = document.getElementById('shanInfo');
+  if(shanInfoEl) shanInfoEl.addEventListener('click', function(e){
+    const chip = e.target.closest('[data-pick]');
+    if(!chip) return;
+    const s = SHAN_DATA.shan.find(function(x){ return x.n === chip.dataset.pick; });
+    if(!s) return;
+    ruler.sel = s; ruler.selType = 'shan'; ruler.selKey = s.n;
+    ruler.hls = {};
+    renderRuler(); renderShanInfo();
+    const qb = document.querySelectorAll('#shanQuick .sq-btn');
+    qb.forEach(function(x){ x.classList.remove('on'); x.classList.toggle('on', x.textContent === s.n); });
+  });
 
   /* ================= 九宫层交互 ================= */
   let drag = null;
+  let gridTouched = false;   // 九宫格是否被动过（步骤完成度指示用）
   let rDrag = null;   // 廿四山尺：move（拖天池平移）／rot（拖外框金点旋转）
   // 命中层在步骤③是 cvGrid（setStep 把它开放给指针），其它步骤又可能是
   // cvImg / cvHege / cvOverlay，鼠标形态两处都要写，否则看不到反馈。
@@ -1258,11 +2118,30 @@
   // 监听绑在共同父容器 #stage：所有 canvas 的点击都会冒泡上来。
   // 若直接绑 cvImg，上层 canvas 会把事件吃掉，点扇区／拖格线全无反应。
   // 罗盘等浮层不是 canvas，过滤掉，避免点量具误触发尺子选中。
-  stageEl.addEventListener('mousedown', function(e){
-    // 九宫拖拽在 2.3.1，拱合在 2.3.2；廿四山尺在 2.4.1–2.4.3 也可点选与拖动
-    if(activeStep !== 3 && activeStep !== 4 && activeStep < 7) return;
+  stageEl.addEventListener('pointerdown', function(e){
+    // 九宫拖拽在 2.3.1，拱合在 2.3.2；连宫在 2.3.3；廿四山尺在 2.4.1–2.4.3 也可点选与拖动
+    if(activeStep !== 3 && activeStep !== 4 && activeStep !== 5 && activeStep < 7) return;
     if(e.target !== stageEl && e.target.tagName !== 'CANVAS') return;
     const p = getPos(e);
+    // 门位落点（2.4.3）：点标记模式下的下一次点击落在门位上，不再触发其它选择
+    if(doorSt.pick && activeStep === 9){
+      doorSt.pick = false;
+      pushUndo();
+      doorSt.pt = clampToWorld(p.x, p.y);
+      updateDoorUI(); renderHege(); renderDoorInfo(); updateStepDots();
+      setStageCursor('default');
+      return;
+    }
+    // 连宫贯通（2.3.3）：逐宫加入/移出连线，优先于尺子选中
+    if(activeStep === 5){
+      const gua = hitGong(p.x, p.y);
+      if(gua){
+        const i = ruler.lian.indexOf(gua);
+        if(i >= 0) ruler.lian.splice(i, 1); else ruler.lian.push(gua);
+        renderGrid(); renderLianInfo();
+      }
+      return;
+    }
     // 尺子优先：金点转动 / 天池平移 / 扇区点选，三种都不让九宫拖拽接手
     if(ruler.on){
       const c = rulerCenter(), b = rulerBands(), k = rulerKnobPos();
@@ -1279,6 +2158,8 @@
       const hit = hitRuler(p.x, p.y);
       if(hit){
         ruler.sel = hit.data; ruler.selType = hit.type; ruler.selKey = hit.key;
+        ruler.hls = {};   // 换选扇形即清掉全部跳转高亮（重新多选）
+        ruler.groups = {};  // 组局高亮一并清掉，与新选山重新组合
         renderRuler(); renderShanInfo();
         return;
       }
@@ -1288,7 +2169,7 @@
     if(hd){ drag = { type: hd.type, idx: hd.idx, moved: false }; setStageCursor('grabbing'); }
     else { drag = { type:'pending', gua: hitGong(p.x, p.y), moved: false }; }
   });
-  window.addEventListener('mousemove', function(e){
+  window.addEventListener('pointermove', function(e){
     if(activeStep !== 3 && activeStep !== 4 && activeStep < 7) return;
     const p = getPos(e);
     if(rDrag){
@@ -1332,7 +2213,7 @@
       setStageCursor(gcur);
     }
   });
-  window.addEventListener('mouseup', function(){
+  window.addEventListener('pointerup', function(){
     if(rDrag){
       rDrag = null;
       setStageCursor('default');
@@ -1343,6 +2224,11 @@
       gridLayer.fuwei = drag.gua; renderGrid(); renderPanel();
     }
     const moved = drag.moved;
+    if(moved || gridLayer.fuwei){
+      gridTouched = true;
+      markDirty();
+      updateStepDots();
+    }
     drag = null;
     setStageCursor((activeStep === 3) ? 'crosshair' : 'default');
     if(moved) autoGrow();
@@ -1359,8 +2245,8 @@
       if(hege.selId === poly.id) hege.selId = null;
     }
     hege.draft = null;
-    renderHege(); renderPolyList(); renderHegeInfo();
-    updateDrawBtn();
+    renderHege(); renderPolyList(); renderHegeInfo(); renderSwList();
+    updateDrawBtn(); updateSwBtns(); updateStepDots(); markDirty();
   }
   function cancelDraft(){
     if(!hege.draft) return;
@@ -1368,24 +2254,35 @@
     hege.polys = hege.polys.filter(function(p){ return p.id !== id; });
     if(hege.selId === id) hege.selId = null;
     hege.draft = null;
-    renderHege(); renderPolyList(); renderHegeInfo(); updateDrawBtn();
+    renderHege(); renderPolyList(); renderHegeInfo(); renderSwList(); updateSwBtns(); updateDrawBtn();
+    updateStepDots(); markDirty();
   }
   function updateDrawBtn(){
     const b = document.getElementById('addPolyBtn');
     if(hege.draft){ b.textContent = '取消绘制'; b.classList.add('on'); }
     else { b.textContent = '+ 新增拱合区'; b.classList.remove('on'); }
   }
-  hegeCv.addEventListener('mousedown', function(e){
-    if(activeStep !== 4 || !hege.visible) return;
+  hegeCv.addEventListener('pointerdown', function(e){
+    if((activeStep !== 4 && activeStep !== 9) || (activeStep === 4 && !hege.visible)) return;
     const p = getPos(e);
 
     if(hege.draft){
       const pts = hege.draft.pts;
-      if(e.detail >= 2){ closeDraft(); return; }
+      // 双击/双击收口：鼠标用 click 计数，触屏用时间+距离判定（380ms / 28px）
+      const nowT = Date.now();
+      const isDouble = (nowT - hege.lastTapT < 380) &&
+        Math.hypot(e.clientX - hege.lastTapX, e.clientY - hege.lastTapY) < 28;
+      hege.lastTapT = nowT; hege.lastTapX = e.clientX; hege.lastTapY = e.clientY;
+      if(isDouble || e.detail >= 2){
+        // 双击收口：已有 3 点以上闭合；不足 3 点视为误触，取消整幅草稿
+        if(pts.length >= 3) closeDraft(); else cancelDraft();
+        return;
+      }
       if(pts.length >= 3){
         const f = pts[0];
         if(Math.hypot(p.x - f.x, p.y - f.y) < 16){ closeDraft(); return; }
       }
+      pushUndo();
       const sp = snapPoint(p.x, p.y);
       pts.push(clampToWorld(sp.x, sp.y));
       hege.draft.poly.pts = pts;
@@ -1400,7 +2297,7 @@
       for(let i=0;i<sel.pts.length;i++){
         const q = sel.pts[i];
         if(Math.hypot(p.x - q.x, p.y - q.y) < VGRAB){
-          hege.drag = { mode:'vertex', id:sel.id, idx:i };
+          hege.drag = { mode:'vertex', id:sel.id, idx:i, pre: snapNow() };
           return;
         }
       }
@@ -1411,7 +2308,8 @@
         hege.selId = poly.id;
         hege.drag = {
           mode:'move', id:poly.id, start:p,
-          orig: poly.pts.map(function(q){ return { x:q.x, y:q.y }; })
+          orig: poly.pts.map(function(q){ return { x:q.x, y:q.y }; }),
+          pre: snapNow()
         };
         renderHege(); renderPolyList();
         return;
@@ -1420,8 +2318,8 @@
     hege.selId = null;
     renderHege(); renderPolyList();
   });
-  window.addEventListener('mousemove', function(e){
-    if(activeStep !== 4 || !hege.visible) return;
+  window.addEventListener('pointermove', function(e){
+    if((activeStep !== 4 && activeStep !== 9) || (activeStep === 4 && !hege.visible)) return;
     const p = getPos(e);
     if(hege.draft){
       if(hege.draft.pts.length){
@@ -1469,22 +2367,184 @@
     }
     hegeCv.style.cursor = cur;
   });
-  window.addEventListener('mouseup', function(){
+  window.addEventListener('pointerup', function(){
     // 拱合层拖动结束不重排世界：拖九宫格才动世界，拖拱合区只动它自己
-    if(hege.drag){ hege.drag = null; renderHegeInfo(); }
+    if(hege.drag){
+      // 拖动确实改变了形状才进撤销栈（点一下没动不算一步）
+      if(hege.drag.pre && snapNow() !== hege.drag.pre) commitUndo(hege.drag.pre);
+      hege.drag = null; renderHegeInfo(); renderSwList();
+    }
   });
+
+  /* ================= 砂水手绘 / 门位 / 缺山检测（金锁 2.4.3） ================= */
+  function updateSwBtns(){
+    const b1 = document.getElementById('addShaBtn'), b2 = document.getElementById('addShuiBtn');
+    if(!b1 || !b2) return;
+    const drafting = hege.draft && hege.draft.poly.kind !== '拱合';
+    b1.textContent = (drafting && hege.draft.poly.kind === '砂') ? '取消绘制' : '＋ 描砂';
+    b2.textContent = (drafting && hege.draft.poly.kind === '水') ? '取消绘制' : '＋ 描水';
+    b1.classList.toggle('on', !!(drafting && hege.draft.poly.kind === '砂'));
+    b2.classList.toggle('on', !!(drafting && hege.draft.poly.kind === '水'));
+  }
+  function startSw(kind){
+    if(hege.draft){ cancelDraft(); if(sw.draftKind === kind) { sw.draftKind = null; return; } }
+    const seq = visiblePolys(kind).length + 1;
+    const poly = addPoly(kind + '区 ' + seq, kind, SW_COLOR[kind]);
+    poly.alpha = 0.3;
+    hege.draft = { poly: poly, pts: poly.pts, preview: null };
+    hege.selId = poly.id;
+    sw.draftKind = kind;
+    renderHege(); renderSwList(); updateSwBtns(); updateDrawBtn();
+  }
+  function removeSw(id){
+    pushUndo();
+    hege.polys = hege.polys.filter(function(p){ return p.id !== id; });
+    if(hege.selId === id) hege.selId = null;
+    renderHege(); renderSwList();
+  }
+  function swRows(){
+    return hege.polys.filter(function(p){ return p.kind === '砂' || p.kind === '水'; });
+  }
+  function renderSwList(){
+    const box = document.getElementById('swList');
+    if(!box) return;
+    const list = swRows();
+    if(!list.length){
+      box.innerHTML = '<div class="bi-empty">还没有砂水区域——描一块，自动落山读论断。</div>';
+      return;
+    }
+    box.innerHTML = list.map(function(p){
+      const c = polyCentroid(p.pts);
+      const s = p.pts.length >= 3 ? shanAtPoint(c.x, c.y) : null;
+      const sel = p.id === hege.selId ? ' on' : '';
+      return '<div class="sw-row' + sel + '" data-id="' + p.id + '">' +
+        '<span class="sw-dot" style="background:' + p.color + '"></span>' +
+        '<b>' + escapeAttr(p.name) + '</b>' +
+        (s ? '<button type="button" class="rk-chip" data-n="' + s.n + '">' + s.n + '山<span>' + s.g + '</span></button>'
+           : '<span class="sw-miss">未落山</span>') +
+        '<button type="button" class="pi-del" data-del="' + p.id + '" title="删除">×</button>' +
+        '</div>';
+    }).join('');
+  }
+  function updateDoorUI(){
+    const b1 = document.getElementById('doorBtn'), b2 = document.getElementById('doorDelBtn');
+    if(!b1) return;
+    b1.textContent = doorSt.pick ? '点画布落门位…' : (doorSt.pt ? '重标门位' : '＋ 标记门位');
+    b1.classList.toggle('on', doorSt.pick);
+    if(b2) b2.hidden = !doorSt.pt;
+  }
+  function renderDoorInfo(){
+    const box = document.getElementById('doorInfo');
+    if(!box) return;
+    if(!doorSt.pt){
+      box.innerHTML = '<div class="bi-empty">还没标门位。点「标记门位」后，在画布上门的位置点一下。</div>';
+      return;
+    }
+    const s = shanAtPoint(doorSt.pt.x, doorSt.pt.y);
+    if(!s){
+      box.innerHTML = '<div class="bi-empty">门位已标记，但当前罗盘圆心/朝向下判定不到山——打开廿四山尺校准后再看。</div>';
+      return;
+    }
+    const gd = SHAN_DATA.gua[s.g];
+    box.innerHTML = '<div class="rk-jumpinfo">' +
+      '<div class="rk-jt">门落 ' + s.n + '山<span class="rk-jm">' + s.g + '卦 · 度数 ' + s.range + '</span></div>' +
+      '<div class="rk-brief">' + s.brief + '</div>' +
+      (gd && gd.ok ? '<div class="rk-dim"><span>见水</span>' + gd.w + '</div>' +
+                      '<div class="rk-dim"><span>见砂</span>' + gd.s + '</div>' : '') +
+      (s.ok ? '<a class="rk-link" href="' + s.href + '" target="_blank" rel="noopener">查看' + s.n + '山详情　→</a>' : '') +
+      '</div>';
+  }
+  function detectMissing(){
+    const box = document.getElementById('missList');
+    if(!box) return;
+    const x0 = gridLayer.cx + gridLayer.v[0], x1 = gridLayer.cx + gridLayer.v[3];
+    const y0 = gridLayer.cy + gridLayer.h[0], y1 = gridLayer.cy + gridLayer.h[3];
+    const STEP = 10, tally = {}, total = { n: 0 };
+    SHAN_DATA.shan.forEach(function(s){ tally[s.n] = 0; });
+    for(let x = x0; x <= x1; x += STEP){
+      for(let y = y0; y <= y1; y += STEP){
+        const s = shanAtPoint(x, y);
+        if(s){ tally[s.n]++; total.n++; }
+      }
+    }
+    if(!total.n){ box.innerHTML = '<div class="bi-empty">取样不到点——先在 2.3.1 里把九宫格铺到户型上。</div>'; return; }
+    const rows = SHAN_DATA.shan.map(function(s){
+      const pct = tally[s.n] / total.n * 100;
+      return { s: s, pct: pct };
+    }).sort(function(a, b){ return b.pct - a.pct; });
+    box.innerHTML = '<div class="miss-note">外框取样 ' + total.n + ' 点 · 占比 &lt; 0.5% 记为缺山</div>' +
+      rows.map(function(r){
+        const miss = r.pct < 0.5;
+        return '<div class="miss-row' + (miss ? ' miss' : '') + '">' +
+          '<span class="miss-n">' + r.s.n + '山</span>' +
+          '<span class="miss-bar"><i style="width:' + Math.max(0.6, r.pct).toFixed(1) + '%"></i></span>' +
+          '<span class="miss-pct">' + r.pct.toFixed(1) + '%' + (miss ? ' ⚠缺' : '') + '</span>' +
+          '</div>';
+      }).join('');
+  }
+  // 砂水/门位/缺山事件绑定
+  (function bindSwModule(){
+    const b1 = document.getElementById('addShaBtn'), b2 = document.getElementById('addShuiBtn');
+    if(b1) b1.addEventListener('click', function(){ startSw('砂'); });
+    if(b2) b2.addEventListener('click', function(){ startSw('水'); });
+    const swBox = document.getElementById('swList');
+    if(swBox) swBox.addEventListener('click', function(e){
+      const del = e.target.closest('[data-del]');
+      if(del){ removeSw(del.dataset.del); return; }
+      const chip = e.target.closest('.rk-chip[data-n]');
+      if(chip){
+        const s = SHAN_DATA.shan.find(function(x){ return x.n === chip.dataset.n; });
+        if(s){
+          if(!ruler.on) setRuler(true);
+          ruler.sel = s; ruler.selType = 'shan'; ruler.selKey = s.n;
+          ruler.hls = {};
+          renderRuler(); renderShanInfo(); focusRight('rulerInfoWrap');
+        }
+        return;
+      }
+      const row = e.target.closest('.sw-row[data-id]');
+      if(row){
+        hege.selId = row.dataset.id;
+        renderHege(); renderSwList();
+      }
+    });
+    const db = document.getElementById('doorBtn');
+    if(db) db.addEventListener('click', function(){
+      doorSt.pick = !doorSt.pick;
+      updateDoorUI();
+    });
+    const dd = document.getElementById('doorDelBtn');
+    if(dd) dd.addEventListener('click', function(){
+      pushUndo();
+      doorSt.pt = null; doorSt.pick = false;
+      updateDoorUI(); renderHege(); renderDoorInfo(); updateStepDots();
+    });
+    const mb = document.getElementById('missBtn');
+    if(mb) mb.addEventListener('click', detectMissing);
+  })();
+
   window.addEventListener('keydown', function(e){
     const tag = (e.target && e.target.tagName) || '';
     if(tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    // 撤销 / 重做：Ctrl+Z / Ctrl+Shift+Z（Mac 用 Cmd）
+    if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z'){
+      e.preventDefault();
+      if(e.shiftKey) doRedo(); else doUndo();
+      return;
+    }
+    if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y'){
+      e.preventDefault(); doRedo(); return;
+    }
     // 画布缩放：+ / -（或 = / _）逐档，0 回到适配画布
     if(e.key === '+' || e.key === '='){ e.preventDefault(); stepZoom(1); return; }
     if(e.key === '-' || e.key === '_'){ e.preventDefault(); stepZoom(-1); return; }
     if(e.key === '0'){ e.preventDefault(); fitStage(); return; }
     if(e.key === 'Escape'){
-      if(hege.draft){ cancelDraft(); }
+      if(crop.on){ exitCrop(); }
+      else if(hege.draft){ cancelDraft(); }
       else if(hege.selId){ hege.selId = null; renderHege(); renderPolyList(); }
     }
-    if((e.key === 'Delete' || e.key === 'Backspace') && hege.selId && activeStep === 4){
+    if((e.key === 'Delete' || e.key === 'Backspace') && hege.selId && (activeStep === 4 || activeStep === 9)){
       e.preventDefault();
       removePoly(hege.selId);
     }
@@ -1507,6 +2567,7 @@
     document.getElementById('thetaInput').value = v;
     document.getElementById('thetaRange').value = v;
     document.getElementById('thetaOut').textContent = thetaReadout(v);
+    markDirty();
     markDirBtn(v);
     renderImage(); renderPanel();
     renderAxis(); axisReadout();
@@ -1696,9 +2757,11 @@
     // 每次添加都按当前画布容器重算默认尺寸；手动调过大小则保留用户的
     if(compass.on){ ensureCompassSize(!compass.custom); centerCompass(); }
     compassRender();
+    if(typeof syncLayerPanel === 'function') syncLayerPanel();
   });
   document.getElementById('cClose').addEventListener('click', function(){
     compass.on = false; compassRender();
+    if(typeof syncLayerPanel === 'function') syncLayerPanel();
   });
   document.getElementById('cCenterBtn').addEventListener('click', function(){
     centerCompass();
@@ -2209,6 +3272,7 @@
       else axisCenterHome(true);
     }
     axisRender();
+    if(typeof syncLayerPanel === 'function') syncLayerPanel();
   });
   document.getElementById('axisDeg').addEventListener('input', function(e){
     setAxisDeg(parseInt(e.target.value, 10) || 0); renderAxis();
@@ -2247,7 +3311,7 @@
   // 拖动：中心点移动、金色圆点旋转
   const axisCv = LAYERS.cvOverlay.cv;
   let aDrag = null;
-  axisCv.addEventListener('mousedown', function(e){
+  axisCv.addEventListener('pointerdown', function(e){
     if(!axis.on || activeStep !== 2) return;
     const p = getPos(e), gp = grabPx(13), k = knobPos();
     if(Math.hypot(p.x - k.x, p.y - k.y) < gp){
@@ -2256,7 +3320,7 @@
       aDrag = { type:'move' }; axisCv.style.cursor = 'grabbing'; e.preventDefault();
     }
   });
-  window.addEventListener('mousemove', function(e){
+  window.addEventListener('pointermove', function(e){
     if(!axis.on || activeStep !== 2) return;
     const p = getPos(e), gp = grabPx(13);
     if(aDrag){
@@ -2275,7 +3339,7 @@
     axisCv.style.cursor = (Math.hypot(p.x - k.x, p.y - k.y) < gp || Math.hypot(p.x - axis.x, p.y - axis.y) < gp)
       ? 'grab' : 'default';
   });
-  window.addEventListener('mouseup', function(){
+  window.addEventListener('pointerup', function(){
     if(!aDrag) return;
     aDrag = null;
     axisCv.style.cursor = (axis.on && activeStep === 2) ? 'grab' : 'default';
@@ -2299,17 +3363,32 @@
     if(!f) return;
     const im = new Image();
     im.onload = function(){
+      exitCrop();                       // 换新图先退出旧的裁剪态
       imgLayer.img = im;
       imgLayer.rot = 0;
       imgLayer.scale = Math.min(WORLD_W * 0.86 / im.width, WORLD_H * 0.86 / im.height);
       imgLayer.x = WORLD_W / 2;
       imgLayer.y = WORLD_H / 2;
       gridLayer.fuwei = null;
+      const cb = document.getElementById('cropBtn'); if(cb) cb.disabled = false;
       setTheta(0);
       renderAll(); renderPanel(); autoGrow();
-      setStep(2);
+      // 上传后停在步骤①：各步骤无强制依赖，用户自行决定裁不裁、何时切步骤
+      setStep(1);
     };
     im.src = URL.createObjectURL(f);
+  });
+  const cropBtn = document.getElementById('cropBtn');
+  cropBtn.addEventListener('click', function(){ if(crop.on) exitCrop(); else enterCrop(); });
+  document.getElementById('cropConfirm').addEventListener('click', applyCrop);
+  document.getElementById('cropCancel').addEventListener('click', exitCrop);
+  document.getElementById('cropReset').addEventListener('click', function(){
+    if(!imgLayer.img) return;
+    crop.rect = defaultCropRect(imgLayer.img); renderCrop();
+  });
+  document.getElementById('cropFull').addEventListener('click', function(){
+    if(!imgLayer.img) return;
+    crop.rect = { x1:0, y1:0, x2:imgLayer.img.width, y2:imgLayer.img.height }; renderCrop();
   });
   document.getElementById('fitBtn').addEventListener('click', function(){
     if(!imgLayer.img) return;
@@ -2376,9 +3455,10 @@
     return { x1:x1, y1:y1, x2:x2, y2:y2 };
   }
 
-  function exportPNG(){
+  // 合成导出画布（下载图片与导出报告图共用）：cb 收 (canvas, fname)
+  function buildExportCanvas(silent, cb){
     if(!imgLayer.img && !hege.polys.length && !axis.on && !ruler.on){
-      alert('画布上还没有可导出的内容——请先上传户型图、绘制拱合区，或打开廿四山尺。');
+      if(!silent) alert('画布上还没有可导出的内容——请先上传户型图、绘制拱合区，或打开廿四山尺。');
       return;
     }
     const b = exportBounds();
@@ -2419,14 +3499,7 @@
     const fname = '风水论断推演_' + d.getFullYear() + p2(d.getMonth()+1) + p2(d.getDate()) +
                   '_' + p2(d.getHours()) + p2(d.getMinutes()) + '.png';
     function finish(){
-      out.toBlob(function(blob){
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url; a.download = fname;
-        document.body.appendChild(a);
-        a.click();
-        setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); }, 1200);
-      }, 'image/png');
+      cb(out, fname);
     }
     if(!comp){ finish(); return; }
     const svgStr = '<svg xmlns="http://www.w3.org/2000/svg" width="' + compass.size +
@@ -2443,17 +3516,162 @@
     cimg.onerror = function(){ finish(); };   // 光栅化失败也要把图给出去
     cimg.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgStr);
   }
+  function exportPNG(){
+    buildExportCanvas(false, function(out, fname){
+      out.toBlob(function(blob){
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = fname;
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); }, 1200);
+      }, 'image/png');
+    });
+  }
   document.getElementById('downloadBtn').addEventListener('click', exportPNG);
 
+  /* ================= 论断速览文本 + 报告图导出 ================= */
+  // 把右栏当前全部论断拼成纯文本（本地拼装，不联网）
+  function jdText(){
+    if(!ruler.sel) return '';
+    const L = [];
+    const s = ruler.selType === 'shan' ? ruler.sel : null;
+    if(s){
+      L.push('【' + s.n + '山 · ' + s.g + '卦 · ' + s.wx + '】');
+      L.push('度数区间 ' + s.range + (s.ok ? '｜已成篇' : '｜暂未开讲'));
+      L.push('一句话：' + s.brief);
+    } else {
+      const g = ruler.sel;
+      L.push('【' + ruler.selKey + '卦】');
+      L.push(g.lead || '');
+      if(g.ok){ L.push('见水：' + g.w); L.push('见砂：' + g.s); }
+    }
+    const gd = SHAN_DATA.gua[s ? s.g : ruler.selKey];
+    if(s && gd && gd.ok){
+      L.push('本卦总断——见水：' + gd.w + '｜见砂：' + gd.s);
+    }
+    hlList().forEach(function(hl){
+      const one = jumpInfoOne(hl);
+      const tmp = document.createElement('div');
+      tmp.innerHTML = one;
+      const t = tmp.innerText.replace(/\s+/g, ' ').trim();
+      if(t) L.push('» ' + t);
+    });
+    activeGroups().forEach(function(k){
+      const g = GROUPS[k];
+      L.push('» ' + g.label + '（' + g.members.join('·') + '）：' + g.note);
+    });
+    if(s && s.dm && s.dm.length){
+      L.push('多角度速览：');
+      s.dm.forEach(function(d){
+        L.push('· ' + d.k + '：' + d.b + (d.s ? '｜见砂：' + d.s : '') + (d.w ? '｜见水：' + d.w : ''));
+      });
+    }
+    if(s && s.jwx){
+      if(s.jwx.js.length){ L.push('见砂联（我的经文）：'); s.jwx.js.forEach(function(l){ L.push('　' + l); }); }
+      if(s.jwx.jw.length){ L.push('见水联（我的经文）：'); s.jwx.jw.forEach(function(l){ L.push('　' + l); }); }
+    }
+    if(s && s.hx && s.hx.lines.length){
+      L.push('化解与技法（本山）：');
+      s.hx.lines.forEach(function(l){ L.push('　' + l); });
+    }
+    if(doorSt.pt){
+      const ds = shanAtPoint(doorSt.pt.x, doorSt.pt.y);
+      L.push('门位：' + (ds ? '落' + ds.n + '山（' + ds.g + '卦）——' + ds.brief : '未判定到山'));
+    }
+    swRows().forEach(function(p){
+      const c = polyCentroid(p.pts);
+      const ds = p.pts.length >= 3 ? shanAtPoint(c.x, c.y) : null;
+      L.push((p.kind === '砂' ? '砂区' : '水区') + '「' + p.name + '」：' + (ds ? '落' + ds.n + '山' : '未落山'));
+    });
+    L.push('——风水论断推演 · ' + new Date().toLocaleString('zh-CN'));
+    return L.join('\n');
+  }
+  document.getElementById('copyJdBtn').addEventListener('click', function(){
+    const t = jdText();
+    if(!t){ alert('还没有选中任何山／卦——点画布或速选表后再复制。'); return; }
+    const done = function(){ const b = document.getElementById('copyJdBtn'); b.textContent = '已复制 ✓'; setTimeout(function(){ b.textContent = '复制论断'; }, 1600); };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(done, function(){ fallbackCopy(t); done(); });
+    } else { fallbackCopy(t); done(); }
+  });
+  function fallbackCopy(t){
+    const ta = document.createElement('textarea');
+    ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch(e){}
+    ta.remove();
+  }
+  // 报告图：画布合成图在上，论断速览文本在下，一张 PNG 带走
+  document.getElementById('reportBtn').addEventListener('click', function(){
+    const text = jdText();
+    if(!text){ alert('还没有选中任何山／卦——点画布或速选表后再导出。'); return; }
+    buildExportCanvas(true, function(mapCv){
+      const W = Math.max(mapCv.width, 1000);
+      const LINE_H = 34, PAD = 36;
+      const mctx = document.createElement('canvas').getContext('2d');
+      mctx.font = '22px "Songti SC","Noto Serif SC",SimSun,serif';
+      const lines = [];
+      text.split('\n').forEach(function(para){
+        const maxW = W - PAD * 2;
+        let cur = '';
+        for(const ch of para){
+          cur += ch;
+          if(mctx.measureText(cur).width > maxW){ lines.push(cur.slice(0, -1)); cur = ch; }
+        }
+        lines.push(cur);
+      });
+      const out = document.createElement('canvas');
+      out.width = W;
+      out.height = mapCv.height + PAD * 2 + 52 + lines.length * LINE_H;
+      const ctx = out.getContext('2d');
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, out.width, out.height);
+      ctx.fillStyle = '#12181b';
+      ctx.font = '600 30px "Songti SC","Noto Serif SC",SimSun,serif';
+      ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      ctx.fillText('风水论断推演 · 论断速览', PAD, PAD + 16);
+      ctx.strokeStyle = '#a67c3d'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(PAD, PAD + 44); ctx.lineTo(W - PAD, PAD + 44); ctx.stroke();
+      ctx.drawImage(mapCv, Math.round((W - mapCv.width) / 2), PAD + 60);
+      let y = PAD + 60 + mapCv.height + 18;
+      ctx.font = '22px "Songti SC","Noto Serif SC",SimSun,serif';
+      lines.forEach(function(l){
+        ctx.fillText(l, PAD, y + LINE_H / 2);
+        y += LINE_H;
+      });
+      out.toBlob(function(blob){
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        const d = new Date(), p2 = function(n){ return (n < 10 ? '0' : '') + n; };
+        a.href = url;
+        a.download = '风水论断报告_' + d.getFullYear() + p2(d.getMonth()+1) + p2(d.getDate()) +
+                     '_' + p2(d.getHours()) + p2(d.getMinutes()) + '.png';
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); }, 1200);
+      }, 'image/png');
+    });
+  });
+
   document.getElementById('resetBtn').addEventListener('click', function(){
+    if(!window.confirm('全部重置：户型图、标注、砂水、门位与本地存档都会清空，确定？')) return;
+    exitCrop();
+    try { localStorage.removeItem(SAVE_KEY); } catch(_){}
+    undoStack.length = 0; redoStack.length = 0;
+    gridTouched = false;
+    ruler.lianOn = false; ruler.lian = [];
+    renderLianInfo();
+    const cb = document.getElementById('cropBtn'); if(cb) cb.disabled = true;
     imgLayer.img = null; imgLayer.rot = 0; imgLayer.scale = 1;
     imgLayer.x = WORLD_W/2; imgLayer.y = WORLD_H/2;
     gridLayer.cx = WORLD_W/2; gridLayer.cy = WORLD_H/2; gridLayer.fuwei = null;
     gridLayer.v = [-310, -310/3, 310/3, 310];
     gridLayer.h = [-240, -240/3, 240/3, 240];
     hege.polys = []; hege.selId = null; hege.draft = null; hege.seq = 0;
+    doorSt.pt = null; doorSt.pick = false;
     setTheta(0);
     renderAll(); renderPanel(); renderPolyList(); updateDrawBtn();
+    renderSwList(); updateSwBtns(); updateDoorUI(); renderDoorInfo();
     resetYingqi(); resetCompass(); resetAxis();
     if(ruler.on) setRuler(false);
     resetRuler();
@@ -2498,19 +3716,18 @@
   /* ================= 显示开关 ================= */
   function syncGrid(v){
     theme.showGrid = !!v;
-    ['gridShowChk','gridShowChk2','gridShowChk3'].forEach(function(id){
-      const el = document.getElementById(id);
-      if(el) el.checked = theme.showGrid;
-    });
+    const el = document.getElementById('gridShowChk2');
+    if(el) el.checked = theme.showGrid;
     renderGrid();
+    if(typeof syncLayerPanel === 'function') syncLayerPanel();
   }
-  ['gridShowChk','gridShowChk2','gridShowChk3'].forEach(function(id){
-    const el = document.getElementById(id);
+  (function(){
+    const el = document.getElementById('gridShowChk2');
     if(el) el.addEventListener('change', function(e){ syncGrid(e.target.checked); });
-  });
+  })();
   function focusRight(id){
     const el = document.getElementById(id);
-    const wrap = el && el.parentElement;
+    const wrap = el && el.closest('.side.info');
     if(!el || !wrap) return;
     const r = el.getBoundingClientRect(), sr = wrap.getBoundingClientRect();
     wrap.scrollTop += (r.top - sr.top) - 24;
@@ -2520,12 +3737,14 @@
   });
   document.getElementById('guaChk').addEventListener('change', function(e){
     theme.showGua = e.target.checked; renderGrid();
+    if(typeof syncLayerPanel === 'function') syncLayerPanel();
   });
   function syncText(v){
     theme.showText = v;
     document.getElementById('textChk').checked = v;
     document.getElementById('textChk3').checked = v;
     renderGrid();
+    if(typeof syncLayerPanel === 'function') syncLayerPanel();
   }
   document.getElementById('textChk').addEventListener('change', function(e){ syncText(e.target.checked); });
   document.getElementById('textChk3').addEventListener('change', function(e){ syncText(e.target.checked); });
@@ -2537,6 +3756,7 @@
   });
   document.getElementById('hegeChk').addEventListener('change', function(e){
     hege.visible = e.target.checked; renderHege();
+    if(typeof syncLayerPanel === 'function') syncLayerPanel();
   });
 
   /* ---------- 新增步骤的控件 ---------- */
@@ -2546,6 +3766,7 @@
   document.getElementById('layoutHegeChk').addEventListener('change', function(e){
     document.getElementById('hegeChk').checked = e.target.checked;
     hege.visible = e.target.checked; renderHege();
+    if(typeof syncLayerPanel === 'function') syncLayerPanel();
   });
   document.getElementById('layoutJumpBtn').addEventListener('click', function(){ focusRight('fuArea'); });
   document.getElementById('jinFocusBtn').addEventListener('click', function(){ focusRight('rulerInfoWrap'); });
@@ -2556,6 +3777,67 @@
     if(!ruler.on) setRuler(true);
     fitRulerRadius(); renderRuler();
   });
+  // 身体辨证速查：六维倒排——部位/维度词 → 相关山。点山名落选读论断。
+  // 山级六维缺的山回退卦体六维；离卦未开讲不进索引。
+  (function buildBodyIdx(){
+    const wrap = document.getElementById('bodyIdxWrap');
+    if(!wrap) return;
+    wrap.hidden = false;
+    const pick = function(s){
+      if(!ruler.on) setRuler(true);
+      ruler.sel = s; ruler.selType = 'shan'; ruler.selKey = s.n;
+      ruler.hls = {};
+      renderRuler(); renderShanInfo();
+      document.querySelectorAll('#shanQuick .sq-btn').forEach(function(x){
+        x.classList.remove('on'); x.classList.toggle('on', x.textContent === s.n);
+      });
+      focusRight('rulerInfoWrap');
+    };
+    const idx = {};
+    SHAN_DATA.shan.forEach(function(s){
+      let rows = (s.dm && s.dm.length) ? s.dm : null;
+      if(!rows){
+        const gd = SHAN_DATA.gua[s.g];
+        rows = (gd && gd.ok && gd.dim && gd.dim.length)
+          ? gd.dim.map(function(v, i){ return { k: DIM_ORDER[i], b: v, s: '', w: '' }; }) : [];
+      }
+      rows.forEach(function(r){
+        (r.b || '').split(/[、，,；;。/]+/).forEach(function(t){
+          t = t.trim();
+          if(!t || t.length > 8 || t === '—') return;
+          const arr = idx[t] = idx[t] || [];
+          if(!arr.some(function(x){ return x.n === s.n; })){
+            arr.push({ n: s.n, g: s.g, k: r.k, b: r.b, s: r.s, w: r.w });
+          }
+        });
+      });
+    });
+    const list = document.getElementById('bodyIdxList');
+    const search = document.getElementById('bodyIdxSearch');
+    if(!list || !search) return;
+    const terms = Object.keys(idx).sort(function(a, b){
+      return idx[b].length - idx[a].length || a.localeCompare(b, 'zh');
+    });
+    function render(q){
+      q = (q || '').trim();
+      const rows = terms.filter(function(t){ return !q || t.indexOf(q) >= 0; }).map(function(t){
+        const chips = idx[t].map(function(x){
+          return '<button type="button" class="sq-btn" data-n="' + x.n + '" title="' + x.k + '">' + x.n + '</button>';
+        }).join('');
+        return '<div class="bi-row"><span class="bi-term">' + t + '</span><span class="bi-chips">' + chips + '</span></div>';
+      }).join('');
+      list.innerHTML = rows || '<div class="bi-empty">没有匹配的部位——只收已讲内容，没有的不出。</div>';
+    }
+    render('');
+    search.addEventListener('input', function(){ render(search.value); });
+    list.addEventListener('click', function(e){
+      const b = e.target.closest('[data-n]');
+      if(!b) return;
+      const s = SHAN_DATA.shan.find(function(x){ return x.n === b.dataset.n; });
+      if(s) pick(s);
+    });
+  })();
+
   (function bindShanQuick(){
     const box = document.getElementById('shanQuick');
     if(!box) return;
@@ -2572,6 +3854,7 @@
         b.addEventListener('click', function(){
           if(!ruler.on) setRuler(true);
           ruler.sel = s; ruler.selType = 'shan'; ruler.selKey = s.n;
+          ruler.hls = {}; ruler.groups = {};   // 换山即清跳转与组局，重新组合
           renderRuler(); renderShanInfo();
           box.querySelectorAll('.sq-btn').forEach(function(x){ x.classList.remove('on'); });
           b.classList.add('on');
@@ -2620,6 +3903,7 @@
       yingqi.ran = true;
       yingqi.results = null;   // 推导逻辑接入后，在此填入 { chong:[], sanhe:[], liuhe:[] }
       renderYingqi();
+      updateStepDots();
     });
     document.getElementById('yqClearBtn').addEventListener('click', function(){
       const tip = document.getElementById('yqTip');
@@ -2697,7 +3981,8 @@
   // 只在按钮旁留一行「怎么操作」，口径/前提/原理放这里，省出左栏竖向空间
   const STEP_HELP = {
     s1: { t:'2.1 上传户型图', sub:'底图与画布缩放 · 九宫格显隐', sec:[
-      { h:'底图', p:'图片只作底图，<b>不参与任何推导</b>。上传后进入第②步调整朝向、核对方位。' },
+      { h:'底图', p:'图片只作底图，<b>不参与任何推导</b>。上传后停在本步，按需裁剪；各步骤之间<b>没有先后依赖</b>，随时点左侧菜单任意切换。' },
+      { h:'裁剪户型图', p:'上传后点「裁剪户型图」进入裁剪态：拖<b>四角／四边</b>调整选区，或在框外拖出一块新选区；框外压暗、框内保留。点「确认裁剪」只留下选内部分，<b>取消／Esc</b> 放弃。裁剪只保留像素，不含任何标注。' },
       { h:'画布缩放', p:'右下角 <b>➖／100%／➕／适配</b>；桌面可 ⌘／Ctrl + 滚轮，手机双指开合。缩放只改「看的方式」，不动任何数据。' },
       { h:'画布扩张', p:'图纸转出边界时画布向外扩张容纳，<b>但图纸在屏幕上的大小保持不变</b>——超出部分滚动查看或手动缩放。' }
     ]},
@@ -2770,7 +4055,321 @@
     if(m && !m.hidden){ m.hidden = true; }
   });
 
+  /* ================= 顶栏图层面板：跨步骤集中显隐 =================
+     各图层状态本来就独立，这里只是给一个统一入口；与步骤内的原生开关双向同步。 */
+  function syncLayerPanel(){
+    const map = {
+      lyImg: !!imgLayer.visible,
+      lyGrid: theme.showGrid,
+      lyGua: theme.showGua,
+      lyText: theme.showText,
+      lyHege: hege.visible,
+      lySw: sw.visible,
+      lyDoor: doorSt.visible,
+      lyRuler: ruler.on,
+      lyCompass: compass.on,
+      lyAxis: axis.on
+    };
+    Object.keys(map).forEach(function(id){
+      const el = document.getElementById(id);
+      if(el) el.checked = map[id];
+    });
+  }
+  (function bindLayerPanel(){
+    const btn = document.getElementById('layersBtn');
+    const pop = document.getElementById('layersPop');
+    if(btn && pop){
+      btn.addEventListener('click', function(e){
+        e.stopPropagation();
+        const show = pop.hidden;
+        pop.hidden = !show;
+        btn.setAttribute('aria-expanded', show ? 'true' : 'false');
+      });
+      pop.addEventListener('click', function(e){ e.stopPropagation(); });
+      document.addEventListener('click', function(){ pop.hidden = true; btn.setAttribute('aria-expanded','false'); });
+    }
+    function bind(id, fn){
+      const el = document.getElementById(id);
+      if(el) el.addEventListener('change', function(e){ markDirty(); fn(e.target.checked); });
+    }
+    bind('lyImg', function(v){ imgLayer.visible = v; renderImage(); });
+    bind('lyGrid', function(v){ syncGrid(v); });
+    bind('lyGua', function(v){ theme.showGua = v; const g=document.getElementById('guaChk'); if(g) g.checked=v; renderGrid(); });
+    bind('lyText', function(v){ syncText(v); });
+    bind('lyHege', function(v){ hege.visible = v; const h=document.getElementById('hegeChk'); if(h) h.checked=v; renderHege(); });
+    bind('lySw', function(v){ sw.visible = v; renderHege(); });
+    bind('lyDoor', function(v){ doorSt.visible = v; renderHege(); });
+    bind('lyRuler', function(v){ setRuler(v); });
+    bind('lyCompass', function(v){ compass.on = v; if(v && !compass.size){ ensureCompassSize(true); centerCompass(); } compassRender(); });
+    bind('lyAxis', function(v){ axis.on = v; axisRender(); updateAxisPointer(); });
+  })();
+
   /* ================= 初始化 ================= */
+  /* ================= 连宫贯通（七星 2.3.3） ================= */
+  function renderLianInfo(){
+    const box = document.getElementById('lianInfo');
+    const btn = document.getElementById('lianBtn');
+    if(btn){
+      btn.textContent = ruler.lianOn ? '退出连宫模式' : '开启连宫模式';
+      btn.classList.toggle('on', ruler.lianOn);
+    }
+    if(!box) return;
+    if(!ruler.lianOn || !ruler.lian.length){ box.hidden = true; box.innerHTML = ''; return; }
+    box.hidden = false;
+    box.innerHTML = ruler.lian.map(function(g, i){
+      const gd = SHAN_DATA.gua[g];
+      if(!gd) return '';
+      return '<div class="rk-jumpinfo">' +
+        '<div class="rk-jt">' + (i + 1) + '. ' + g + '宫<span class="rk-jm">连线第 ' + (i + 1) + ' 宫</span></div>' +
+        (gd.ok ? '<div class="rk-dim"><span>见水</span>' + gd.w + '</div>' +
+                 '<div class="rk-dim"><span>见砂</span>' + gd.s + '</div>' +
+                 '<a class="rk-link" href="' + gd.href + '" target="_blank" rel="noopener">查看' + g + '卦详情　→</a>'
+               : '<div class="rk-muted">这一轮课尚未讲到本卦，暂未开讲。</div>') +
+        '</div>';
+    }).join('');
+  }
+  (function bindLian(){
+    const b = document.getElementById('lianBtn');
+    if(b) b.addEventListener('click', function(){
+      ruler.lianOn = !ruler.lianOn;
+      if(!ruler.lianOn) ruler.lian = [];
+      renderGrid(); renderLianInfo();
+    });
+  })();
+
+  /* ================= 缺角检测 · 九宫（2.3.4） ================= */
+  function detectGongMissing(){
+    const box = document.getElementById('missGongList');
+    if(!box) return;
+    const x0 = gridLayer.cx + gridLayer.v[0], x1 = gridLayer.cx + gridLayer.v[3];
+    const y0 = gridLayer.cy + gridLayer.h[0], y1 = gridLayer.cy + gridLayer.h[3];
+    const STEP = 12, tally = {}, total = { n: 0 };
+    Object.keys(SHAN_DATA.gua).forEach(function(g){ tally[g] = 0; });
+    for(let x = x0; x <= x1; x += STEP){
+      for(let y = y0; y <= y1; y += STEP){
+        const g = hitGong(x, y);
+        if(g && (g in tally)){ tally[g]++; total.n++; }
+      }
+    }
+    if(!total.n){ box.innerHTML = '<div class="bi-empty">取样不到点——先把九宫格铺到户型上。</div>'; return; }
+    const rows = Object.keys(tally).map(function(g){
+      return { g: g, pct: tally[g] / total.n * 100 };
+    }).sort(function(a, b){ return a.pct - b.pct; });
+    box.innerHTML = '<div class="miss-note">外框取样 ' + total.n + ' 点 · 占比 &lt; 0.5% 记为缺宫</div>' +
+      rows.map(function(r){
+        const miss = r.pct < 0.5;
+        return '<div class="miss-row' + (miss ? ' miss' : '') + '">' +
+          '<span class="miss-n">' + r.g + '宫</span>' +
+          '<span class="miss-bar"><i style="width:' + Math.max(0.6, r.pct).toFixed(1) + '%"></i></span>' +
+          '<span class="miss-pct">' + r.pct.toFixed(1) + '%' + (miss ? ' ⚠缺' : '') + '</span>' +
+          '</div>';
+      }).join('');
+  }
+  (function bindMissGong(){
+    const b = document.getElementById('missGongBtn');
+    if(b) b.addEventListener('click', detectGongMissing);
+  })();
+
+  /* ================= 命卦配宅 · 三元命（2.3.4） =================
+     算法与「02 三元命」同源：年份数字根 d，男 11−d（两世纪通用），
+     女 1900s 用 4+d、2000s 起用 3+d；5 归中宫按性别寄坤/艮。 */
+  const MG_NAME = {1:'坎',2:'坤',3:'震',4:'巽',6:'乾',7:'兑',8:'艮',9:'离'};
+  const MG_NUM = {坎:1,坤:2,震:3,巽:4,乾:6,兑:7,艮:8,离:9};
+  const MG_EAST = [1, 3, 4, 9];
+  function digitRoot(n){
+    let s = 0;
+    String(n).split('').forEach(function(c){ s += (+c) || 0; });
+    while(s > 9){
+      s = String(s).split('').reduce(function(a, b){ return a + (+b); }, 0);
+    }
+    return s;
+  }
+  function mingGuaNum(y, sex){
+    const d = digitRoot(y);
+    let n = sex === 'male' ? (11 - d) : (y <= 1999 ? 4 + d : 3 + d);
+    n = ((n - 1) % 9 + 9) % 9 + 1;
+    if(n === 5) n = sex === 'male' ? 2 : 8;
+    return n;
+  }
+  function zhaiGuaName(){
+    const sit = norm360(imgLayer.rot);
+    let best = '坎', bd = 1e9;
+    SHAN_DATA.shan.forEach(function(s){
+      const d = Math.abs(circDiff(sit, s.deg));
+      if(d < bd){ bd = d; best = s.g; }
+    });
+    return best;
+  }
+  (function bindMz(){
+    const b = document.getElementById('mzBtn');
+    if(!b) return;
+    b.addEventListener('click', function(){
+      const box = document.getElementById('mzInfo');
+      const y = parseInt(document.getElementById('mzYear').value, 10);
+      const sex = document.getElementById('mzSex').value;
+      if(!y || y < 1900 || y > 2099){
+        box.innerHTML = '<div class="bi-empty">请输入 1900–2099 的出生年份。</div>';
+        return;
+      }
+      const mn = mingGuaNum(y, sex), mg = MG_NAME[mn];
+      const mE = MG_EAST.indexOf(mn) >= 0;
+      const zg = zhaiGuaName();
+      const zE = MG_EAST.indexOf(MG_NUM[zg]) >= 0;
+      const same = mE === zE;
+      box.innerHTML = '<div class="rk-jumpinfo">' +
+        '<div class="rk-jt">命卦 ' + mg + '<span class="rk-jm">' + y + '年' + (sex === 'male' ? '男' : '女') + '命 · ' + (mE ? '东四命' : '西四命') + '</span></div>' +
+        '<div class="rk-jt">宅卦 ' + zg + '<span class="rk-jm">坐' + zg + '宅 · ' + (zE ? '东四宅' : '西四宅') + '</span></div>' +
+        '<div class="rk-jnote">' + (same
+          ? '命宅同组（' + (mE ? '东四命配东四宅' : '西四命配西四宅') + '），气场相合。'
+          : '命宅异组（' + (mE ? '东四命' : '西四命') + '配' + (zE ? '东四宅' : '西四宅') + '），可用本命卦吉方布置常用位作调和；八方磁场详见三元命工具。') + '</div>' +
+        '<a class="rk-link" href="../三元命/" target="_blank" rel="noopener">打开三元命工具看八方磁场　→</a>' +
+        '</div>';
+    });
+  })();
+
+  /* ================= 步骤完成度指示 ================= */
+  function updateStepDots(){
+    const done = {
+      1: !!imgLayer.img,
+      2: imgLayer.rot !== 0,
+      3: gridTouched,
+      4: hege.polys.some(function(p){ return p.kind === '拱合'; }),
+      5: !!(document.getElementById('yqInfo') && document.getElementById('yqInfo').querySelector('.yq-block:not(.off)')),
+      6: !!gridLayer.fuwei,
+      7: ruler.on,
+      8: ruler.selType === 'shan' && !!ruler.selKey,
+      9: swRows().length > 0 || !!doorSt.pt
+    };
+    document.querySelectorAll('.step').forEach(function(st){
+      st.classList.toggle('done', !!done[+st.dataset.step]);
+    });
+  }
+
+  /* ================= 本地自动保存 / 恢复（localStorage） ================= */
+  const SAVE_KEY = 'jy_fs_state_v1';
+  function imgToDataURL(){
+    if(!imgLayer.img) return null;
+    try {
+      const im = imgLayer.img, max = 1400;
+      const sc = Math.min(1, max / Math.max(im.width, im.height));
+      const c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(im.width * sc));
+      c.height = Math.max(1, Math.round(im.height * sc));
+      c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+      return c.toDataURL('image/jpeg', 0.85);
+    } catch(_) { return null; }
+  }
+  function saveState(){
+    if(!dirty) return;
+    dirty = false;
+    const o = {
+      t: Date.now(),
+      img: imgToDataURL(),
+      imgCfg: { rot: imgLayer.rot, scale: imgLayer.scale, x: imgLayer.x, y: imgLayer.y },
+      grid: { cx: gridLayer.cx, cy: gridLayer.cy, v: gridLayer.v, h: gridLayer.h, fuwei: gridLayer.fuwei, touched: gridTouched },
+      hege: { polys: hege.polys, seq: hege.seq },
+      rulerCfg: { on: ruler.on, alpha: ruler.alpha, showName: ruler.showName, showRing: ruler.showRing,
+        shanSize: ruler.shanSize, guaSize: ruler.guaSize, shanColor: ruler.shanColor, guaInk: ruler.guaInk,
+        radius: ruler.radius, dx: ruler.dx, dy: ruler.dy, rot: ruler.rot },
+      door: doorSt.pt,
+      compass: JSON.parse(JSON.stringify(compass)),
+      axis: JSON.parse(JSON.stringify(axis)),
+      swVis: sw.visible
+    };
+    try { localStorage.setItem(SAVE_KEY, JSON.stringify(o)); }
+    catch(e){
+      try { o.img = null; localStorage.setItem(SAVE_KEY, JSON.stringify(o)); } catch(_){}
+    }
+  }
+  function applySaved(o){
+    function rest(){
+      if(o.grid){
+        gridLayer.cx = o.grid.cx; gridLayer.cy = o.grid.cy;
+        if(o.grid.v) gridLayer.v = o.grid.v.slice();
+        if(o.grid.h) gridLayer.h = o.grid.h.slice();
+        gridLayer.fuwei = o.grid.fuwei || null;
+        gridTouched = !!o.grid.touched;
+      }
+      if(o.hege){ hege.polys = o.hege.polys || []; hege.seq = o.hege.seq || 0; }
+      if(o.rulerCfg){
+        Object.keys(o.rulerCfg).forEach(function(k){ ruler[k] = o.rulerCfg[k]; });
+        setRuler(ruler.on);
+        ruler.radius = o.rulerCfg.radius;        // setRuler(true) 会重算铺满半径，恢复存档值
+        setRulerRot(o.rulerCfg.rot || 0);
+        const ra = document.getElementById('rulerAlpha');
+        if(ra){ ra.value = Math.round(ruler.alpha * 100); document.getElementById('rulerAlphaOut').textContent = Math.round(ruler.alpha * 100) + '%'; }
+      }
+      doorSt.pt = o.door || null;
+      if(o.compass){
+        Object.keys(o.compass).forEach(function(k){ compass[k] = o.compass[k]; });
+        if(compass.on) compassRender();
+      }
+      if(o.axis){
+        Object.keys(o.axis).forEach(function(k){ axis[k] = o.axis[k]; });
+        if(axis.on) axisRender();
+      }
+      if(typeof o.swVis === 'boolean') sw.visible = o.swVis;
+      renderAll(); renderPanel(); renderPolyList(); updateDrawBtn();
+      renderSwList(); updateSwBtns(); updateDoorUI(); renderDoorInfo();
+      syncLayerPanel(); fitStage(); updateStepDots();
+      dirty = false;
+    }
+    if(o.img && o.imgCfg){
+      const im = new Image();
+      im.onload = function(){
+        imgLayer.img = im;
+        imgLayer.scale = o.imgCfg.scale; imgLayer.x = o.imgCfg.x; imgLayer.y = o.imgCfg.y;
+        const cb = document.getElementById('cropBtn'); if(cb) cb.disabled = false;
+        setTheta(o.imgCfg.rot || 0);
+        rest();
+      };
+      im.onerror = function(){ setTheta(o.imgCfg.rot || 0); rest(); };
+      im.src = o.img;
+    } else {
+      setTheta((o.imgCfg && o.imgCfg.rot) || 0);
+      rest();
+    }
+  }
+  (function initRestore(){
+    let o = null;
+    try {
+      const raw = localStorage.getItem(SAVE_KEY);
+      if(raw) o = JSON.parse(raw);
+    } catch(_){}
+    const hasWork = o && ((o.img && o.imgCfg) || (o.hege && o.hege.polys && o.hege.polys.length));
+    if(!hasWork) return;
+    const bn = document.getElementById('saveBanner');
+    if(!bn) return;
+    const tm = o.t ? new Date(o.t) : null;
+    bn.innerHTML = '<span>检测到上次未完成的工作' +
+      (tm ? '（' + tm.toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' }) + ' 保存）' : '') + '。</span>' +
+      '<button class="btn" id="sbRestore">恢复</button>' +
+      '<button class="btn ghost" id="sbDrop">丢弃</button>';
+    bn.hidden = false;
+    bn.querySelector('#sbRestore').addEventListener('click', function(){
+      bn.hidden = true; applySaved(o);
+    });
+    bn.querySelector('#sbDrop').addEventListener('click', function(){
+      try { localStorage.removeItem(SAVE_KEY); } catch(_){}
+      bn.hidden = true;
+    });
+  })();
+  setInterval(saveState, 3000);
+  window.addEventListener('beforeunload', function(){ dirty = true; saveState(); });
+
+  /* ================= 首次使用引导 ================= */
+  (function initGuide(){
+    const ov = document.getElementById('guideOv');
+    if(!ov) return;
+    let seen = false;
+    try { seen = !!localStorage.getItem('jy_fs_guide'); } catch(_){}
+    if(!seen) ov.hidden = false;
+    ov.addEventListener('click', function(){
+      ov.hidden = true;
+      try { localStorage.setItem('jy_fs_guide', '1'); } catch(_){}
+    });
+  })();
+
   function boot(){
     setStep(1);
     setTheta(0);
@@ -2778,13 +4377,19 @@
     renderPanel();
     renderPolyList();
     updateDrawBtn();
+    renderSwList(); updateSwBtns(); updateDoorUI(); renderDoorInfo();
     renderYingqi();
     compassRender(); centerCompass();
     axisRender();
+    syncLayerPanel();
+    syncSitUI();
+    updateStepDots();
     fitStage();
     updateZoomUI();
     if(VIEW.scale < 0.05) setTimeout(fitStage, 80);
   }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
+  // 调试句柄：自动化测试 / 控制台诊断用，不参与业务逻辑
+  window.__FS__ = { ruler, hege, gridLayer, imgLayer, doorSt, VIEW, compass, axis, sw, hitGong, SHAN_DATA, undoStack, redoStack, get activeStep(){ return activeStep; } };
 })();

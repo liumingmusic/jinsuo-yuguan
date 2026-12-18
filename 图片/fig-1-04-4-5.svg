@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 1000" width="1300" height="1000">
+<defs>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="currentColor"/></marker>
+<marker id="dot" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6"><circle cx="4" cy="4" r="3" fill="currentColor"/></marker>
+</defs>
+<rect width="1300" height="1000" fill="#f7f2e4"/>
+<rect width="1300" height="1000" fill="#efe6d0" opacity="0.35"/>
+<rect width="1300" height="1000" filter="url(#grain)" opacity="0.55"/>
+<rect x="34" y="34" width="1232" height="932" fill="none" stroke="#c3b79b" stroke-width="1.6"/>
+<rect x="46" y="46" width="1208" height="908" fill="none" stroke="#c3b79b" stroke-width="0.8" opacity="0.75"/>
+<line x1="34" y1="34" x2="60" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="34" x2="34" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="34" x2="1240" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="34" x2="1266" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="966" x2="60" y2="966" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="966" x2="34" y2="940" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="966" x2="1240" y2="966" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="966" x2="1266" y2="940" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<text x="1238" y="948" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="16" fill="#8d8471" text-anchor="end" font-weight="400" letter-spacing="1" opacity="1">方位：上南下北 · 北在下</text>
+<rect x="120" y="170" width="1060" height="660" rx="0" fill="#fbf7ea" stroke="#c3b79b" stroke-width="2" opacity="1"/>
+<circle cx="560" cy="470" r="22" fill="#f6efdc" stroke="#a67c33" stroke-width="3" opacity="1"/>
+<text x="560" y="430" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="18" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="0" opacity="1">大太极：几何重心</text>
+<circle cx="880" cy="400" r="18" fill="#f6efdc" stroke="#a67c33" stroke-width="3" opacity="1"/>
+<text x="880" y="360" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="18" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="0" opacity="1">小太极：办公室中心</text>
+<line x1="560" y1="470" x2="880" y2="400" stroke="#a67c33" stroke-width="2" opacity="1" stroke-linecap="round" stroke-dasharray="6 6"/>
+<text x="650" y="520" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="16" fill="#a67c33" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">两点错开</text>
+<path d="M205.0,720.0 Q229.2,681.5 246.8,650.0 Q260.0,676.6 277.6,658.4 Q297.4,690.6 315.0,720.0 Z" fill="#f4e7e0" stroke="#9c4b33" stroke-width="2" opacity="1"/>
+<text x="260" y="625" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#9c4b33" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">艮卦：厨房和假山</text>
+<rect x="200" y="740" width="120" height="70" rx="0" fill="#efe6d2" stroke="#9c4b33" stroke-width="1.6" opacity="1"/>
+<rect x="560" y="640" width="66" height="76" rx="0" fill="#e6eef0" stroke="#2f6076" stroke-width="2" opacity="1"/>
+<path d="M568,680.0 Q580.5,678.4 593.0,680.0 T618.0,680.0" fill="none" stroke="#2f6076" stroke-width="2.6" opacity="1" stroke-linecap="round"/><path d="M568,690.0 Q580.5,688.4 593.0,690.0 T618.0,690.0" fill="none" stroke="#2f6076" stroke-width="2.6" opacity="1" stroke-linecap="round"/>
+<rect x="640" y="640" width="66" height="76" rx="0" fill="#e6eef0" stroke="#2f6076" stroke-width="2" opacity="1"/>
+<path d="M648,680.0 Q660.5,678.4 673.0,680.0 T698.0,680.0" fill="none" stroke="#2f6076" stroke-width="2.6" opacity="1" stroke-linecap="round"/><path d="M648,690.0 Q660.5,688.4 673.0,690.0 T698.0,690.0" fill="none" stroke="#2f6076" stroke-width="2.6" opacity="1" stroke-linecap="round"/>
+<rect x="720" y="640" width="66" height="76" rx="0" fill="#e6eef0" stroke="#2f6076" stroke-width="2" opacity="1"/>
+<path d="M728,680.0 Q740.5,678.4 753.0,680.0 T778.0,680.0" fill="none" stroke="#2f6076" stroke-width="2.6" opacity="1" stroke-linecap="round"/><path d="M728,690.0 Q740.5,688.4 753.0,690.0 T778.0,690.0" fill="none" stroke="#2f6076" stroke-width="2.6" opacity="1" stroke-linecap="round"/>
+<rect x="800" y="640" width="66" height="76" rx="0" fill="#e6eef0" stroke="#2f6076" stroke-width="2" opacity="1"/>
+<path d="M808,680.0 Q820.5,678.4 833.0,680.0 T858.0,680.0" fill="none" stroke="#2f6076" stroke-width="2.6" opacity="1" stroke-linecap="round"/><path d="M808,690.0 Q820.5,688.4 833.0,690.0 T858.0,690.0" fill="none" stroke="#2f6076" stroke-width="2.6" opacity="1" stroke-linecap="round"/>
+<text x="700" y="600" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#2f6076" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">正北：四个三米深水池</text>
+<path d="M600,270.0 Q630.0,266.8 660.0,270.0 T720.0,270.0" fill="none" stroke="#2f6076" stroke-width="2.6" opacity="1" stroke-linecap="round"/><path d="M600,280.0 Q630.0,276.8 660.0,280.0 T720.0,280.0" fill="none" stroke="#2f6076" stroke-width="2.6" opacity="1" stroke-linecap="round"/><path d="M600,290.0 Q630.0,286.8 660.0,290.0 T720.0,290.0" fill="none" stroke="#2f6076" stroke-width="2.6" opacity="1" stroke-linecap="round"/>
+<text x="660" y="230" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#2f6076" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">午山：摆水</text>
+<rect x="830" y="640" width="140" height="76" rx="0" fill="none" stroke="#c3b79b" stroke-width="1" opacity="1"/>
+<text x="900" y="745" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#8d8471" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">壬山：没放</text>
+<text x="650" y="930" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#a67c33" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">工伤断手、欠款只回六成，都是摆错点的账</text></svg>

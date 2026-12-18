@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 700" width="1600" height="700">
+<defs>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="currentColor"/></marker>
+<marker id="dot" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6"><circle cx="4" cy="4" r="3" fill="currentColor"/></marker>
+</defs>
+<rect width="1600" height="700" fill="#f7f2e4"/>
+<rect width="1600" height="700" fill="#efe6d0" opacity="0.35"/>
+<rect width="1600" height="700" filter="url(#grain)" opacity="0.55"/>
+<rect x="34" y="34" width="1532" height="632" fill="none" stroke="#c3b79b" stroke-width="1.6"/>
+<rect x="46" y="46" width="1508" height="608" fill="none" stroke="#c3b79b" stroke-width="0.8" opacity="0.75"/>
+<line x1="34" y1="34" x2="60" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="34" x2="34" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1566" y1="34" x2="1540" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1566" y1="34" x2="1566" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="666" x2="60" y2="666" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="666" x2="34" y2="640" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1566" y1="666" x2="1540" y2="666" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1566" y1="666" x2="1566" y2="640" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<rect x="100" y="150" width="700" height="330" rx="0" fill="#fbf7ea" stroke="#c3b79b" stroke-width="2.4" opacity="1"/>
+<text x="450" y="205" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="30" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">戌</text>
+<polygon points="176,330 210,250 244,330,176,330" fill="#f4e7e0" stroke="#9c4b33" stroke-width="2.2" opacity="1"/>
+<circle cx="206" cy="305" r="9" fill="none" stroke="#9c4b33" stroke-width="1.8" opacity="1"/>
+<text x="210" y="366" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="15" fill="#8d8471" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">矿山</text>
+<path d="M318,330 A32,36 0 0 1 382,330 Z" fill="#f4e7e0" stroke="#9c4b33" stroke-width="2.2"/>
+<path d="M337,330 A13,20 0 0 1 363,330" fill="#2b2a25" opacity="0.7"/>
+<text x="350" y="366" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="15" fill="#8d8471" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">山洞</text>
+<rect x="464" y="280" width="52" height="50" rx="0" fill="#fbf7ea" stroke="#9c4b33" stroke-width="2.2" opacity="1"/>
+<rect x="456" y="266" width="68" height="12" rx="0" fill="#f4e7e0" stroke="#9c4b33" stroke-width="2" opacity="1"/>
+<line x1="516" y1="292" x2="530" y2="292" stroke="#9c4b33" stroke-width="2" opacity="1" stroke-linecap="round"/>
+<rect x="524" y="292" width="12" height="20" rx="0" fill="none" stroke="#9c4b33" stroke-width="1.6" opacity="1"/>
+<text x="490" y="366" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="15" fill="#8d8471" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">加油站</text>
+<rect x="592" y="276" width="56" height="54" rx="0" fill="#fbf7ea" stroke="#9c4b33" stroke-width="2.2" opacity="1"/>
+<line x1="604" y1="282" x2="604" y2="324" stroke="#9c4b33" stroke-width="1.8" opacity="1" stroke-linecap="round"/>
+<line x1="620" y1="282" x2="620" y2="324" stroke="#9c4b33" stroke-width="1.8" opacity="1" stroke-linecap="round"/>
+<line x1="636" y1="282" x2="636" y2="324" stroke="#9c4b33" stroke-width="1.8" opacity="1" stroke-linecap="round"/>
+<text x="620" y="366" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="15" fill="#8d8471" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">监狱</text>
+<path d="M698,330 Q730,270 762,330 Z" fill="#f4e7e0" stroke="#9c4b33" stroke-width="2.2"/>
+<rect x="723" y="292" width="14" height="26" rx="0" fill="#fbf7ea" stroke="#9c4b33" stroke-width="1.6" opacity="1"/>
+<text x="730" y="366" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="15" fill="#8d8471" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">坟墓</text>
+<line x1="140" y1="336" x2="760" y2="336" stroke="#2b2a25" stroke-width="2" opacity="1" stroke-linecap="round"/>
+<text x="450" y="368" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#2b2a25" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">存着东西的宝库</text>
+<circle cx="756" cy="428" r="20" fill="#f6efdc" stroke="#a67c33" stroke-width="3" opacity="1"/>
+<circle cx="756" cy="428" r="30" fill="none" stroke="#a67c33" stroke-width="1.8" opacity="1"/>
+<text x="790" y="434" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#a67c33" text-anchor="start" font-weight="500" letter-spacing="1" opacity="1">命门 · 精元之门</text>
+<rect x="830" y="150" width="360" height="330" rx="0" fill="#fbf7ea" stroke="#c3b79b" stroke-width="2.4" opacity="1"/>
+<text x="1010" y="205" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="30" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">乾</text>
+<polygon points="985,285 1010,272 1035,285 1035,315 1010,330 985,315,985,285" fill="none" stroke="#9c4b33" stroke-width="2.8" opacity="1"/>
+<line x1="1010" y1="240" x2="1010" y2="272" stroke="#9c4b33" stroke-width="3" opacity="1" stroke-linecap="round"/>
+<line x1="1010" y1="330" x2="1010" y2="356" stroke="#9c4b33" stroke-width="3" opacity="1" stroke-linecap="round"/>
+<rect x="1210" y="150" width="340" height="330" rx="0" fill="#fbf7ea" stroke="#c3b79b" stroke-width="2.4" opacity="1"/>
+<text x="1380" y="205" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="30" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">亥</text>
+<circle cx="1380" cy="312.0" r="13.0" fill="none" stroke="#2b2a25" stroke-width="2.2"/><line x1="1380" y1="325.0" x2="1380" y2="362.0" stroke="#2b2a25" stroke-width="2.5" opacity="1" stroke-linecap="round"/><line x1="1380" y1="334.0" x2="1358.0" y2="366.0" stroke="#2b2a25" stroke-width="2.2" opacity="1" stroke-linecap="round"/><line x1="1380" y1="334.0" x2="1402.0" y2="366.0" stroke="#2b2a25" stroke-width="2.2" opacity="1" stroke-linecap="round"/><line x1="1380" y1="362.0" x2="1362.0" y2="400" stroke="#2b2a25" stroke-width="2.5" opacity="1" stroke-linecap="round"/><line x1="1380" y1="362.0" x2="1398.0" y2="400" stroke="#2b2a25" stroke-width="2.5" opacity="1" stroke-linecap="round"/>
+<line x1="450" y1="480" x2="450" y2="520" stroke="#c3b79b" stroke-width="1.6" opacity="1" stroke-linecap="round"/>
+<text x="450" y="548" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#2b2a25" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">地元龙 · 最直接</text>
+<line x1="1010" y1="480" x2="1010" y2="520" stroke="#c3b79b" stroke-width="1.6" opacity="1" stroke-linecap="round"/>
+<text x="1010" y="548" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#2b2a25" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">天元龙 · 核心象意</text>
+<line x1="1380" y1="480" x2="1380" y2="520" stroke="#c3b79b" stroke-width="1.6" opacity="1" stroke-linecap="round"/>
+<text x="1380" y="548" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#2b2a25" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">人元龙 · 与人最紧密</text>
+<text x="800" y="650" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#a67c33" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">先认三格的元龙，再盯戌格那排图标——共同点是都在存东西，命门是后腰那个阀门</text></svg>

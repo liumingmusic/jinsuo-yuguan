@@ -119,11 +119,26 @@ body.drawer-open .nav-toggle .nt-menu{display:none}body.drawer-open .nav-toggle 
 .tool-fengshui .btn.ghost{background:var(--jy-bg);color:var(--jy-ink-2);border-color:var(--jy-line)}
 .tool-fengshui .btn.ghost:hover{background:var(--jy-bg-3);color:var(--jy-ink);border-color:var(--jy-ink-4);transform:none}
 .tool-fengshui .btn.on{background:var(--jy-brand-soft);border-color:var(--jy-brand-line);color:var(--jy-brand)}
+.tool-fengshui .layers-pop{background:var(--jy-bg);border-color:var(--jy-line);color:var(--jy-ink);border-radius:11px}
+.tool-fengshui .lp-head{color:var(--jy-brand);border-color:var(--jy-line)}
+.tool-fengshui .lp-hint{color:var(--jy-ink-3);border-color:var(--jy-line)}
+.tool-fengshui .layers-pop .chk{color:var(--jy-ink-2)}
 .tool-fengshui .mini{border:1px solid var(--jy-line);color:var(--jy-ink-2);background:var(--jy-bg);border-radius:7px}
 .tool-fengshui .mini:hover{border-color:var(--jy-brand-line);color:var(--jy-brand);background:var(--jy-brand-soft)}
 .tool-fengshui .side{background:var(--jy-bg);color:var(--jy-ink);padding:18px 18px 28px}
-.tool-fengshui .side.steps{width:264px;border-right:1px solid var(--jy-line)}.tool-fengshui .side.info{width:248px;border-left:1px solid var(--jy-line)}
-.tool-fengshui .stepnav{gap:6px;margin-bottom:20px}
+.tool-fengshui .side.info{width:360px;border-left:1px solid var(--jy-line)}
+@media (max-width:1280px){.tool-fengshui .side.info{width:300px}}
+/* 操作栏两列：左列步骤、右列当前步骤操作，各自独立滚动，点步骤不再滚到底 */
+.tool-fengshui .side.steps{
+  width:480px; padding:0; overflow:hidden; display:grid;
+  grid-template-columns:196px minmax(0,1fr); border-right:1px solid var(--jy-line);
+}
+.tool-fengshui .side.steps .stepnav{
+  gap:6px; margin:0; padding:16px 10px 26px; overflow-y:auto;
+  border-right:1px solid var(--jy-line);
+}
+.tool-fengshui .side.steps .stepbody{padding:16px 15px 28px; overflow-y:auto}
+.tool-fengshui .side.steps .grp-title.first{margin-top:0}
 .tool-fengshui .step{gap:10px;font-size:13.5px;padding:9px 11px;border-radius:9px;border:1px solid var(--jy-line);background:var(--jy-bg);color:var(--jy-ink-2)}
 .tool-fengshui .step i{width:40px;height:21px;border-radius:10px;background:var(--jy-bg-3);color:var(--jy-ink-3);font-family:var(--jy-sans);font-size:10.5px;font-variant-numeric:tabular-nums}
 .tool-fengshui .step:hover{border-color:var(--jy-brand-line);color:var(--jy-ink);background:var(--jy-bg-2)}
@@ -234,6 +249,9 @@ body.drawer-open .nav-toggle .nt-menu{display:none}body.drawer-open .nav-toggle 
   .tool-fengshui{height:auto;min-height:100vh;overflow:auto;-webkit-overflow-scrolling:touch}
   .tool-fengshui .toolbar{flex-wrap:wrap;padding:8px 12px;row-gap:6px}.tool-fengshui .step-tip{display:none}
   .tool-fengshui .work{flex-direction:column;min-height:0}.tool-fengshui .side{width:100%!important;border-right:0;border-left:0;border-bottom:1px solid var(--jy-line);max-height:none}
+  .tool-fengshui .side.steps{display:block;width:100%!important;padding:18px 18px 28px;overflow:visible}
+  .tool-fengshui .side.steps .stepnav{overflow:visible;padding:0 0 16px;border-right:0;margin-bottom:14px}
+  .tool-fengshui .side.steps .stepbody{padding:0;overflow:visible}
   .tool-fengshui .side.info{border-top:1px solid var(--jy-line)}.tool-fengshui .canvas-outer{flex:none;min-height:60vh}.tool-fengshui .canvas-wrap{padding:14px;overflow:auto}
   .tool-fengshui .zoombar{position:static;margin:8px 0 0 12px}.tool-fengshui .help{padding:8px 14px}
   .tool-sanyuan .wrap{padding:0 18px 42px}.tool-sanyuan .card{padding:18px 16px}
@@ -386,7 +404,7 @@ body.drawer-open .nav-toggle .nt-menu{display:none}body.drawer-open .nav-toggle 
 
 </div>
 
-<script src="app.js"></script>
+<script src="app.js?v=6cfa5b88"></script>
 <footer class="foot"><div class="foot-in"><div class="foot-brand"><div class="brandline"><span class="mark"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.1" stroke="currentColor" stroke-width="1.2"/><path d="M8 2.1 L9.3 8 L8 13.9 L6.7 8 Z" fill="currentColor"/><path d="M2.1 8 L8 6.7 L13.9 8 L8 9.3 Z" fill="currentColor" opacity=".38"/><circle cx="8" cy="8" r="1.2" fill="#c9a86a"/></svg></span>金锁玉关 · 二十四山</div><p class="foot-tag">二十四山为全图，当前精讲七卦廿一山。<br>Ⅰ–Ⅵ 逐线成篇，Ⅶ 是视图，Ⅷ 是站内工具，附是附录线。</p></div><div class="foot-col"><h6>导航</h6><div class="foot-links"><a href="../../section-Ⅰ.html">Ⅰ 课程线</a><a href="../../section-Ⅱ.html">Ⅱ 卦山线</a><a href="../../section-Ⅲ.html">Ⅲ 作业线</a><a href="../../section-Ⅳ.html">Ⅳ 导图线</a><a href="../../section-Ⅴ.html">Ⅴ 经文线</a><a href="../../section-Ⅵ.html">Ⅵ 技法线</a><a href="../../section-Ⅶ.html">Ⅶ 可视化线</a><a href="../../section-Ⅷ.html">Ⅷ 工具线</a><a href="../../section-附.html">附 附录线</a></div></div><div class="foot-col"><h6>本页</h6><p>所属　Ⅷ 工具线</p><p>位置　三元命</p></div></div><div class="foot-bar"><span>金锁玉关 · 二十四山</span><a class="foot-top" href="#top">回到顶部 ↑</a></div></footer>
 <div class="drawer" id="drawer" aria-hidden="true" aria-label="站点导航"><div class="drawer-head"><a class="logo" href="../../index.html"><span class="mark"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.1" stroke="currentColor" stroke-width="1.2"/><path d="M8 2.1 L9.3 8 L8 13.9 L6.7 8 Z" fill="currentColor"/><path d="M2.1 8 L8 6.7 L13.9 8 L8 9.3 Z" fill="currentColor" opacity=".38"/><circle cx="8" cy="8" r="1.2" fill="var(--gold-2)"/></svg></span>金锁玉关</a><button class="drawer-close" id="drawerClose" type="button" aria-label="关闭导航">&times;</button></div><div class="drawer-body"><a class="d-home" href="../../index.html"><span>总览 · 二十四山全图</span><em>首页</em></a><p class="side-title">各 线</p><ul class="d-lines"><li><a class="d-line" href="../../section-Ⅰ.html" style="--c:#2c6a7c"><b>Ⅰ</b><span class="d-t">课程线<em>理法 · 技法 · 案例</em></span></a></li><li><a class="d-line" href="../../section-Ⅱ.html" style="--c:#8a6a3a"><b>Ⅱ</b><span class="d-t">卦山线<em>坎 · 坤 · 震 · 巽 · 乾 · 兑 · 艮 廿一山</em></span></a></li><li><a class="d-line" href="../../section-Ⅲ.html" style="--c:#7a4a52"><b>Ⅲ</b><span class="d-t">作业线<em>回答原文 · 老师解答</em></span></a></li><li><a class="d-line" href="../../section-Ⅳ.html" style="--c:#3f6b7a"><b>Ⅳ</b><span class="d-t">导图线<em>骨架 · 脉络 · 一卦一图</em></span></a></li><li><a class="d-line" href="../../section-Ⅴ.html" style="--c:#5c4a72"><b>Ⅴ</b><span class="d-t">经文线<em>我的经文 · 老师经文</em></span></a></li><li><a class="d-line" href="../../section-Ⅵ.html" style="--c:#8d5b34"><b>Ⅵ</b><span class="d-t">技法线<em>兼山 · 对宫 · 飘转 · 深挖</em></span></a></li><li><a class="d-line" href="../../section-Ⅶ.html" style="--c:#4a6b8a"><b>Ⅶ</b><span class="d-t">可视化线<em>断事为主 · 罗盘常驻</em></span></a></li><li><a class="d-line on" href="../../section-Ⅷ.html" style="--c:#6b5a7a"><b>Ⅷ</b><span class="d-t">工具线<em>风水论断推演 · 三元命</em></span></a></li></ul><p class="side-title">附 录</p><ul class="d-lines"><li><a class="d-line" href="../../section-附.html" style="--c:#5a6068"><b>附</b><span class="d-t">附录线<em>技法 · 术语 · 速查</em></span></a></li></ul><p class="side-title">本 线 工 具</p><ul class="d-sub"><li><a href="../风水论断推演/index.html"><span>风水论断推演</span><em>进入</em></a></li><li><a href="../三元命/index.html"><span>三元命</span><em>进入</em></a></li></ul></div></div><div class="scrim" id="scrim"></div>
 <script src="../../script.js"></script>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 900" width="1500" height="900">
+<defs>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="currentColor"/></marker>
+<marker id="dot" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6"><circle cx="4" cy="4" r="3" fill="currentColor"/></marker>
+</defs>
+<rect width="1500" height="900" fill="#f7f2e4"/>
+<rect width="1500" height="900" fill="#efe6d0" opacity="0.35"/>
+<rect width="1500" height="900" filter="url(#grain)" opacity="0.55"/>
+<rect x="34" y="34" width="1432" height="832" fill="none" stroke="#c3b79b" stroke-width="1.6"/>
+<rect x="46" y="46" width="1408" height="808" fill="none" stroke="#c3b79b" stroke-width="0.8" opacity="0.75"/>
+<line x1="34" y1="34" x2="60" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="34" x2="34" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1466" y1="34" x2="1440" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1466" y1="34" x2="1466" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="866" x2="60" y2="866" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="866" x2="34" y2="840" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1466" y1="866" x2="1440" y2="866" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1466" y1="866" x2="1466" y2="840" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<text x="750" y="130" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="22" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">同一面镜子</text>
+<rect x="700" y="200" width="100" height="340" rx="0" fill="#fbf7ea" stroke="#2b2a25" stroke-width="2.6" opacity="1"/>
+<line x1="750" y1="200" x2="750" y2="540" stroke="#2b2a25" stroke-width="1.8" opacity="1" stroke-linecap="round"/>
+<path d="M690,220 C620,260 560,320 520,420" fill="none" stroke="#2f6076" stroke-width="2.4"/>
+<path d="M810,220 C880,260 940,320 980,420" fill="none" stroke="#9c4b33" stroke-width="2.4"/>
+<path d="M520,420 L520,380" stroke="#2f6076" stroke-width="2"/>
+<circle cx="520" cy="368" r="14" fill="#e6eef0" stroke="#2f6076" stroke-width="2" opacity="1"/>
+<polygon points="500,372 486,360 502,352,500,372" fill="#e6eef0" stroke="#2f6076" stroke-width="1.6" opacity="1"/>
+<circle cx="440" cy="498.4" r="9.1" fill="none" stroke="#2b2a25" stroke-width="1.5"/><line x1="440" y1="507.5" x2="440" y2="533.4" stroke="#2b2a25" stroke-width="1.75" opacity="1" stroke-linecap="round"/><line x1="440" y1="513.8" x2="424.6" y2="536.2" stroke="#2b2a25" stroke-width="1.54" opacity="1" stroke-linecap="round"/><line x1="440" y1="513.8" x2="455.4" y2="536.2" stroke="#2b2a25" stroke-width="1.54" opacity="1" stroke-linecap="round"/><line x1="440" y1="533.4" x2="427.4" y2="560" stroke="#2b2a25" stroke-width="1.75" opacity="1" stroke-linecap="round"/><line x1="440" y1="533.4" x2="452.6" y2="560" stroke="#2b2a25" stroke-width="1.75" opacity="1" stroke-linecap="round"/>
+<circle cx="500" cy="498.4" r="9.1" fill="none" stroke="#2b2a25" stroke-width="1.5"/><line x1="500" y1="507.5" x2="500" y2="533.4" stroke="#2b2a25" stroke-width="1.75" opacity="1" stroke-linecap="round"/><line x1="500" y1="513.8" x2="484.6" y2="536.2" stroke="#2b2a25" stroke-width="1.54" opacity="1" stroke-linecap="round"/><line x1="500" y1="513.8" x2="515.4" y2="536.2" stroke="#2b2a25" stroke-width="1.54" opacity="1" stroke-linecap="round"/><line x1="500" y1="533.4" x2="487.4" y2="560" stroke="#2b2a25" stroke-width="1.75" opacity="1" stroke-linecap="round"/><line x1="500" y1="533.4" x2="512.6" y2="560" stroke="#2b2a25" stroke-width="1.75" opacity="1" stroke-linecap="round"/>
+<circle cx="460" cy="300" r="6" fill="#f6efdc" stroke="#a67c33" stroke-width="1.6" opacity="0.8"/>
+<circle cx="500" cy="280" r="4" fill="#f6efdc" stroke="#a67c33" stroke-width="1.4" opacity="0.7"/>
+<circle cx="540" cy="300" r="5" fill="#f6efdc" stroke="#a67c33" stroke-width="1.5" opacity="0.75"/>
+<text x="420" y="200" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="22" fill="#2f6076" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">见水 · 发现美</text>
+<text x="420" y="238" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#8d8471" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">反馈美好 · 心有余地</text>
+<polygon points="960,470 985,400 1010,470,960,470" fill="#f4e7e0" stroke="#9c4b33" stroke-width="2" opacity="1"/>
+<polygon points="1000,470 1030,410 1060,470,1000,470" fill="#f4e7e0" stroke="#9c4b33" stroke-width="2" opacity="1"/>
+<path d="M1080,380 Q1100,360 1120,380 Q1140,400 1110,410 Q1080,420 1080,380" fill="none" stroke="#9c4b33" stroke-width="1.8"/>
+<line x1="1100" y1="440" x2="1116" y2="430" stroke="#9c4b33" stroke-width="1.6" opacity="1" stroke-linecap="round"/>
+<line x1="1080" y1="450" x2="1094" y2="444" stroke="#9c4b33" stroke-width="1.6" opacity="1" stroke-linecap="round"/>
+<line x1="1116" y1="456" x2="1128" y2="448" stroke="#9c4b33" stroke-width="1.6" opacity="1" stroke-linecap="round"/>
+<text x="1080" y="200" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="22" fill="#9c4b33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">见砂 · 见苦</text>
+<text x="1080" y="238" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#8d8471" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">反馈苦难 · 肝肺淤堵</text>
+<circle cx="420" cy="685.2" r="11.0" fill="none" stroke="#2b2a25" stroke-width="1.9"/><line x1="420" y1="696.25" x2="420" y2="727.7" stroke="#2b2a25" stroke-width="2.125" opacity="1" stroke-linecap="round"/><line x1="420" y1="703.9" x2="401.3" y2="731.1" stroke="#2b2a25" stroke-width="1.87" opacity="1" stroke-linecap="round"/><line x1="420" y1="703.9" x2="438.7" y2="731.1" stroke="#2b2a25" stroke-width="1.87" opacity="1" stroke-linecap="round"/><line x1="420" y1="727.7" x2="404.7" y2="760" stroke="#2b2a25" stroke-width="2.125" opacity="1" stroke-linecap="round"/><line x1="420" y1="727.7" x2="435.3" y2="760" stroke="#2b2a25" stroke-width="2.125" opacity="1" stroke-linecap="round"/>
+<text x="420" y="700" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="14" fill="#8d8471" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">仰头</text>
+<circle cx="1080" cy="685.2" r="11.0" fill="none" stroke="#2b2a25" stroke-width="1.9"/><line x1="1080" y1="696.25" x2="1080" y2="727.7" stroke="#2b2a25" stroke-width="2.125" opacity="1" stroke-linecap="round"/><line x1="1080" y1="703.9" x2="1061.3" y2="731.1" stroke="#2b2a25" stroke-width="1.87" opacity="1" stroke-linecap="round"/><line x1="1080" y1="703.9" x2="1098.7" y2="731.1" stroke="#2b2a25" stroke-width="1.87" opacity="1" stroke-linecap="round"/><line x1="1080" y1="727.7" x2="1064.7" y2="760" stroke="#2b2a25" stroke-width="2.125" opacity="1" stroke-linecap="round"/><line x1="1080" y1="727.7" x2="1095.3" y2="760" stroke="#2b2a25" stroke-width="2.125" opacity="1" stroke-linecap="round"/>
+<line x1="1072" y1="700" x2="1066" y2="716" stroke="#2b2a25" stroke-width="1.6" opacity="1" stroke-linecap="round"/>
+<text x="1080" y="700" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="14" fill="#8d8471" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">低头</text>
+<text x="430" y="830" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#2f6076" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">以善为本</text>
+<text x="1080" y="830" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#9c4b33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">怨天尤人</text>
+<text x="750" y="880" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#a67c33" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">镜子里映出的东西不取决于世界，取决于拿镜子的人——辛山讲的就是这面镜子朝哪边</text></svg>

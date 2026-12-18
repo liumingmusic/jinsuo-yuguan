@@ -31,8 +31,27 @@
   .btn.ghost:hover{background:var(--bg); color:var(--ink);}
   .btn.wide{display:block; width:100%; text-align:center; padding:8px 12px;}
   .btn.on{background:var(--primary); color:#fff;}
+  .btn:disabled{opacity:.42; cursor:not-allowed; border-color:var(--border); color:var(--muted); background:#fff;}
+  .btn:disabled:hover{background:#fff; color:var(--muted);}
+  /* 裁剪选区控件 */
+  .crop-ctl{margin-top:10px; padding:11px 12px; border:1px solid var(--border); border-radius:10px; background:var(--bg);}
+  .crop-ctl[hidden]{display:none;}
+  .crop-info{font-size:11.5px; color:var(--ink-soft); font-variant-numeric:tabular-nums; margin-bottom:9px; line-height:1.5;}
+  .crop-info b{color:var(--primary); font-weight:600;}
   .btnrow{display:flex; gap:7px; margin-top:8px;}
   .btnrow .btn{flex:1; padding:7px 6px;}
+  /* 顶栏「图层」浮层：跨步骤集中控制各画布图层显隐 */
+  .layers-wrap{position:relative; flex:none;}
+  .layers-pop{
+    position:absolute; right:0; top:calc(100% + 8px); z-index:40;
+    width:212px; padding:12px 13px; background:var(--surface);
+    border:1px solid var(--border); border-radius:11px; box-shadow:var(--shadow-sm);
+    font-family:var(--serif);
+  }
+  .layers-pop[hidden]{display:none;}
+  .lp-head{font-size:12px; font-weight:600; color:var(--primary); letter-spacing:.06em; margin-bottom:6px; padding-bottom:7px; border-bottom:1px solid var(--border);}
+  .layers-pop .chk{padding:3px 0;}
+  .lp-hint{font-size:11px; color:var(--muted); line-height:1.55; margin-top:8px; padding-top:7px; border-top:1px dashed var(--border);}
   .mini{
     font-family:var(--serif); font-size:11.5px; line-height:1; cursor:pointer; flex:none;
     border:1px solid var(--border); color:var(--ink-soft); background:#fff;
@@ -43,11 +62,15 @@
   /* ===== 三栏 ===== */
   .work{display:flex; flex:1; min-height:0;}
   .side{
-    flex:none; overflow-y:auto; scrollbar-gutter:stable;
+    flex:none; overflow-y:auto;
     background:var(--surface); padding:16px 15px 26px;
   }
-  .side.steps{width:240px; border-right:1px solid var(--border);}
-  .side.info{width:218px; border-left:1px solid var(--border);}
+  .side.info{width:360px; border-left:1px solid var(--border);}
+  @media (max-width:1280px){.side.info{width:300px}}
+  /* 操作栏两列：左列步骤、右列当前步骤操作，各自独立滚动 */
+  .side.steps{width:480px; padding:0; overflow:hidden; display:grid; grid-template-columns:196px minmax(0,1fr); border-right:1px solid var(--border);}
+  .side.steps .stepnav{gap:6px; margin:0; padding:16px 10px 26px; overflow-y:auto; border-right:1px solid var(--border);}
+  .side.steps .stepbody{padding:16px 15px 28px; overflow-y:auto;}
 
   /* 步骤导航 */
   .stepnav{display:flex; flex-direction:column; gap:6px; margin-bottom:16px;}
@@ -56,6 +79,7 @@
     font-family:var(--serif); font-size:13.5px; padding:8px 10px;
     border-radius:9px; border:1px solid var(--border); background:#fff;
     color:var(--ink-soft); transition:.16s;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
   }
   .step i{
     font-style:normal; flex:none; width:38px; height:20px; border-radius:10px;
@@ -126,6 +150,8 @@
   #helpBody > h4:first-child{margin-top:4px;}
 
   /* 右栏信息 */
+  .info-sec + .info-sec{margin-top:18px;}
+  .info-sec[hidden]{display:none;}
   .kv{display:flex; justify-content:space-between; gap:8px; font-size:12.5px; padding:5px 0; border-bottom:1px dashed var(--border);}
   .kv span:first-child{color:var(--ink-soft); flex:none;}
   .kv span:last-child{text-align:right;}
@@ -156,6 +182,111 @@
     border-bottom:1px solid var(--primary); padding-bottom:1px;}
   .rk-link:hover{color:var(--gold); border-color:var(--gold);}
   .rk-muted{font-size:11.5px; color:var(--muted); margin-top:8px; line-height:1.6;}
+  /* 多角度速览：六维分组（维度名 + 总述 + 见砂/见水） */
+  .rk-dim2{display:flex; gap:8px; font-size:12.5px; line-height:1.65; color:var(--ink); margin-top:7px;}
+  .rk-dim2 b{flex:none; color:var(--gold); font-weight:600;}
+  /* 深挖 / 飘转跳转 */
+  .rk-jumps{display:flex; flex-wrap:wrap; gap:7px; margin:8px 0 2px;}
+  .rk-jump{
+    flex:1 1 auto; white-space:nowrap; font-family:var(--serif); font-size:12.5px; cursor:pointer; padding:7px 11px;
+    border:1px solid var(--border); border-radius:8px; background:#fff; color:var(--ink-soft);
+    transition:.16s;
+  }
+  .rk-jump:hover{border-color:var(--gold); color:var(--gold);}
+  .rk-jump.on{background:var(--gold); border-color:var(--gold); color:#fff; font-weight:600;}
+  .rk-jumpinfo{margin-top:9px; padding:9px 10px; background:#faf6ee; border:1px solid #e2d5bc; border-radius:9px;}
+  .rk-jt{display:flex; align-items:center; flex-wrap:wrap; gap:7px; font-size:13px; font-weight:600; color:var(--gold); margin-bottom:5px;}
+  .rk-jm{font-size:10.5px; font-weight:400; color:var(--muted); border:1px solid var(--border); border-radius:999px; padding:1px 7px;}
+  .rk-jnote{font-size:11.5px; color:var(--ink-soft); line-height:1.7; margin-top:7px; padding-top:7px; border-top:1px dashed #e2d5bc;}
+  .rk-jumpinfo .rk-link{margin-top:8px;}
+  /* 对宫双向对照：本位与对宫左右并排 */
+  .rk-duo-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:2px;}
+  .rk-duo-col{min-width:0; padding:8px 9px; background:#fff; border:1px solid var(--border); border-radius:8px;}
+  .rk-duo-n{font-size:12.5px; font-weight:600; color:var(--ink); display:flex; align-items:baseline; flex-wrap:wrap; gap:6px;}
+  .rk-duo-n span{font-size:10.5px; font-weight:400; color:var(--muted);}
+  .rk-duo-col .rk-brief{margin-top:5px;}
+  .rk-duo-col .rk-dim{margin-top:5px;}
+  /* 组局说明里的成员芯片 */
+  .rk-chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:7px;}
+  .rk-chip{
+    font-family:var(--serif); font-size:12px; cursor:pointer; padding:5px 10px;
+    border:1px solid var(--border); border-radius:999px; background:#fff; color:var(--ink-soft);
+    display:inline-flex; align-items:baseline; gap:5px; transition:.16s;
+  }
+  .rk-chip span{font-size:10px; color:var(--muted);}
+  .rk-chip:hover{border-color:var(--gold); color:var(--gold);}
+  .rk-chip.on{background:var(--gold); border-color:var(--gold); color:#fff;}
+  .rk-chip.on span{color:rgba(255,255,255,.85);}
+  /* 经文联直读：折叠面板，见砂/见水两组，联句竖排 */
+  .rk-jwdet{margin-top:10px; border:1px solid var(--border); border-radius:9px; background:#fff; overflow:hidden;}
+  .rk-jwdet summary{
+    list-style:none; cursor:pointer; user-select:none; -webkit-user-select:none;
+    display:flex; align-items:center; gap:8px; padding:8px 11px;
+    font-size:12.5px; font-weight:600; color:var(--ink); background:#faf6ee;
+  }
+  .rk-jwdet summary::-webkit-details-marker{display:none;}
+  .rk-jwdet summary::after{content:'▾'; margin-left:auto; color:var(--muted); font-size:11px; transition:.18s;}
+  .rk-jwdet[open] summary::after{transform:rotate(180deg);}
+  .rk-jwdet summary:hover{color:var(--gold);}
+  .rk-jwg{padding:8px 11px 4px;}
+  .rk-jwg + .rk-jwg{border-top:1px dashed var(--border);}
+  .rk-jwh{display:flex; align-items:center; justify-content:space-between; margin-bottom:5px;}
+  .rk-jwh > span{font-size:12px; font-weight:600; color:var(--gold);}
+  .rk-jwh > span.rk-s::before{content:'▲'; font-size:9px; margin-right:5px; color:var(--gold);}
+  .rk-jwh > span.rk-w::before{content:'▽'; font-size:9px; margin-right:5px; color:var(--primary);}
+  .rk-jwa{font-size:11px; color:var(--primary); text-decoration:none; white-space:nowrap;}
+  .rk-jwa:hover{color:var(--gold);}
+  .rk-jwv{display:flex; flex-direction:column; gap:1px;}
+  .rk-jwv p{
+    display:flex; align-items:baseline; gap:8px; margin:0;
+    font-family:var(--serif); font-size:12.5px; line-height:1.9; color:var(--ink);
+  }
+  .rk-jwv p i{
+    flex:none; font-style:normal; font-size:10px; color:var(--muted);
+    width:14px; text-align:right; font-variant-numeric:tabular-nums;
+  }
+  /* 化解与技法面板 */
+  .rk-hxlinks{display:flex; flex-wrap:wrap; gap:10px; padding:8px 11px 0;}
+  .rk-hxg{padding:8px 11px 4px;}
+  .rk-hxg + .rk-hxg{border-top:1px dashed var(--border);}
+  .rk-hxg .rk-jwv p span{line-height:1.6;}
+  /* 身体辨证速查：部位找山 */
+  #bodyIdxWrap{margin-top:12px;}
+  #bodyIdxSearch{
+    width:100%; box-sizing:border-box; margin-top:8px; padding:8px 11px;
+    font-family:var(--serif); font-size:13px; color:var(--ink);
+    border:1px solid var(--border); border-radius:8px; background:#fff;
+  }
+  #bodyIdxSearch:focus{outline:none; border-color:var(--gold);}
+  .rk-bodyidx{max-height:250px; overflow-y:auto; margin-top:8px; border:1px solid var(--border); border-radius:9px; background:#fff;}
+  .bi-row{display:flex; align-items:baseline; gap:8px; padding:6px 10px;}
+  .bi-row + .bi-row{border-top:1px dashed var(--border);}
+  .bi-term{flex:none; min-width:56px; font-family:var(--serif); font-size:13px; font-weight:600; color:var(--ink);}
+  .bi-chips{display:flex; flex-wrap:wrap; gap:5px;}
+  .bi-chips .sq-btn{padding:4px 9px; font-size:12px;}
+  .bi-empty{padding:14px 12px; font-size:12px; color:var(--muted); line-height:1.7;}
+  /* 砂水手绘列表 */
+  #swList{margin-top:8px;}
+  .sw-row{
+    display:flex; align-items:center; gap:8px; padding:7px 10px; margin-bottom:6px;
+    border:1px solid var(--border); border-radius:8px; background:#fff; cursor:pointer;
+  }
+  .sw-row.on{border-color:var(--gold); background:#faf6ee;}
+  .sw-dot{flex:none; width:12px; height:12px; border-radius:3px;}
+  .sw-row b{font-family:var(--serif); font-size:12.5px; color:var(--ink); font-weight:600;}
+  .sw-row .rk-chip{margin-left:auto;}
+  .sw-row .pi-del{margin-left:auto;}
+  .sw-row .rk-chip ~ .pi-del{margin-left:0;}
+  .sw-miss{font-size:11px; color:var(--muted); margin-left:auto;}
+  /* 缺山检测 */
+  .miss-note{font-size:11px; color:var(--muted); margin:8px 0 6px;}
+  .miss-row{display:flex; align-items:center; gap:8px; padding:3px 0; font-size:12px;}
+  .miss-row .miss-n{flex:none; width:44px; font-family:var(--serif); color:var(--ink);}
+  .miss-row .miss-bar{flex:1; height:8px; background:var(--bg, #f0ede4); border-radius:4px; overflow:hidden;}
+  .miss-row .miss-bar i{display:block; height:100%; background:var(--primary); border-radius:4px;}
+  .miss-row.miss .miss-bar i{background:var(--gold);}
+  .miss-row.miss .miss-n, .miss-row.miss .miss-pct{color:#a3543a; font-weight:600;}
+  .miss-row .miss-pct{flex:none; width:64px; text-align:right; font-variant-numeric:tabular-nums; color:var(--ink-soft);}
   .field-row .tx{flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
 
   /* 样式控件 */
@@ -310,10 +441,21 @@
     box-shadow:var(--shadow-sm); background:#ffffff; overflow:hidden;
   }
   .stage canvas{position:absolute; top:0; left:0; display:block;}
+  /* 空画布提示：没有户型图、也没有任何自建图层时显示，上传图后自动隐去 */
+  .canvas-empty{
+    position:absolute; inset:0; z-index:5; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; gap:6px; text-align:center;
+    color:var(--muted); pointer-events:none; user-select:none; -webkit-user-select:none;
+  }
+  .canvas-empty[hidden]{display:none;}
+  .canvas-empty .ce-mark{font-size:52px; line-height:1; color:var(--border); font-family:var(--serif);}
+  .canvas-empty b{font-size:16px; color:var(--ink-soft); font-weight:600; letter-spacing:.14em;}
+  .canvas-empty .ce-sub{font-size:11.5px; letter-spacing:.04em;}
   /* 只有 #cvImg 与「当前步骤开放的编辑层」接收指针；装饰/叠加层一律穿透，
      否则它们会盖在 cvImg 上把真实点击吃掉（监听统一绑在 #stage 上冒泡处理）。 */
   #cvRuler, #cvGrid, #cvHege{pointer-events:none;}
   #cvOverlay{pointer-events:none;}
+  #cvCrop{pointer-events:none;}
 
   /* ===== 方位罗盘：辅助量具，浮在画布之上 =====
      可添加／移除、可拖动、可缩放、可调透明度与线色；
@@ -343,8 +485,129 @@
     body{overflow:auto; -webkit-overflow-scrolling:touch;}
     .work{flex-direction:column;}
     .side{width:100% !important; border-right:0; border-left:0; border-bottom:1px solid var(--border); max-height:none;}
+    .side.steps{display:block; width:100% !important; padding:16px 15px 26px; overflow:visible;}
+    .side.steps .stepnav{overflow:visible; padding:0 0 16px; border-right:0; margin-bottom:14px;}
+    .side.steps .stepbody{padding:0; overflow:visible;}
     .side.info{border-top:1px solid var(--border);}
     .canvas-outer{flex:none; min-height:60vh;}
     .canvas-wrap{overflow:auto;}
     .zoombar{position:static; margin:8px 0 0 12px;}
   }
+
+  /* ================= 触屏：画布区禁掉浏览器手势，手势交给工具 ================= */
+  #stage, #stage canvas{ touch-action:none; }
+
+  /* ================= 立向输入 ================= */
+  .sit-sel{
+    flex:none; width:118px; padding:5px 7px; font-size:12.5px;
+    border:1px solid var(--border); border-radius:8px; background:var(--surface);
+    color:var(--ink); font-family:inherit;
+  }
+  .style-row input[type="range"]#sitOff{ flex:1; min-width:70px; }
+
+  /* ================= 步骤完成度指示 ================= */
+  .step{ position:relative; }
+  .step.done::after{
+    content:''; position:absolute; right:9px; top:50%; width:7px; height:7px;
+    margin-top:-3.5px; border-radius:50%;
+    background:#2c6a7c; box-shadow:0 0 0 2.5px rgba(44,106,124,.14);
+  }
+  .step.done.on::after{ background:#a67c3d; box-shadow:0 0 0 2.5px rgba(166,124,61,.18); }
+
+  /* ================= 首次使用引导 ================= */
+  #guideOv{
+    position:fixed; inset:0; z-index:70; display:flex;
+    align-items:flex-end; justify-content:center;
+    background:rgba(18,24,27,.16); cursor:pointer;
+  }
+  #guideOv[hidden]{ display:none; }
+  .g-card{
+    margin:0 16px 110px; max-width:540px; background:var(--surface);
+    border:1px solid var(--border); border-radius:14px; padding:20px 26px;
+    box-shadow:0 14px 44px rgba(18,24,27,.22);
+  }
+  .g-card b{ font-size:15.5px; color:var(--ink); }
+  .g-card p{ margin:9px 0 10px; font-size:13px; line-height:1.9; color:var(--ink-soft); }
+  .g-go{ font-size:12.5px; color:#a67c3d; }
+
+  /* ================= 恢复上次工作横幅 ================= */
+  #saveBanner{
+    position:fixed; top:62px; left:50%; transform:translateX(-50%);
+    z-index:65; display:flex; align-items:center; gap:10px;
+    background:var(--surface); border:1px solid var(--border); border-radius:12px;
+    padding:9px 14px; font-size:13px; color:var(--ink-soft);
+    box-shadow:0 10px 30px rgba(18,24,27,.16);
+  }
+  #saveBanner[hidden]{ display:none; }
+  #saveBanner .btn{ padding:5px 13px; font-size:12.5px; }
+
+  /* ================= 命卦配宅 ================= */
+  .mz-row{ display:flex; gap:8px; align-items:center; }
+  .mz-row input[type="number"]{
+    flex:1; min-width:0; padding:6px 9px; font-size:13px;
+    border:1px solid var(--border); border-radius:8px; background:var(--surface); color:var(--ink);
+  }
+  .mz-row select{
+    flex:none; padding:6px 8px; font-size:13px; border:1px solid var(--border);
+    border-radius:8px; background:var(--surface); color:var(--ink); font-family:inherit;
+  }
+  .mz-row .btn{ flex:none; }
+
+  /* ================= 触屏：画布区禁掉浏览器手势，手势交给工具 ================= */
+  #stage, #stage canvas{ touch-action:none; }
+
+  /* ================= 立向输入 ================= */
+  .sit-sel{
+    flex:none; width:118px; padding:5px 7px; font-size:12.5px;
+    border:1px solid var(--border); border-radius:8px; background:var(--surface);
+    color:var(--ink); font-family:inherit;
+  }
+  .style-row input[type="range"]#sitOff{ flex:1; min-width:70px; }
+
+  /* ================= 步骤完成度指示 ================= */
+  .step{ position:relative; }
+  .step.done::after{
+    content:''; position:absolute; right:9px; top:50%; width:7px; height:7px;
+    margin-top:-3.5px; border-radius:50%;
+    background:#2c6a7c; box-shadow:0 0 0 2.5px rgba(44,106,124,.14);
+  }
+  .step.done.on::after{ background:#a67c3d; box-shadow:0 0 0 2.5px rgba(166,124,61,.18); }
+
+  /* ================= 首次使用引导 ================= */
+  #guideOv{
+    position:fixed; inset:0; z-index:70; display:flex;
+    align-items:flex-end; justify-content:center;
+    background:rgba(18,24,27,.16); cursor:pointer;
+  }
+  #guideOv[hidden]{ display:none; }
+  .g-card{
+    margin:0 16px 110px; max-width:540px; background:var(--surface);
+    border:1px solid var(--border); border-radius:14px; padding:20px 26px;
+    box-shadow:0 14px 44px rgba(18,24,27,.22);
+  }
+  .g-card b{ font-size:15.5px; color:var(--ink); }
+  .g-card p{ margin:9px 0 10px; font-size:13px; line-height:1.9; color:var(--ink-soft); }
+  .g-go{ font-size:12.5px; color:#a67c3d; }
+
+  /* ================= 恢复上次工作横幅 ================= */
+  #saveBanner{
+    position:fixed; top:62px; left:50%; transform:translateX(-50%);
+    z-index:65; display:flex; align-items:center; gap:10px;
+    background:var(--surface); border:1px solid var(--border); border-radius:12px;
+    padding:9px 14px; font-size:13px; color:var(--ink-soft);
+    box-shadow:0 10px 30px rgba(18,24,27,.16);
+  }
+  #saveBanner[hidden]{ display:none; }
+  #saveBanner .btn{ padding:5px 13px; font-size:12.5px; }
+
+  /* ================= 命卦配宅 ================= */
+  .mz-row{ display:flex; gap:8px; align-items:center; }
+  .mz-row input[type="number"]{
+    flex:1; min-width:0; padding:6px 9px; font-size:13px;
+    border:1px solid var(--border); border-radius:8px; background:var(--surface); color:var(--ink);
+  }
+  .mz-row select{
+    flex:none; padding:6px 8px; font-size:13px; border:1px solid var(--border);
+    border-radius:8px; background:var(--surface); color:var(--ink); font-family:inherit;
+  }
+  .mz-row .btn{ flex:none; }

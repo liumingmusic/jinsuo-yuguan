@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 900" width="1500" height="900">
+<defs>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="currentColor"/></marker>
+<marker id="dot" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6"><circle cx="4" cy="4" r="3" fill="currentColor"/></marker>
+</defs>
+<rect width="1500" height="900" fill="#f7f2e4"/>
+<rect width="1500" height="900" fill="#efe6d0" opacity="0.35"/>
+<rect width="1500" height="900" filter="url(#grain)" opacity="0.55"/>
+<rect x="34" y="34" width="1432" height="832" fill="none" stroke="#c3b79b" stroke-width="1.6"/>
+<rect x="46" y="46" width="1408" height="808" fill="none" stroke="#c3b79b" stroke-width="0.8" opacity="0.75"/>
+<line x1="34" y1="34" x2="60" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="34" x2="34" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1466" y1="34" x2="1440" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1466" y1="34" x2="1466" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="866" x2="60" y2="866" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="866" x2="34" y2="840" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1466" y1="866" x2="1440" y2="866" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1466" y1="866" x2="1466" y2="840" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<text x="1438" y="848" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="16" fill="#8d8471" text-anchor="end" font-weight="400" letter-spacing="1" opacity="1">方位：上南下北（乙在左偏上 · 辛在右）</text>
+<rect x="150" y="180" width="640" height="480" rx="0" fill="#fbf7ea" stroke="#c3b79b" stroke-width="2.6" opacity="1"/>
+<path d="M245.0,480.0 Q282.4,408.5 309.6,350.0 Q330.0,399.4 357.2,365.6 Q387.8,425.4 415.0,480.0 Z" fill="#f4e7e0" stroke="#9c4b33" stroke-width="2.4" opacity="1"/>
+<text x="330" y="420" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#9c4b33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">乙山 · 秀砂</text>
+<rect x="216" y="540" width="68" height="46" rx="0" fill="#fbf7ea" stroke="#9c4b33" stroke-width="1.8" opacity="1"/>
+<text x="250" y="570" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="14" fill="#8d8471" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">笔架</text>
+<rect x="346" y="540" width="68" height="46" rx="0" fill="#fbf7ea" stroke="#9c4b33" stroke-width="1.8" opacity="1"/>
+<text x="380" y="570" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="14" fill="#8d8471" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">文笔峰</text>
+<rect x="476" y="540" width="68" height="46" rx="0" fill="#fbf7ea" stroke="#9c4b33" stroke-width="1.8" opacity="1"/>
+<text x="510" y="570" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="14" fill="#8d8471" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">书橱</text>
+<ellipse cx="620" cy="320" rx="90" ry="44" fill="#e6eef0" stroke="#2f6076" stroke-width="2.6"/>
+<path d="M545,312.0 Q582.5,310.7 620.0,312.0 T695.0,312.0" fill="none" stroke="#2f6076" stroke-width="2" opacity="1" stroke-linecap="round"/><path d="M545,320.0 Q582.5,318.7 620.0,320.0 T695.0,320.0" fill="none" stroke="#2f6076" stroke-width="2" opacity="1" stroke-linecap="round"/>
+<ellipse cx="620" cy="320" rx="120" ry="58" fill="none" stroke="#2f6076" stroke-width="1.4" opacity="0.6"/>
+<ellipse cx="620" cy="320" rx="150" ry="72" fill="none" stroke="#2f6076" stroke-width="1.2" opacity="0.4"/>
+<text x="620" y="240" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#2f6076" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">辛（酉）· 活水</text>
+<rect x="880" y="150" width="420" height="100" rx="0" fill="#fbf7ea" stroke="#c3b79b" stroke-width="2" opacity="1"/>
+<text x="1090" y="188" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="18" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">书橱放乙山</text>
+<text x="1090" y="220" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="15" fill="#8d8471" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">书房</text>
+<rect x="950" y="174" width="44" height="34" rx="0" fill="none" stroke="#2b2a25" stroke-width="1.8" opacity="1"/>
+<rect x="880" y="280" width="420" height="100" rx="0" fill="#fbf7ea" stroke="#c3b79b" stroke-width="2" opacity="1"/>
+<text x="1090" y="318" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="18" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">文科理解差</text>
+<text x="1090" y="350" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="15" fill="#8d8471" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">写字</text>
+<line x1="980" y1="340" x2="1020" y2="304" stroke="#2b2a25" stroke-width="2.2" opacity="1" stroke-linecap="round"/>
+<rect x="880" y="410" width="420" height="100" rx="0" fill="#fbf7ea" stroke="#c3b79b" stroke-width="2" opacity="1"/>
+<text x="1090" y="448" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="18" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">乙砂＋申砂</text>
+<text x="1090" y="480" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="15" fill="#8d8471" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">画笔</text>
+<line x1="1010" y1="470" x2="1046" y2="436" stroke="#9c4b33" stroke-width="2.2" opacity="1" stroke-linecap="round"/>
+<rect x="880" y="540" width="420" height="100" rx="0" fill="#fbf7ea" stroke="#c3b79b" stroke-width="2" opacity="1"/>
+<text x="1090" y="578" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="18" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">乙庚两砂来相合</text>
+<text x="1090" y="610" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="15" fill="#8d8471" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">内训讲台</text>
+<rect x="1030" y="580" width="70" height="14" rx="0" fill="none" stroke="#2b2a25" stroke-width="1.8" opacity="1"/><line x1="1065" y1="594" x2="1065" y2="610" stroke="#2b2a25" stroke-width="2" opacity="1" stroke-linecap="round"/>
+<text x="750" y="860" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#a67c33" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">从乙山这一头看起，再沿对宫找到辛水——四个场景的差别在配的点，起手都在乙山</text></svg>

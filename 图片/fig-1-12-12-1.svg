@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 1000" width="1300" height="1000">
+<defs>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="currentColor"/></marker>
+<marker id="dot" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6"><circle cx="4" cy="4" r="3" fill="currentColor"/></marker>
+</defs>
+<rect width="1300" height="1000" fill="#f7f2e4"/>
+<rect width="1300" height="1000" fill="#efe6d0" opacity="0.35"/>
+<rect width="1300" height="1000" filter="url(#grain)" opacity="0.55"/>
+<rect x="34" y="34" width="1232" height="932" fill="none" stroke="#c3b79b" stroke-width="1.6"/>
+<rect x="46" y="46" width="1208" height="908" fill="none" stroke="#c3b79b" stroke-width="0.8" opacity="0.75"/>
+<line x1="34" y1="34" x2="60" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="34" x2="34" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="34" x2="1240" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="34" x2="1266" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="966" x2="60" y2="966" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="966" x2="34" y2="940" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="966" x2="1240" y2="966" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="966" x2="1266" y2="940" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<circle cx="650" cy="470" r="310" fill="none" stroke="#c3b79b" stroke-width="2" opacity="1" stroke-dasharray="9 8"/>
+<circle cx="650" cy="470" r="205" fill="none" stroke="#2b2a25" stroke-width="2" opacity="1"/>
+<line x1="569.3567118883514" y1="208.56903923053488" x2="569.3567118883514" y2="218.56903923053488" stroke="#2f6076" stroke-width="1.6" opacity="0.7" stroke-linecap="round"/>
+<line x1="772.8244000236929" y1="708.1291177779724" x2="772.8244000236929" y2="718.1291177779724" stroke="#2f6076" stroke-width="1.6" opacity="0.7" stroke-linecap="round"/>
+<line x1="663.5552383583561" y1="195.0908987361239" x2="663.5552383583561" y2="205.0908987361239" stroke="#2f6076" stroke-width="1.6" opacity="0.7" stroke-linecap="round"/>
+<line x1="401.78051156209114" y1="578.043676358402" x2="401.78051156209114" y2="588.043676358402" stroke="#2f6076" stroke-width="1.6" opacity="0.7" stroke-linecap="round"/>
+<line x1="859.4906643164011" y1="272.98446800794335" x2="859.4906643164011" y2="282.98446800794335" stroke="#2f6076" stroke-width="1.6" opacity="0.7" stroke-linecap="round"/>
+<line x1="506.04613061877853" y1="684.3516461983539" x2="506.04613061877853" y2="694.3516461983539" stroke="#2f6076" stroke-width="1.6" opacity="0.7" stroke-linecap="round"/>
+<line x1="494.3466446627868" y1="713.0014052250568" x2="494.3466446627868" y2="723.0014052250568" stroke="#2f6076" stroke-width="1.6" opacity="0.7" stroke-linecap="round"/>
+<line x1="877.3586976744841" y1="385.61700085632106" x2="877.3586976744841" y2="395.61700085632106" stroke="#2f6076" stroke-width="1.6" opacity="0.7" stroke-linecap="round"/>
+<line x1="683.2585451646687" y1="766.0230067822743" x2="683.2585451646687" y2="776.0230067822743" stroke="#2f6076" stroke-width="1.6" opacity="0.7" stroke-linecap="round"/>
+<line x1="877.9874893373143" y1="312.79308732343884" x2="877.9874893373143" y2="322.79308732343884" stroke="#2f6076" stroke-width="1.6" opacity="0.7" stroke-linecap="round"/>
+<line x1="448.658876835746" y1="602.2670912460761" x2="448.658876835746" y2="612.2670912460761" stroke="#2f6076" stroke-width="1.6" opacity="0.7" stroke-linecap="round"/>
+<line x1="693.2052689935742" y1="230.28945921609431" x2="693.2052689935742" y2="240.28945921609431" stroke="#2f6076" stroke-width="1.6" opacity="0.7" stroke-linecap="round"/>
+<line x1="413.2340671470645" y1="563.3840615551629" x2="413.2340671470645" y2="573.3840615551629" stroke="#2f6076" stroke-width="1.6" opacity="0.7" stroke-linecap="round"/>
+<line x1="599.6760077367412" y1="733.0658756840879" x2="599.6760077367412" y2="743.0658756840879" stroke="#2f6076" stroke-width="1.6" opacity="0.7" stroke-linecap="round"/>
+<line x1="543.945108335195" y1="199.50208552373175" x2="543.945108335195" y2="209.50208552373175" stroke="#2f6076" stroke-width="1.6" opacity="0.7" stroke-linecap="round"/>
+<line x1="683.3742984407783" y1="193.59004741491964" x2="683.3742984407783" y2="203.59004741491964" stroke="#2f6076" stroke-width="1.6" opacity="0.7" stroke-linecap="round"/>
+<line x1="649.6012693007497" y1="190.25331224738613" x2="649.6012693007497" y2="200.25331224738613" stroke="#2f6076" stroke-width="1.6" opacity="0.7" stroke-linecap="round"/>
+<line x1="582.0018776788065" y1="222.48051505667308" x2="582.0018776788065" y2="232.48051505667308" stroke="#2f6076" stroke-width="1.6" opacity="0.7" stroke-linecap="round"/>
+<line x1="654.4139916665155" y1="769.708996528661" x2="654.4139916665155" y2="779.708996528661" stroke="#2f6076" stroke-width="1.6" opacity="0.7" stroke-linecap="round"/>
+<line x1="888.2909045183862" y1="621.6770977437811" x2="888.2909045183862" y2="631.6770977437811" stroke="#2f6076" stroke-width="1.6" opacity="0.7" stroke-linecap="round"/>
+<line x1="417.2681798742384" y1="368.80629959252013" x2="417.2681798742384" y2="378.80629959252013" stroke="#2f6076" stroke-width="1.6" opacity="0.7" stroke-linecap="round"/>
+<line x1="413.0969537554628" y1="410.69455091654623" x2="413.0969537554628" y2="420.69455091654623" stroke="#2f6076" stroke-width="1.6" opacity="0.7" stroke-linecap="round"/>
+<line x1="912.6425753777382" y1="496.97302345316797" x2="912.6425753777382" y2="506.97302345316797" stroke="#2f6076" stroke-width="1.6" opacity="0.7" stroke-linecap="round"/>
+<line x1="866.1972732712604" y1="620.0937790179637" x2="866.1972732712604" y2="630.0937790179637" stroke="#2f6076" stroke-width="1.6" opacity="0.7" stroke-linecap="round"/>
+<line x1="725.7880025292841" y1="750.790423644942" x2="725.7880025292841" y2="760.790423644942" stroke="#2f6076" stroke-width="1.6" opacity="0.7" stroke-linecap="round"/>
+<line x1="649.1351723725667" y1="722.5815643231604" x2="649.1351723725667" y2="732.5815643231604" stroke="#2f6076" stroke-width="1.6" opacity="0.7" stroke-linecap="round"/>
+<path d="M530,732.0 Q590.0,729.4 650.0,732.0 T770.0,732.0" fill="none" stroke="#2f6076" stroke-width="2" opacity="1" stroke-linecap="round"/><path d="M530,748.0 Q590.0,745.4 650.0,748.0 T770.0,748.0" fill="none" stroke="#2f6076" stroke-width="2" opacity="1" stroke-linecap="round"/>
+<text x="650" y="108" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="23" fill="#2b2a25" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">又湿又潮又热的天气</text>
+<text x="650" y="142" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="18" fill="#8d8471" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">水汽</text>
+<polygon points="590,380 650,340 710,380 710,430 590,430,590,380" fill="#fbf7ea" stroke="#2b2a25" stroke-width="2" opacity="1"/>
+<path d="M650.0,528.0 A58,58 0 1 1 700.2,499.0" fill="none" stroke="#2b2a25" stroke-width="1.8" opacity="0.75" stroke-dasharray="6 5"/>
+<path d="M611.9,448.0 A44,44 0 1 1 611.9,492.0" fill="none" stroke="#2b2a25" stroke-width="1.8" opacity="0.75" stroke-dasharray="6 5"/>
+<path d="M676.0,455.0 A30,30 0 1 1 650.0,440.0" fill="none" stroke="#2b2a25" stroke-width="1.8" opacity="0.75" stroke-dasharray="6 5"/>
+<text x="905" y="420" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="21" fill="#2b2a25" text-anchor="start" font-weight="500" letter-spacing="1" opacity="1">周围的磁场</text>
+<text x="905" y="452" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#8d8471" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">动气的运行</text>
+<circle cx="650" cy="518.8" r="14.9" fill="none" stroke="#2b2a25" stroke-width="2.5"/><line x1="650" y1="533.75" x2="650" y2="576.3" stroke="#2b2a25" stroke-width="2.875" opacity="1" stroke-linecap="round"/><line x1="650" y1="544.1" x2="624.7" y2="580.9" stroke="#2b2a25" stroke-width="2.53" opacity="1" stroke-linecap="round"/><line x1="650" y1="544.1" x2="675.3" y2="580.9" stroke="#2b2a25" stroke-width="2.53" opacity="1" stroke-linecap="round"/><line x1="650" y1="576.3" x2="629.3" y2="620" stroke="#2b2a25" stroke-width="2.875" opacity="1" stroke-linecap="round"/><line x1="650" y1="576.3" x2="670.7" y2="620" stroke="#2b2a25" stroke-width="2.875" opacity="1" stroke-linecap="round"/>
+<path d="M616,478.0 Q633.0,476.4 650.0,478.0 T684.0,478.0" fill="none" stroke="#2f6076" stroke-width="2" opacity="1" stroke-linecap="round"/><path d="M616,488.0 Q633.0,486.4 650.0,488.0 T684.0,488.0" fill="none" stroke="#2f6076" stroke-width="2" opacity="1" stroke-linecap="round"/>
+<text x="650" y="780" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="22" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">大便不成形</text>
+<text x="650" y="816" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="22" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">身上没力气</text>
+<line x1="340" y1="250" x2="590" y2="470" stroke="#2f6076" stroke-width="2.8" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#2f6076"/>
+<line x1="960" y1="250" x2="710" y2="470" stroke="#2f6076" stroke-width="2.8" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#2f6076"/>
+<line x1="650" y1="190" x2="650" y2="430" stroke="#2f6076" stroke-width="2.8" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#2f6076"/>
+<text x="650" y="950" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#a67c33" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">从外往里跟箭头：天气 → 磁场 → 人；风水动手的，是中间那一层</text></svg>

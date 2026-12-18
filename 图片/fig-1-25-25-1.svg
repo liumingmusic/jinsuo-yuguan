@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 900" width="1500" height="900">
+<defs>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="currentColor"/></marker>
+<marker id="dot" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6"><circle cx="4" cy="4" r="3" fill="currentColor"/></marker>
+</defs>
+<rect width="1500" height="900" fill="#f7f2e4"/>
+<rect width="1500" height="900" fill="#efe6d0" opacity="0.35"/>
+<rect width="1500" height="900" filter="url(#grain)" opacity="0.55"/>
+<rect x="34" y="34" width="1432" height="832" fill="none" stroke="#c3b79b" stroke-width="1.6"/>
+<rect x="46" y="46" width="1408" height="808" fill="none" stroke="#c3b79b" stroke-width="0.8" opacity="0.75"/>
+<line x1="34" y1="34" x2="60" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="34" x2="34" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1466" y1="34" x2="1440" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1466" y1="34" x2="1466" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="866" x2="60" y2="866" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="866" x2="34" y2="840" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1466" y1="866" x2="1440" y2="866" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1466" y1="866" x2="1466" y2="840" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<rect x="170" y="260" width="400" height="400" rx="0" fill="#fbf7ea" stroke="#c3b79b" stroke-width="2.6" opacity="1"/>
+<text x="370" y="210" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="22" fill="#2b2a25" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">天地自然</text>
+<text x="370" y="320" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="40" fill="#2b2a25" text-anchor="middle" font-weight="500" letter-spacing="2" opacity="1">乾</text>
+<text x="370" y="600" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="40" fill="#2b2a25" text-anchor="middle" font-weight="500" letter-spacing="2" opacity="1">坤</text>
+<text x="370" y="700" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#2f6076" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">先天为体 · 天地自然为核心</text>
+<rect x="930" y="260" width="400" height="400" rx="0" fill="#fbf7ea" stroke="#c3b79b" stroke-width="2.6" opacity="1"/>
+<text x="1130" y="210" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="22" fill="#2b2a25" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">人与社会</text>
+<text x="1130" y="320" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="40" fill="#2b2a25" text-anchor="middle" font-weight="500" letter-spacing="2" opacity="1">坤</text>
+<text x="1130" y="600" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="40" fill="#2b2a25" text-anchor="middle" font-weight="500" letter-spacing="2" opacity="1">乾</text>
+<text x="1130" y="700" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#9c4b33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">后天为用 · 人与社会为核心</text>
+<line x1="600" y1="430" x2="900" y2="430" stroke="#2b2a25" stroke-width="3" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#2b2a25"/>
+<line x1="900" y1="480" x2="600" y2="480" stroke="#2b2a25" stroke-width="3" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#2b2a25"/>
+<text x="750" y="405" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="26" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">体</text>
+<text x="750" y="530" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="26" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">用</text>
+<text x="750" y="790" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="18" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">生产力发展、王朝模型出现，</text><text x="750" y="818" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="18" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">单靠天地已不够准</text>
+<text x="750" y="860" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#a67c33" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">先看两盘乾坤对调的位置——后天八卦是把人事加进来之后的卦，艮卦的故事就藏在这个改动里</text></svg>

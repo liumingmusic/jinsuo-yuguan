@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 1000" width="1300" height="1000">
+<defs>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="currentColor"/></marker>
+<marker id="dot" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6"><circle cx="4" cy="4" r="3" fill="currentColor"/></marker>
+</defs>
+<rect width="1300" height="1000" fill="#f7f2e4"/>
+<rect width="1300" height="1000" fill="#efe6d0" opacity="0.35"/>
+<rect width="1300" height="1000" filter="url(#grain)" opacity="0.55"/>
+<rect x="34" y="34" width="1232" height="932" fill="none" stroke="#c3b79b" stroke-width="1.6"/>
+<rect x="46" y="46" width="1208" height="908" fill="none" stroke="#c3b79b" stroke-width="0.8" opacity="0.75"/>
+<line x1="34" y1="34" x2="60" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="34" x2="34" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="34" x2="1240" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="34" x2="1266" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="966" x2="60" y2="966" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="966" x2="34" y2="940" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="966" x2="1240" y2="966" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="966" x2="1266" y2="940" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<text x="1238" y="948" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="16" fill="#8d8471" text-anchor="end" font-weight="400" letter-spacing="1" opacity="1">方位：上南下北（西北在右下 · 东南在左上 · 南在上）</text>
+<rect x="330" y="220" width="620" height="580" rx="0" fill="#fbf7ea" stroke="#c3b79b" stroke-width="2.6" opacity="1"/>
+<path d="M765.0,730.0 Q793.6,686.0 814.4,650.0 Q830.0,680.4 850.8,659.6 Q874.2,696.4 895.0,730.0 Z" fill="#f4e7e0" stroke="#9c4b33" stroke-width="2.4" opacity="1"/>
+<text x="830" y="770" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="18" fill="#9c4b33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">本体</text>
+<ellipse cx="450" cy="330" rx="80" ry="40" fill="#e6eef0" stroke="#2f6076" stroke-width="2.6"/>
+<path d="M385,322.0 Q417.5,320.4 450.0,322.0 T515.0,322.0" fill="none" stroke="#2f6076" stroke-width="2" opacity="1" stroke-linecap="round"/><path d="M385,332.0 Q417.5,330.4 450.0,332.0 T515.0,332.0" fill="none" stroke="#2f6076" stroke-width="2" opacity="1" stroke-linecap="round"/>
+<text x="450" y="280" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="18" fill="#2f6076" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">对宫</text>
+<polygon points="600,300 650,240 700,300,600,300" fill="#f4e7e0" stroke="#9c4b33" stroke-width="2.4" opacity="1"/>
+<text x="650" y="330" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="18" fill="#9c4b33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">先天位</text>
+<line x1="520" y1="360" x2="790" y2="680" stroke="#2f6076" stroke-width="2.8" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#2f6076"/>
+<line x1="650" y1="310" x2="810" y2="660" stroke="#9c4b33" stroke-width="2.8" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#9c4b33"/>
+<line x1="400" y1="640" x2="780" y2="710" stroke="#2f6076" stroke-width="2.8" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#2f6076"/>
+<circle cx="815" cy="690" r="22" fill="#f6efdc" stroke="#a67c33" stroke-width="3.2" opacity="1"/>
+<text x="1000" y="620" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">成局</text>
+<text x="1050" y="700" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#9c4b33" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">家主车祸头脚伤</text>
+<circle cx="640" cy="489.6" r="10.4" fill="none" stroke="#2b2a25" stroke-width="1.8"/><line x1="640" y1="500.0" x2="640" y2="529.6" stroke="#2b2a25" stroke-width="2.0" opacity="1" stroke-linecap="round"/><line x1="640" y1="507.2" x2="622.4" y2="532.8" stroke="#2b2a25" stroke-width="1.7600000000000002" opacity="1" stroke-linecap="round"/><line x1="640" y1="507.2" x2="657.6" y2="532.8" stroke="#2b2a25" stroke-width="1.7600000000000002" opacity="1" stroke-linecap="round"/><line x1="640" y1="529.6" x2="625.6" y2="560" stroke="#2b2a25" stroke-width="2.0" opacity="1" stroke-linecap="round"/><line x1="640" y1="529.6" x2="654.4" y2="560" stroke="#2b2a25" stroke-width="2.0" opacity="1" stroke-linecap="round"/>
+<text x="560" y="590" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#2b2a25" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">家主</text>
+<rect x="1050" y="350" width="90" height="110" rx="0" fill="#fbf7ea" stroke="#a67c33" stroke-width="2.4" opacity="1"/>
+<rect x="1078" y="330" width="34" height="20" rx="0" fill="none" stroke="#a67c33" stroke-width="2" opacity="1"/>
+<path d="M1095,330 C1105,300 1130,300 1135,320" fill="none" stroke="#a67c33" stroke-width="2.4" marker-end="url(#ar)" style="color:#a67c33"/>
+<text x="1095" y="500" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">加油</text>
+<text x="1095" y="530" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="16" fill="#8d8471" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">标号低的油</text>
+<text x="650" y="950" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#a67c33" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">三处箭头汇到西北砂堆；对宫水一坏，后劲没了还伤本宫——调乾山之前先看巽山</text></svg>

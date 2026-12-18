@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 900" width="1500" height="900">
+<defs>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="currentColor"/></marker>
+<marker id="dot" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6"><circle cx="4" cy="4" r="3" fill="currentColor"/></marker>
+</defs>
+<rect width="1500" height="900" fill="#f7f2e4"/>
+<rect width="1500" height="900" fill="#efe6d0" opacity="0.35"/>
+<rect width="1500" height="900" filter="url(#grain)" opacity="0.55"/>
+<rect x="34" y="34" width="1432" height="832" fill="none" stroke="#c3b79b" stroke-width="1.6"/>
+<rect x="46" y="46" width="1408" height="808" fill="none" stroke="#c3b79b" stroke-width="0.8" opacity="0.75"/>
+<line x1="34" y1="34" x2="60" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="34" x2="34" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1466" y1="34" x2="1440" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1466" y1="34" x2="1466" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="866" x2="60" y2="866" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="866" x2="34" y2="840" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1466" y1="866" x2="1440" y2="866" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1466" y1="866" x2="1466" y2="840" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="750" y1="120" x2="750" y2="790" stroke="#c3b79b" stroke-width="2" opacity="1" stroke-linecap="round"/>
+<circle cx="380" cy="420" r="110" fill="#e6eef0" stroke="#2f6076" stroke-width="2.8" opacity="1"/>
+<path d="M324.0,372.0 A40,26 0 0 1 310,360" fill="none" stroke="#2f6076" stroke-width="2.2"/>
+<path d="M380.0,348.0 A40,26 0 0 1 380,330" fill="none" stroke="#2f6076" stroke-width="2.2"/>
+<path d="M436.0,372.0 A40,26 0 0 1 450,360" fill="none" stroke="#2f6076" stroke-width="2.2"/>
+<text x="380" y="200" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="22" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">亥山见水 · 气足神足</text>
+<text x="380" y="590" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#2f6076" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">气凝血瘀寒凝成肿块</text>
+<rect x="240" y="640" width="110" height="52" rx="0" fill="#fbf7ea" stroke="#2f6076" stroke-width="2" opacity="1"/>
+<text x="295" y="673" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#2f6076" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">夜啼</text>
+<rect x="380" y="640" width="110" height="52" rx="0" fill="#fbf7ea" stroke="#2f6076" stroke-width="2" opacity="1"/>
+<text x="435" y="673" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#2f6076" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">内耗</text>
+<rect x="520" y="640" width="110" height="52" rx="0" fill="#fbf7ea" stroke="#2f6076" stroke-width="2" opacity="1"/>
+<text x="575" y="673" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#2f6076" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">城府深</text>
+<path d="M1000,380 Q1130,420 1260,380 L1260,440 Q1130,470 1000,440 Z" fill="#f4e7e0" stroke="#9c4b33" stroke-width="2.8"/>
+<path d="M1070,470 q6,30 0,60 q-6,-30 0,-60" fill="none" stroke="#9c4b33" stroke-width="2"/>
+<path d="M1130,470 q6,30 0,60 q-6,-30 0,-60" fill="none" stroke="#9c4b33" stroke-width="2"/>
+<path d="M1190,470 q6,30 0,60 q-6,-30 0,-60" fill="none" stroke="#9c4b33" stroke-width="2"/>
+<text x="1130" y="200" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="22" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">亥山见砂 · 气虚神弱</text>
+<text x="1130" y="570" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#9c4b33" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">肺气不宣、脏器下垂</text>
+<rect x="1000" y="640" width="100" height="52" rx="0" fill="#fbf7ea" stroke="#9c4b33" stroke-width="2" opacity="1"/>
+<text x="1050" y="673" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#9c4b33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">夜啼</text>
+<rect x="1130" y="640" width="100" height="52" rx="0" fill="#fbf7ea" stroke="#9c4b33" stroke-width="2" opacity="1"/>
+<text x="1180" y="673" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#9c4b33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">脱疝</text>
+<rect x="1260" y="640" width="100" height="52" rx="0" fill="#fbf7ea" stroke="#9c4b33" stroke-width="2" opacity="1"/>
+<text x="1310" y="673" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#9c4b33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">短浅</text>
+<text x="750" y="780" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#a67c33" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">两侧都写夜啼——同一个症状，根子完全相反，这是亥山最容易断错的一处</text></svg>

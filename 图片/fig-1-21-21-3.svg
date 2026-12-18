@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 900" width="1500" height="900">
+<defs>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="currentColor"/></marker>
+<marker id="dot" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6"><circle cx="4" cy="4" r="3" fill="currentColor"/></marker>
+</defs>
+<rect width="1500" height="900" fill="#f7f2e4"/>
+<rect width="1500" height="900" fill="#efe6d0" opacity="0.35"/>
+<rect width="1500" height="900" filter="url(#grain)" opacity="0.55"/>
+<rect x="34" y="34" width="1432" height="832" fill="none" stroke="#c3b79b" stroke-width="1.6"/>
+<rect x="46" y="46" width="1408" height="808" fill="none" stroke="#c3b79b" stroke-width="0.8" opacity="0.75"/>
+<line x1="34" y1="34" x2="60" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="34" x2="34" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1466" y1="34" x2="1440" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1466" y1="34" x2="1466" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="866" x2="60" y2="866" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="866" x2="34" y2="840" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1466" y1="866" x2="1440" y2="866" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1466" y1="866" x2="1466" y2="840" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<text x="1438" y="848" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="16" fill="#8d8471" text-anchor="end" font-weight="400" letter-spacing="1" opacity="1">构图按要点：坤在左上、兑在右下（上南下北：坤右上 · 兑右）</text>
+<rect x="130" y="140" width="300" height="240" rx="0" fill="#fbf7ea" stroke="#2b2a25" stroke-width="2.6" opacity="1"/>
+<text x="280" y="180" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#2b2a25" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">坤 · 忌水 · 通情达理</text>
+<circle cx="250" cy="275.2" r="11.0" fill="none" stroke="#2b2a25" stroke-width="1.9"/><line x1="250" y1="286.25" x2="250" y2="317.7" stroke="#2b2a25" stroke-width="2.125" opacity="1" stroke-linecap="round"/><line x1="250" y1="293.9" x2="231.3" y2="321.1" stroke="#2b2a25" stroke-width="1.87" opacity="1" stroke-linecap="round"/><line x1="250" y1="293.9" x2="268.7" y2="321.1" stroke="#2b2a25" stroke-width="1.87" opacity="1" stroke-linecap="round"/><line x1="250" y1="317.7" x2="234.7" y2="350" stroke="#2b2a25" stroke-width="2.125" opacity="1" stroke-linecap="round"/><line x1="250" y1="317.7" x2="265.3" y2="350" stroke="#2b2a25" stroke-width="2.125" opacity="1" stroke-linecap="round"/>
+<line x1="262" y1="300" x2="286" y2="322" stroke="#2b2a25" stroke-width="2" opacity="1" stroke-linecap="round"/>
+<text x="280" y="388" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="15" fill="#8d8471" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">抱膝低头</text>
+<rect x="900" y="380" width="380" height="280" rx="0" fill="#fbf7ea" stroke="#a67c33" stroke-width="2.6" opacity="1"/>
+<text x="1090" y="420" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">兑 · 喜水 · 口舌与手</text>
+<path d="M1000,520 C995,500 1020,492 1030,510 L1040,486 C1046,470 1066,476 1066,492 L1072,486 C1078,474 1094,478 1094,494 L1094,520 C1094,560 1060,580 1028,570 C1010,564 1002,544 1000,520" fill="#fbf7ea" stroke="#2b2a25" stroke-width="2.2"/>
+<circle cx="1046" cy="548" r="16" fill="#f6efdc" stroke="#a67c33" stroke-width="2.4" opacity="1"/>
+<line x1="1094" y1="520" x2="1094" y2="560" stroke="#9c4b33" stroke-width="2.4" opacity="1" stroke-linecap="round"/>
+<line x1="1092" y1="556" x2="1102" y2="570" stroke="#9c4b33" stroke-width="2.4" opacity="1" stroke-linecap="round"/>
+<text x="1090" y="630" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#9c4b33" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">男左女右手骨伤</text>
+<line x1="430" y1="300" x2="880" y2="440" stroke="#9c4b33" stroke-width="8" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#9c4b33"/>
+<path d="M600,330 Q620,360 640,330 Q660,300 680,330" fill="none" stroke="#9c4b33" stroke-width="2.4"/>
+<text x="640" y="390" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="18" fill="#9c4b33" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">把不幸福转移给你</text>
+<line x1="700" y1="300" x2="716" y2="280" stroke="#8d8471" stroke-width="1.8" opacity="1" stroke-linecap="round"/>
+<line x1="730" y1="322" x2="748" y2="300" stroke="#8d8471" stroke-width="1.8" opacity="1" stroke-linecap="round"/>
+<line x1="760" y1="350" x2="778" y2="330" stroke="#8d8471" stroke-width="1.8" opacity="1" stroke-linecap="round"/>
+<line x1="180" y1="480" x2="760" y2="660" stroke="#c3b79b" stroke-width="2" opacity="1" stroke-linecap="round" stroke-dasharray="9 8"/>
+<text x="240" y="500" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#2f6076" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">庚申兼水</text>
+<text x="700" y="640" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#9c4b33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">庚申兼砂</text>
+<text x="750" y="860" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="18" fill="#a67c33" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">箭头只朝一个方向——不好从坤流向兑，兑再往外倒；兼水伤经络与家，兼砂伤骨与手</text></svg>

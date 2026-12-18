@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 900" width="1500" height="900">
+<defs>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="currentColor"/></marker>
+<marker id="dot" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6"><circle cx="4" cy="4" r="3" fill="currentColor"/></marker>
+</defs>
+<rect width="1500" height="900" fill="#f7f2e4"/>
+<rect width="1500" height="900" fill="#efe6d0" opacity="0.35"/>
+<rect width="1500" height="900" filter="url(#grain)" opacity="0.55"/>
+<rect x="34" y="34" width="1432" height="832" fill="none" stroke="#c3b79b" stroke-width="1.6"/>
+<rect x="46" y="46" width="1408" height="808" fill="none" stroke="#c3b79b" stroke-width="0.8" opacity="0.75"/>
+<line x1="34" y1="34" x2="60" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="34" x2="34" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1466" y1="34" x2="1440" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1466" y1="34" x2="1466" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="866" x2="60" y2="866" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="866" x2="34" y2="840" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1466" y1="866" x2="1440" y2="866" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1466" y1="866" x2="1466" y2="840" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<polygon points="160,180 160,560 300,560 300,180,160,180" fill="#fbf7ea" stroke="#2b2a25" stroke-width="2.6" opacity="1"/>
+<polygon points="300,400 480,520 470,545 300,440,300,400" fill="#f4e7e0" stroke="#9c4b33" stroke-width="2.6" opacity="1"/>
+<polygon points="520,620 520,540 600,540 600,620,520,620" fill="#fbf7ea" stroke="#2b2a25" stroke-width="2.2" opacity="1"/>
+<line x1="480" y1="520" x2="520" y2="560" stroke="#9c4b33" stroke-width="1.6" opacity="1" stroke-linecap="round"/>
+<line x1="486" y1="528" x2="510" y2="548" stroke="#9c4b33" stroke-width="2" opacity="1" stroke-linecap="round" stroke-dasharray="7 6"/>
+<text x="230" y="160" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="18" fill="#9c4b33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">形若拖刀样 · 屠夫手快妙</text>
+<text x="230" y="640" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#9c4b33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">突发 · 防不胜防</text>
+<text x="400" y="620" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="15" fill="#a67c33" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">形煞越尖、灾越大</text>
+<path d="M940,220 C940,180 1180,180 1180,220 L1180,420 C1180,470 1140,520 1090,540 L1060,560 L1030,540 C980,520 940,470 940,420 Z" fill="#fbf7ea" stroke="#2b2a25" stroke-width="2.4"/>
+<circle cx="1000" cy="350" r="16" fill="#f4e7e0" stroke="#9c4b33" stroke-width="2.4" opacity="1"/>
+<circle cx="1120" cy="350" r="16" fill="#f4e7e0" stroke="#9c4b33" stroke-width="2.4" opacity="1"/>
+<circle cx="1070" cy="440" r="14" fill="#f4e7e0" stroke="#9c4b33" stroke-width="2.4" opacity="1"/>
+<line x1="1070" y1="470" x2="1070" y2="500" stroke="#9c4b33" stroke-width="2" opacity="1" stroke-linecap="round" stroke-dasharray="4 4"/>
+<line x1="1000" y1="380" x2="1000" y2="410" stroke="#9c4b33" stroke-width="2" opacity="1" stroke-linecap="round" stroke-dasharray="4 4"/>
+<text x="1060" y="640" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="18" fill="#9c4b33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">丑癸兼砂下身疾 · 男胆女肾结石藏</text>
+<text x="1060" y="680" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#a67c33" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">结石、结节、增生、堵塞</text>
+<text x="1060" y="160" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="18" fill="#9c4b33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">见砂 · 身体内部的堵塞</text>
+<text x="750" y="860" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#a67c33" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">左边外来的突发之难，右边身体内部的堵塞——一个来得快，一个堵得久，都是艮「止」的负面</text></svg>

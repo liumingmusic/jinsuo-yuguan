@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 1000" width="1300" height="1000">
+<defs>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="currentColor"/></marker>
+<marker id="dot" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6"><circle cx="4" cy="4" r="3" fill="currentColor"/></marker>
+</defs>
+<rect width="1300" height="1000" fill="#f7f2e4"/>
+<rect width="1300" height="1000" fill="#efe6d0" opacity="0.35"/>
+<rect width="1300" height="1000" filter="url(#grain)" opacity="0.55"/>
+<rect x="34" y="34" width="1232" height="932" fill="none" stroke="#c3b79b" stroke-width="1.6"/>
+<rect x="46" y="46" width="1208" height="908" fill="none" stroke="#c3b79b" stroke-width="0.8" opacity="0.75"/>
+<line x1="34" y1="34" x2="60" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="34" x2="34" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="34" x2="1240" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="34" x2="1266" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="966" x2="60" y2="966" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="966" x2="34" y2="940" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="966" x2="1240" y2="966" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="966" x2="1266" y2="940" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<text x="1238" y="948" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="16" fill="#8d8471" text-anchor="end" font-weight="400" letter-spacing="1" opacity="1">方位：上南下北 · 子在下</text>
+<circle cx="650" cy="480" r="290" fill="#fbf7ea" stroke="#c3b79b" stroke-width="2" opacity="1"/>
+<path d="M570.0,610.0 Q605.2,538.5 630.8,480.0 Q650.0,529.4 675.6,495.6 Q704.4,555.4 730.0,610.0 Z" fill="#f4e7e0" stroke="#9c4b33" stroke-width="2.6" opacity="1"/>
+<text x="650" y="730" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#9c4b33" text-anchor="middle" font-weight="500" letter-spacing="0" opacity="1">子山 · 子砂定发富，家有金钱库</text>
+<rect x="560" y="280" width="180" height="80" rx="0" fill="none" stroke="#c3b79b" stroke-width="1.6" opacity="1" stroke-dasharray="6 6"/>
+<text x="650" y="250" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="18" fill="#2f6076" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">对宫无水 · 桃花局</text>
+<polygon points="410,410 460,490 510,410,410,410" fill="#f4e7e0" stroke="#9c4b33" stroke-width="2" opacity="1"/>
+<text x="460" y="370" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="16" fill="#a67c33" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">火尖砂</text>
+<polygon points="790,410 840,490 890,410,790,410" fill="#f4e7e0" stroke="#9c4b33" stroke-width="2" opacity="1"/>
+<text x="840" y="370" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="16" fill="#a67c33" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">火尖砂</text>
+<rect x="150" y="700" width="160" height="180" rx="0" fill="#fbf7ea" stroke="#c3b79b" stroke-width="2" opacity="1"/>
+<circle cx="230" cy="750" r="40" fill="#e6eef0" stroke="#2f6076" stroke-width="2" opacity="1"/>
+<text x="230" y="812" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#2f6076" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">酉砂</text>
+<text x="230" y="844" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#9c4b33" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">子砂</text>
+<text x="230" y="900" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="16" fill="#a67c33" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">饮水机</text>
+<text x="1050" y="700" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#9c4b33" text-anchor="middle" font-weight="500" letter-spacing="0" opacity="1">大房伤亡，二房盲</text>
+<text x="650" y="945" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">子砂管存钱，不管挣钱</text></svg>

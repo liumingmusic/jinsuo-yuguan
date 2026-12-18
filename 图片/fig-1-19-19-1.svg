@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 700" width="1600" height="700">
+<defs>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="currentColor"/></marker>
+<marker id="dot" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6"><circle cx="4" cy="4" r="3" fill="currentColor"/></marker>
+</defs>
+<rect width="1600" height="700" fill="#f7f2e4"/>
+<rect width="1600" height="700" fill="#efe6d0" opacity="0.35"/>
+<rect width="1600" height="700" filter="url(#grain)" opacity="0.55"/>
+<rect x="34" y="34" width="1532" height="632" fill="none" stroke="#c3b79b" stroke-width="1.6"/>
+<rect x="46" y="46" width="1508" height="608" fill="none" stroke="#c3b79b" stroke-width="0.8" opacity="0.75"/>
+<line x1="34" y1="34" x2="60" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="34" x2="34" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1566" y1="34" x2="1540" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1566" y1="34" x2="1566" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="666" x2="60" y2="666" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="666" x2="34" y2="640" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1566" y1="666" x2="1540" y2="666" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1566" y1="666" x2="1566" y2="640" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="560" y1="200" x2="560" y2="520" stroke="#c3b79b" stroke-width="1.6" opacity="1" stroke-linecap="round" stroke-dasharray="8 7"/>
+<line x1="1020" y1="200" x2="1020" y2="520" stroke="#c3b79b" stroke-width="1.6" opacity="1" stroke-linecap="round" stroke-dasharray="8 7"/>
+<line x1="120" y1="360" x2="1420" y2="360" stroke="#c3b79b" stroke-width="2" opacity="1" stroke-linecap="round"/>
+<circle cx="1430" cy="360" r="26" fill="#f6efdc" stroke="#a67c33" stroke-width="3" opacity="1"/>
+<text x="1430" y="320" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">太极点</text>
+<rect x="1240" y="330" width="90" height="44" rx="0" fill="#fbf7ea" stroke="#2b2a25" stroke-width="2.4" opacity="1"/>
+<circle cx="1258" cy="382" r="13" fill="none" stroke="#2b2a25" stroke-width="2.2" opacity="1"/>
+<circle cx="1310" cy="382" r="13" fill="none" stroke="#2b2a25" stroke-width="2.2" opacity="1"/>
+<path d="M1430,340 C1380,290 1330,290 1280,330 M1280,330 C1100,300 900,310 700,330 M700,330 C520,350 340,350 200,330" fill="none" stroke="#2f6076" stroke-width="2.4" stroke-dasharray="9 7"/>
+<line x1="210" y1="330" x2="150" y2="330" stroke="#2f6076" stroke-width="2.6" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#2f6076"/>
+<rect x="180" y="250" width="80" height="60" rx="0" fill="#f4e7e0" stroke="#9c4b33" stroke-width="2.2" opacity="1"/>
+<path d="M220,250 C212,232 228,232 220,250" fill="#f6efdc" stroke="#a67c33" stroke-width="1.8"/>
+<text x="220" y="240" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="15" fill="#8d8471" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">灶火</text>
+<rect x="300" y="250" width="90" height="60" rx="0" fill="#e6eef0" stroke="#2f6076" stroke-width="2.2" opacity="1"/>
+<path d="M315,278.0 Q330.0,276.7 345.0,278.0 T375.0,278.0" fill="none" stroke="#2f6076" stroke-width="1.8" opacity="1" stroke-linecap="round"/><path d="M315,286.0 Q330.0,284.7 345.0,286.0 T375.0,286.0" fill="none" stroke="#2f6076" stroke-width="1.8" opacity="1" stroke-linecap="round"/>
+<text x="345" y="240" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="15" fill="#8d8471" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">水槽</text>
+<text x="345" y="180" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#2b2a25" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">前端三分之一</text>
+<text x="345" y="212" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#9c4b33" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">决定性质 · 布局</text>
+<rect x="700" y="240" width="130" height="90" rx="0" fill="none" stroke="#2b2a25" stroke-width="2.4" opacity="1"/>
+<text x="765" y="292" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#2b2a25" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">检查站</text>
+<rect x="880" y="320" width="100" height="40" rx="0" fill="#fbf7ea" stroke="#2b2a25" stroke-width="2.2" opacity="1"/>
+<circle cx="898" cy="368" r="11" fill="none" stroke="#2b2a25" stroke-width="2" opacity="1"/>
+<circle cx="960" cy="368" r="11" fill="none" stroke="#2b2a25" stroke-width="2" opacity="1"/>
+<text x="930" y="180" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#2b2a25" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">中间三分之一</text>
+<text x="930" y="212" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#9c4b33" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">排查隐患、供货 · 化解</text>
+<polygon points="1180,300 1180,420 1250,420 1250,300" fill="none" stroke="#2b2a25" stroke-width="2.4" opacity="1"/>
+<path d="M1250,300 A70,60 0 0 0 1250,420" fill="none" stroke="#2b2a25" stroke-width="2"/>
+<text x="1215" y="180" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#2b2a25" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">末端三分之一</text>
+<text x="1215" y="212" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#9c4b33" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">保通道 · 只求通畅</text>
+<text x="800" y="650" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#a67c33" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">车从哪出发又回到哪：化解落在中段、布局落在前端，右端只求通畅不放东西</text></svg>

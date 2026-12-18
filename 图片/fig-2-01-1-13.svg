@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 1000" width="1300" height="1000">
+<defs>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="currentColor"/></marker>
+<marker id="dot" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6"><circle cx="4" cy="4" r="3" fill="currentColor"/></marker>
+</defs>
+<rect width="1300" height="1000" fill="#f7f2e4"/>
+<rect width="1300" height="1000" fill="#efe6d0" opacity="0.35"/>
+<rect width="1300" height="1000" filter="url(#grain)" opacity="0.55"/>
+<rect x="34" y="34" width="1232" height="932" fill="none" stroke="#c3b79b" stroke-width="1.6"/>
+<rect x="46" y="46" width="1208" height="908" fill="none" stroke="#c3b79b" stroke-width="0.8" opacity="0.75"/>
+<line x1="34" y1="34" x2="60" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="34" x2="34" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="34" x2="1240" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="34" x2="1266" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="966" x2="60" y2="966" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="966" x2="34" y2="940" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="966" x2="1240" y2="966" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="966" x2="1266" y2="940" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<text x="650" y="135" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="28" fill="#2b2a25" text-anchor="middle" font-weight="500" letter-spacing="4" opacity="1">六杯清水化解</text>
+<rect x="360" y="320" width="560" height="300" rx="8" fill="#efe6d2" stroke="#c3b79b" stroke-width="2" opacity="1"/>
+<rect x="530" y="300" width="220" height="44" rx="0" fill="#fbf7ea" stroke="#9c4b33" stroke-width="2.4" opacity="1"/>
+<text x="640" y="285" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="22" fill="#9c4b33" text-anchor="middle" font-weight="500" letter-spacing="2" opacity="1">灶头</text>
+<path d="M622.0,480.3 L625.2,523.5 Q640.0,527.5 654.8,523.5 L658.0,480.3" fill="#e6eef0" stroke="#a67c33" stroke-width="1.8" opacity="0.95"/><path d="M624.5,505.4 L655.5,505.4 L654.0,523.5 Q640.0,526.7 626.0,523.5 Z" fill="#e6eef0" stroke="#2f6076" stroke-width="1"/><circle cx="640.0" cy="517.2" r="3.96" fill="#2b2a25" opacity="1"/>
+<path d="M751.9,521.5 L755.1,564.8 Q769.9,568.7 784.7,564.8 L787.9,521.5" fill="#e6eef0" stroke="#a67c33" stroke-width="1.8" opacity="0.95"/><path d="M754.4,546.6 L785.4,546.6 L783.9,564.8 Q769.9,568.0 755.9,564.8 Z" fill="#e6eef0" stroke="#2f6076" stroke-width="1"/><circle cx="769.9038105676658" cy="558.45" r="3.96" fill="#2b2a25" opacity="1"/>
+<path d="M751.9,604.0 L755.1,647.2 Q769.9,651.2 784.7,647.2 L787.9,604.0" fill="#e6eef0" stroke="#a67c33" stroke-width="1.8" opacity="0.95"/><path d="M754.4,629.1 L785.4,629.1 L783.9,647.2 Q769.9,650.5 755.9,647.2 Z" fill="#e6eef0" stroke="#2f6076" stroke-width="1"/><circle cx="769.9038105676658" cy="640.95" r="3.96" fill="#2b2a25" opacity="1"/>
+<path d="M622.0,645.3 L625.2,688.5 Q640.0,692.5 654.8,688.5 L658.0,645.3" fill="#e6eef0" stroke="#a67c33" stroke-width="1.8" opacity="0.95"/><path d="M624.5,670.4 L655.5,670.4 L654.0,688.5 Q640.0,691.7 626.0,688.5 Z" fill="#e6eef0" stroke="#2f6076" stroke-width="1"/><circle cx="640.0" cy="682.2" r="3.96" fill="#2b2a25" opacity="1"/>
+<path d="M492.1,604.0 L495.3,647.2 Q510.1,651.2 524.9,647.2 L528.1,604.0" fill="#e6eef0" stroke="#a67c33" stroke-width="1.8" opacity="0.95"/><path d="M494.6,629.1 L525.6,629.1 L524.1,647.2 Q510.1,650.5 496.1,647.2 Z" fill="#e6eef0" stroke="#2f6076" stroke-width="1"/><circle cx="510.0961894323342" cy="640.95" r="3.96" fill="#2b2a25" opacity="1"/>
+<path d="M492.1,521.5 L495.3,564.8 Q510.1,568.7 524.9,564.8 L528.1,521.5" fill="#e6eef0" stroke="#a67c33" stroke-width="1.8" opacity="0.95"/><path d="M494.6,546.6 L525.6,546.6 L524.1,564.8 Q510.1,568.0 496.1,564.8 Z" fill="#e6eef0" stroke="#2f6076" stroke-width="1"/><circle cx="510.0961894323342" cy="558.45" r="3.96" fill="#2b2a25" opacity="1"/>
+<path d="M460,590.0 Q640.0,520.0 820.0,590.0" fill="none" stroke="#a67c33" stroke-width="2"/>
+<text x="640" y="498" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="18" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">黑曜石手串</text>
+<text x="1080" y="520" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="18" fill="#8d8471" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">东北 · 西北 · 正西</text>
+<rect x="1000" y="560" width="220" height="170" rx="0" fill="#fbf7ea" stroke="#c3b79b" stroke-width="1.6" opacity="1"/><text x="1110.0" y="590" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">厨房位置不对</text><text x="1110.0" y="610.0" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#2b2a25" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">纯净水</text><text x="1110.0" y="635.5" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#2b2a25" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">自来水不能用</text><text x="1110.0" y="661.0" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#2b2a25" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">灰黑色</text><text x="1110.0" y="686.5" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#2b2a25" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">每杯一颗</text>
+<circle cx="1080" cy="790" r="50" fill="#f6efdc" stroke="#a67c33" stroke-width="2" opacity="1"/><text x="1080" y="796.65" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">临时法</text></svg>

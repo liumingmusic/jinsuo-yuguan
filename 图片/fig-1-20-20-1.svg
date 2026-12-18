@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 900" width="1500" height="900">
+<defs>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="currentColor"/></marker>
+<marker id="dot" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6"><circle cx="4" cy="4" r="3" fill="currentColor"/></marker>
+</defs>
+<rect width="1500" height="900" fill="#f7f2e4"/>
+<rect width="1500" height="900" fill="#efe6d0" opacity="0.35"/>
+<rect width="1500" height="900" filter="url(#grain)" opacity="0.55"/>
+<rect x="34" y="34" width="1432" height="832" fill="none" stroke="#c3b79b" stroke-width="1.6"/>
+<rect x="46" y="46" width="1408" height="808" fill="none" stroke="#c3b79b" stroke-width="0.8" opacity="0.75"/>
+<line x1="34" y1="34" x2="60" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="34" x2="34" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1466" y1="34" x2="1440" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1466" y1="34" x2="1466" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="866" x2="60" y2="866" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="866" x2="34" y2="840" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1466" y1="866" x2="1440" y2="866" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1466" y1="866" x2="1466" y2="840" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<text x="750" y="130" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="26" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">亥山</text>
+<line x1="730" y1="150" x2="480" y2="240" stroke="#2b2a25" stroke-width="2.4" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#2b2a25"/>
+<line x1="770" y1="150" x2="1020" y2="240" stroke="#2b2a25" stroke-width="2.4" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#2b2a25"/>
+<text x="750" y="210" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#8d8471" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">先把疝气这个词忘掉</text>
+<path d="M330,420 A110,90 0 0 1 550,420 Z" fill="#f4e7e0" stroke="#9c4b33" stroke-width="2.8"/>
+<text x="440" y="470" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="22" fill="#9c4b33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">气足</text>
+<line x1="440" y1="370" x2="370" y2="320" stroke="#9c4b33" stroke-width="1.8" opacity="1" stroke-linecap="round"/>
+<circle cx="370" cy="320" r="7" fill="none" stroke="#9c4b33" stroke-width="1.8" opacity="1"/>
+<line x1="440" y1="370" x2="440" y2="294" stroke="#9c4b33" stroke-width="1.8" opacity="1" stroke-linecap="round"/>
+<circle cx="440" cy="294" r="7" fill="none" stroke="#9c4b33" stroke-width="1.8" opacity="1"/>
+<line x1="440" y1="370" x2="510" y2="320" stroke="#9c4b33" stroke-width="1.8" opacity="1" stroke-linecap="round"/>
+<circle cx="510" cy="320" r="7" fill="none" stroke="#9c4b33" stroke-width="1.8" opacity="1"/>
+<text x="440" y="300" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#9c4b33" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">气滞 · 血瘀 · 寒凝（堵住）</text>
+<rect x="200" y="560" width="500" height="120" rx="0" fill="#fbf7ea" stroke="#9c4b33" stroke-width="1.6" opacity="1"/><text x="450.0" y="592" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="22" fill="#9c4b33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">疝气症</text><text x="450.0" y="612.0" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#2b2a25" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">富贵包、疙瘩、硬块</text><text x="450.0" y="642.0" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#2b2a25" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">不伤身</text>
+<ellipse cx="1070" cy="430" rx="90" ry="30" fill="none" stroke="#2f6076" stroke-width="2.8"/>
+<line x1="1070" y1="470" x2="1070" y2="560" stroke="#2f6076" stroke-width="3" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#2f6076"/>
+<text x="1070" y="600" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="21" fill="#2f6076" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">气虚下陷</text>
+<path d="M980,640 q6,10 0,20 q-6,-10 0,-20" fill="#2f6076" opacity="0.6"/>
+<path d="M1070,660 q6,10 0,20 q-6,-10 0,-20" fill="#2f6076" opacity="0.6"/>
+<path d="M1165,630 q6,10 0,20 q-6,-10 0,-20" fill="#2f6076" opacity="0.6"/>
+<rect x="850" y="560" width="480" height="120" rx="0" fill="#fbf7ea" stroke="#2f6076" stroke-width="1.6" opacity="1"/><text x="1090.0" y="592" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="22" fill="#2f6076" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">气疝</text><text x="1090.0" y="612.0" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#2b2a25" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">阴囊肿大、小腹坠胀、子宫下垂</text><text x="1090.0" y="642.0" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#2b2a25" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">是病</text>
+<text x="750" y="830" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#a67c33" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">左边是「多而堵」、右边是「少而陷」——性质一字之差，就在伤不伤身</text></svg>

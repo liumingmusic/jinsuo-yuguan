@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 1000" width="1300" height="1000">
+<defs>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="currentColor"/></marker>
+<marker id="dot" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6"><circle cx="4" cy="4" r="3" fill="currentColor"/></marker>
+</defs>
+<rect width="1300" height="1000" fill="#f7f2e4"/>
+<rect width="1300" height="1000" fill="#efe6d0" opacity="0.35"/>
+<rect width="1300" height="1000" filter="url(#grain)" opacity="0.55"/>
+<rect x="34" y="34" width="1232" height="932" fill="none" stroke="#c3b79b" stroke-width="1.6"/>
+<rect x="46" y="46" width="1208" height="908" fill="none" stroke="#c3b79b" stroke-width="0.8" opacity="0.75"/>
+<line x1="34" y1="34" x2="60" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="34" x2="34" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="34" x2="1240" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="34" x2="1266" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="966" x2="60" y2="966" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="966" x2="34" y2="940" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="966" x2="1240" y2="966" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="966" x2="1266" y2="940" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<text x="1238" y="948" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="16" fill="#8d8471" text-anchor="end" font-weight="400" letter-spacing="1" opacity="1">上南下北 · 北侧一排 乾→坎→艮</text>
+<text x="650" y="130" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="22" fill="#2b2a25" text-anchor="middle" font-weight="500" letter-spacing="2" opacity="1">直插</text>
+<circle cx="350" cy="240" r="30" fill="#fbf7ea" stroke="#9c4b33" stroke-width="2" opacity="1"/><text x="350" y="247.7" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="22" fill="#9c4b33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">艮</text>
+<text x="350" y="300" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#9c4b33" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">没水 · 能量拉平</text>
+<circle cx="650" cy="240" r="30" fill="#fbf7ea" stroke="#9c4b33" stroke-width="2" opacity="1"/><text x="650" y="247.7" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="22" fill="#9c4b33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">坎</text>
+<text x="650" y="300" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#9c4b33" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">没水 · 能量拉平</text>
+<circle cx="950" cy="240" r="30" fill="#fbf7ea" stroke="#9c4b33" stroke-width="2" opacity="1"/><text x="950" y="247.7" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="22" fill="#9c4b33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">乾</text>
+<text x="950" y="300" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#9c4b33" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">没水 · 能量拉平</text>
+<line x1="1050" y1="400" x2="250" y2="400" stroke="#2f6076" stroke-width="9" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#2f6076"/>
+<line x1="1050" y1="400" x2="250" y2="400" stroke="#2f6076" stroke-width="2.6" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#2f6076"/>
+<text x="650" y="460" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="18" fill="#a67c33" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">直水过三卦（乾坎艮），等于三卦都没水</text>
+<line x1="120" y1="520" x2="1180" y2="520" stroke="#c3b79b" stroke-width="1.4" opacity="1" stroke-linecap="round" stroke-dasharray="6 6"/>
+<text x="1080" y="700" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="22" fill="#2b2a25" text-anchor="middle" font-weight="500" letter-spacing="2" opacity="1">环抱</text>
+<text x="1080" y="732" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="16" fill="#a67c33" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">水从乾绕到离</text>
+<path d="M770,880 A170,170 0 0 1 650,930 A170,170 0 0 1 530,880 A170,170 0 0 1 480,760 A170,170 0 0 1 530,640 A170,170 0 0 1 650,590" fill="none" stroke="#2f6076" stroke-width="7" stroke-linecap="round"/>
+<path d="M770,880 A170,170 0 0 1 650,930 A170,170 0 0 1 530,880 A170,170 0 0 1 480,760 A170,170 0 0 1 530,640 A170,170 0 0 1 650,590" fill="none" stroke="#2f6076" stroke-width="2"/>
+<circle cx="770.2081528017131" cy="880.208152801713" r="30" fill="#fbf7ea" stroke="#9c4b33" stroke-width="2" opacity="1"/><text x="770.2081528017131" y="887.9081528017131" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="22" fill="#9c4b33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">乾</text>
+<circle cx="650.0" cy="930.0" r="30" fill="#fbf7ea" stroke="#9c4b33" stroke-width="2" opacity="1"/><text x="650.0" y="937.7" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="22" fill="#9c4b33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">坎</text>
+<circle cx="529.7918471982869" cy="880.208152801713" r="30" fill="#fbf7ea" stroke="#9c4b33" stroke-width="2" opacity="1"/><text x="529.7918471982869" y="887.9081528017131" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="22" fill="#9c4b33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">艮</text>
+<circle cx="480.0" cy="760.0" r="30" fill="#fbf7ea" stroke="#9c4b33" stroke-width="2" opacity="1"/><text x="480.0" y="767.7" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="22" fill="#9c4b33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">震</text>
+<circle cx="529.791847198287" cy="639.7918471982869" r="30" fill="#fbf7ea" stroke="#9c4b33" stroke-width="2" opacity="1"/><text x="529.791847198287" y="647.4918471982869" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="22" fill="#9c4b33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">巽</text>
+<circle cx="650.0" cy="590.0" r="30" fill="#fbf7ea" stroke="#9c4b33" stroke-width="2" opacity="1"/><text x="650.0" y="597.7" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="22" fill="#9c4b33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">离</text>
+<text x="530" y="940" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="18" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">老三最好</text>
+<text x="760" y="935" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="18" fill="#9c4b33" text-anchor="start" font-weight="500" letter-spacing="1" opacity="1">老二最差</text>
+<text x="760" y="962" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#9c4b33" text-anchor="start" font-weight="500" letter-spacing="0" opacity="1">坎不喜水</text>
+<text x="650" y="988" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#a67c33" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">老二最差，因为这一圈里坎不喜水</text></svg>

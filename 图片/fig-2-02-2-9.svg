@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1300" width="1000" height="1300">
+<defs>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="currentColor"/></marker>
+<marker id="dot" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6"><circle cx="4" cy="4" r="3" fill="currentColor"/></marker>
+</defs>
+<rect width="1000" height="1300" fill="#f7f2e4"/>
+<rect width="1000" height="1300" fill="#efe6d0" opacity="0.35"/>
+<rect width="1000" height="1300" filter="url(#grain)" opacity="0.55"/>
+<rect x="34" y="34" width="932" height="1232" fill="none" stroke="#c3b79b" stroke-width="1.6"/>
+<rect x="46" y="46" width="908" height="1208" fill="none" stroke="#c3b79b" stroke-width="0.8" opacity="0.75"/>
+<line x1="34" y1="34" x2="60" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="34" x2="34" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="966" y1="34" x2="940" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="966" y1="34" x2="966" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="1266" x2="60" y2="1266" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="1266" x2="34" y2="1240" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="966" y1="1266" x2="940" y2="1266" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="966" y1="1266" x2="966" y2="1240" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<text x="500" y="130" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="27" fill="#2b2a25" text-anchor="middle" font-weight="500" letter-spacing="3" opacity="1">申山：只认这三条</text>
+<rect x="140" y="198" width="620" height="84" rx="0" fill="#fbf7ea" stroke="#c3b79b" stroke-width="1.6" opacity="1"/>
+<text x="170" y="248" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="23" fill="#2b2a25" text-anchor="start" font-weight="400" letter-spacing="1" opacity="1">旺丁</text>
+<polygon points="702,240 716.4,254.4 738,222" fill="none" stroke="#2b2a25" stroke-width="3.4" opacity="1"/>
+<rect x="140" y="343" width="620" height="84" rx="0" fill="#fbf7ea" stroke="#c3b79b" stroke-width="1.6" opacity="1"/>
+<text x="170" y="393" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="23" fill="#2b2a25" text-anchor="start" font-weight="400" letter-spacing="1" opacity="1">远走他乡</text>
+<polygon points="702,385 716.4,399.4 738,367" fill="none" stroke="#2b2a25" stroke-width="3.4" opacity="1"/>
+<rect x="140" y="488" width="620" height="84" rx="0" fill="#fbf7ea" stroke="#c3b79b" stroke-width="1.6" opacity="1"/>
+<text x="170" y="538" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="23" fill="#2b2a25" text-anchor="start" font-weight="400" letter-spacing="1" opacity="1">出书法家、钢琴家</text>
+<polygon points="702,530 716.4,544.4 738,512" fill="none" stroke="#2b2a25" stroke-width="3.4" opacity="1"/>
+<rect x="140" y="633" width="620" height="84" rx="0" fill="#fbf7ea" stroke="#c3b79b" stroke-width="1.6" opacity="1"/>
+<text x="170" y="683" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="23" fill="#2b2a25" text-anchor="start" font-weight="400" letter-spacing="1" opacity="1">讼棍</text>
+<line x1="702" y1="657" x2="738" y2="693" stroke="#9c4b33" stroke-width="3.4" opacity="1" stroke-linecap="round"/><line x1="702" y1="693" x2="738" y2="657" stroke="#9c4b33" stroke-width="3.4" opacity="1" stroke-linecap="round"/>
+<rect x="140" y="778" width="620" height="84" rx="0" fill="#fbf7ea" stroke="#c3b79b" stroke-width="1.6" opacity="1"/>
+<text x="170" y="828" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="23" fill="#2b2a25" text-anchor="start" font-weight="400" letter-spacing="1" opacity="1">律师</text>
+<line x1="702" y1="802" x2="738" y2="838" stroke="#9c4b33" stroke-width="3.4" opacity="1" stroke-linecap="round"/><line x1="702" y1="838" x2="738" y2="802" stroke="#9c4b33" stroke-width="3.4" opacity="1" stroke-linecap="round"/>
+<rect x="140" y="923" width="620" height="84" rx="0" fill="#fbf7ea" stroke="#c3b79b" stroke-width="1.6" opacity="1"/>
+<text x="170" y="973" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="23" fill="#2b2a25" text-anchor="start" font-weight="400" letter-spacing="1" opacity="1">嫖客</text>
+<line x1="702" y1="947" x2="738" y2="983" stroke="#9c4b33" stroke-width="3.4" opacity="1" stroke-linecap="round"/><line x1="702" y1="983" x2="738" y2="947" stroke="#9c4b33" stroke-width="3.4" opacity="1" stroke-linecap="round"/>
+<rect x="160" y="1140" width="690" height="90" rx="0" fill="#f6efdc" stroke="#a67c33" stroke-width="2" opacity="1"/>
+<text x="505" y="1198" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="21" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="2" opacity="1">江湖派吓人，不入断</text></svg>

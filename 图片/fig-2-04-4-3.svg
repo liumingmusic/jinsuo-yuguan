@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 900" width="1500" height="900">
+<defs>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="currentColor"/></marker>
+<marker id="dot" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6"><circle cx="4" cy="4" r="3" fill="currentColor"/></marker>
+</defs>
+<rect width="1500" height="900" fill="#f7f2e4"/>
+<rect width="1500" height="900" fill="#efe6d0" opacity="0.35"/>
+<rect width="1500" height="900" filter="url(#grain)" opacity="0.55"/>
+<rect x="34" y="34" width="1432" height="832" fill="none" stroke="#c3b79b" stroke-width="1.6"/>
+<rect x="46" y="46" width="1408" height="808" fill="none" stroke="#c3b79b" stroke-width="0.8" opacity="0.75"/>
+<line x1="34" y1="34" x2="60" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="34" x2="34" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1466" y1="34" x2="1440" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1466" y1="34" x2="1466" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="866" x2="60" y2="866" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="866" x2="34" y2="840" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1466" y1="866" x2="1440" y2="866" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1466" y1="866" x2="1466" y2="840" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="750" y1="120" x2="750" y2="790" stroke="#c3b79b" stroke-width="2" opacity="1" stroke-linecap="round"/>
+<path d="M330,380 L390,380 L390,470 L460,470 L460,530 L330,530 Z" fill="#f4e7e0" stroke="#9c4b33" stroke-width="2.8"/>
+<path d="M390,380 L390,470" stroke="#9c4b33" stroke-width="2"/>
+<text x="400" y="330" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="16" fill="#9c4b33" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">磁场怎么定、铁屑怎么走</text>
+<line x1="516.7689682777145" y1="362.68982779218976" x2="490.6497416461722" y2="384.4564536255644" stroke="#9c4b33" stroke-width="1.8" opacity="0.75" stroke-linecap="round" marker-end="url(#ar)" style="color:#9c4b33"/>
+<line x1="234.2145774069115" y1="433.71086181704624" x2="267.7950006318093" y2="439.03581966070533" stroke="#9c4b33" stroke-width="1.8" opacity="0.75" stroke-linecap="round" marker-end="url(#ar)" style="color:#9c4b33"/>
+<line x1="603.3988946927893" y1="442.668543278668" x2="569.5216569261509" y2="445.555195544294" stroke="#9c4b33" stroke-width="1.8" opacity="0.75" stroke-linecap="round" marker-end="url(#ar)" style="color:#9c4b33"/>
+<line x1="498.3814472932722" y1="582.2947109222164" x2="477.06981697929166" y2="555.8029308129028" stroke="#9c4b33" stroke-width="1.8" opacity="0.75" stroke-linecap="round" marker-end="url(#ar)" style="color:#9c4b33"/>
+<line x1="328.2063221828247" y1="325.5883803853652" x2="344.22498955640526" y2="355.5784169904544" stroke="#9c4b33" stroke-width="1.8" opacity="0.75" stroke-linecap="round" marker-end="url(#ar)" style="color:#9c4b33"/>
+<line x1="213.25680144953773" y1="497.2821954797882" x2="246.598823869722" y2="490.6256542659196" stroke="#9c4b33" stroke-width="1.8" opacity="0.75" stroke-linecap="round" marker-end="url(#ar)" style="color:#9c4b33"/>
+<line x1="372.4662386549792" y1="623.6063221125355" x2="378.1088445589463" y2="590.0778118770284" stroke="#9c4b33" stroke-width="1.8" opacity="0.75" stroke-linecap="round" marker-end="url(#ar)" style="color:#9c4b33"/>
+<line x1="556.5392367928964" y1="346.09383392730814" x2="529.0471771004459" y2="366.09849972973365" stroke="#9c4b33" stroke-width="1.8" opacity="0.75" stroke-linecap="round" marker-end="url(#ar)" style="color:#9c4b33"/>
+<line x1="206.2491307794532" y1="496.40432645914956" x2="239.66440736976705" y2="490.12584810903763" stroke="#9c4b33" stroke-width="1.8" opacity="0.75" stroke-linecap="round" marker-end="url(#ar)" style="color:#9c4b33"/>
+<line x1="540.1472553787644" y1="514.908900361307" x2="508.49026744316427" y2="502.5058719067209" stroke="#9c4b33" stroke-width="1.8" opacity="0.75" stroke-linecap="round" marker-end="url(#ar)" style="color:#9c4b33"/>
+<line x1="593.3198915800182" y1="530.7256398638318" x2="561.3896533342648" y2="519.044035283577" stroke="#9c4b33" stroke-width="1.8" opacity="0.75" stroke-linecap="round" marker-end="url(#ar)" style="color:#9c4b33"/>
+<line x1="262.98592908060346" y1="372.7454003235797" x2="291.66436693045193" y2="391.0086750160433" stroke="#9c4b33" stroke-width="1.8" opacity="0.75" stroke-linecap="round" marker-end="url(#ar)" style="color:#9c4b33"/>
+<line x1="446.9940033623893" y1="630.5723494960308" x2="437.9632108633066" y2="597.7936248893822" stroke="#9c4b33" stroke-width="1.8" opacity="0.75" stroke-linecap="round" marker-end="url(#ar)" style="color:#9c4b33"/>
+<line x1="313.19507341228115" y1="591.704076369753" x2="331.9057227902756" y2="563.3154941604606" stroke="#9c4b33" stroke-width="1.8" opacity="0.75" stroke-linecap="round" marker-end="url(#ar)" style="color:#9c4b33"/>
+<text x="400" y="200" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="24" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">巽山见砂</text>
+<text x="400" y="700" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="22" fill="#9c4b33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">自强</text>
+<path d="M1050,420 Q1090,380 1150,400 Q1210,430 1180,490 Q1140,530 1080,510 Q1030,470 1050,420" fill="#efe6d0" stroke="#8d8471" stroke-width="2.6" stroke-dasharray="10 7"/>
+<line x1="1130.0" y1="570.0" x2="1130.0" y2="650.0" stroke="#2f6076" stroke-width="1.8" opacity="0.75" stroke-linecap="round" marker-end="url(#ar)" style="color:#2f6076"/>
+<line x1="1052.2182540694798" y1="537.7817459305202" x2="995.6497115745559" y2="594.350288425444" stroke="#2f6076" stroke-width="1.8" opacity="0.75" stroke-linecap="round" marker-end="url(#ar)" style="color:#2f6076"/>
+<line x1="1020.0" y1="460.0" x2="940.0" y2="460.0" stroke="#2f6076" stroke-width="1.8" opacity="0.75" stroke-linecap="round" marker-end="url(#ar)" style="color:#2f6076"/>
+<line x1="1052.2182540694798" y1="382.21825406947977" x2="995.649711574556" y2="325.64971157455597" stroke="#2f6076" stroke-width="1.8" opacity="0.75" stroke-linecap="round" marker-end="url(#ar)" style="color:#2f6076"/>
+<line x1="1130.0" y1="350.0" x2="1130.0" y2="270.0" stroke="#2f6076" stroke-width="1.8" opacity="0.75" stroke-linecap="round" marker-end="url(#ar)" style="color:#2f6076"/>
+<line x1="1207.7817459305202" y1="382.21825406947977" x2="1264.350288425444" y2="325.649711574556" stroke="#2f6076" stroke-width="1.8" opacity="0.75" stroke-linecap="round" marker-end="url(#ar)" style="color:#2f6076"/>
+<line x1="1240.0" y1="460.0" x2="1320.0" y2="460.0" stroke="#2f6076" stroke-width="1.8" opacity="0.75" stroke-linecap="round" marker-end="url(#ar)" style="color:#2f6076"/>
+<line x1="1207.7817459305202" y1="537.7817459305202" x2="1264.350288425444" y2="594.350288425444" stroke="#2f6076" stroke-width="1.8" opacity="0.75" stroke-linecap="round" marker-end="url(#ar)" style="color:#2f6076"/>
+<path d="M920,350 A20,20 0 0 1 960,350" fill="none" stroke="#2f6076" stroke-width="2"/>
+<path d="M1300,350 A20,20 0 0 1 1340,350" fill="none" stroke="#2f6076" stroke-width="2"/>
+<path d="M920,570 A20,20 0 0 1 960,570" fill="none" stroke="#2f6076" stroke-width="2"/>
+<path d="M1300,570 A20,20 0 0 1 1340,570" fill="none" stroke="#2f6076" stroke-width="2"/>
+<path d="M1110,270 A20,20 0 0 1 1150,270" fill="none" stroke="#2f6076" stroke-width="2"/>
+<path d="M1110,650 A20,20 0 0 1 1150,650" fill="none" stroke="#2f6076" stroke-width="2"/>
+<text x="1130" y="200" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="24" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">巽山见水</text>
+<text x="1130" y="700" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="22" fill="#2f6076" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">慕强</text>
+<text x="1130" y="620" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="15" fill="#8d8471" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">别人怎么吸、你怎么去</text>
+<text x="750" y="860" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#a67c33" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">先数中间是磁铁还是石头，再看四周箭头方向——一律朝内是引领风向，四散朝外是被牵着走</text></svg>

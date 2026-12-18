@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 700" width="1600" height="700">
+<defs>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="currentColor"/></marker>
+<marker id="dot" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6"><circle cx="4" cy="4" r="3" fill="currentColor"/></marker>
+</defs>
+<rect width="1600" height="700" fill="#f7f2e4"/>
+<rect width="1600" height="700" fill="#efe6d0" opacity="0.35"/>
+<rect width="1600" height="700" filter="url(#grain)" opacity="0.55"/>
+<rect x="34" y="34" width="1532" height="632" fill="none" stroke="#c3b79b" stroke-width="1.6"/>
+<rect x="46" y="46" width="1508" height="608" fill="none" stroke="#c3b79b" stroke-width="0.8" opacity="0.75"/>
+<line x1="34" y1="34" x2="60" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="34" x2="34" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1566" y1="34" x2="1540" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1566" y1="34" x2="1566" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="666" x2="60" y2="666" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="666" x2="34" y2="640" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1566" y1="666" x2="1540" y2="666" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1566" y1="666" x2="1566" y2="640" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<text x="1538" y="648" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="16" fill="#8d8471" text-anchor="end" font-weight="400" letter-spacing="1" opacity="1">横向时间轴</text>
+<line x1="160" y1="350" x2="1440" y2="350" stroke="#2b2a25" stroke-width="3" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#2b2a25"/>
+<circle cx="360" cy="350" r="8" fill="#2b2a25" opacity="1"/>
+<text x="360" y="400" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#2b2a25" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">前四卦</text>
+<circle cx="760" cy="350" r="8" fill="#2b2a25" opacity="1"/>
+<text x="760" y="400" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#2b2a25" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">后几卦</text>
+<circle cx="1260" cy="350" r="8" fill="#2b2a25" opacity="1"/>
+<text x="1260" y="400" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#2b2a25" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">正卦</text>
+<line x1="160" y1="230" x2="1440" y2="230" stroke="#2f6076" stroke-width="3" opacity="1" stroke-linecap="round"/>
+<text x="800" y="200" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#2f6076" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">理解经文</text>
+<line x1="760" y1="470" x2="1200" y2="470" stroke="#9c4b33" stroke-width="3" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#9c4b33"/>
+<text x="980" y="520" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#9c4b33" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">剥技术 · 放调整手法</text>
+<circle cx="760" cy="350" r="20" fill="#f6efdc" stroke="#a67c33" stroke-width="2.6" opacity="1"/>
+<text x="760" y="310" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="0" opacity="1">这一讲</text></svg>

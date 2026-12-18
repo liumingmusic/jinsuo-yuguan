@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 700" width="1600" height="700">
+<defs>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="currentColor"/></marker>
+<marker id="dot" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6"><circle cx="4" cy="4" r="3" fill="currentColor"/></marker>
+</defs>
+<rect width="1600" height="700" fill="#f7f2e4"/>
+<rect width="1600" height="700" fill="#efe6d0" opacity="0.35"/>
+<rect width="1600" height="700" filter="url(#grain)" opacity="0.55"/>
+<rect x="34" y="34" width="1532" height="632" fill="none" stroke="#c3b79b" stroke-width="1.6"/>
+<rect x="46" y="46" width="1508" height="608" fill="none" stroke="#c3b79b" stroke-width="0.8" opacity="0.75"/>
+<line x1="34" y1="34" x2="60" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="34" x2="34" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1566" y1="34" x2="1540" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1566" y1="34" x2="1566" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="666" x2="60" y2="666" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="666" x2="34" y2="640" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1566" y1="666" x2="1540" y2="666" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1566" y1="666" x2="1566" y2="640" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="120" y1="400" x2="1000" y2="400" stroke="#2b2a25" stroke-width="3" opacity="1" stroke-linecap="round"/>
+<rect x="200" y="350" width="160" height="50" rx="0" fill="#fbf7ea" stroke="#2b2a25" stroke-width="2.4" opacity="1"/>
+<polygon points="230,350 260,320 310,320 340,350,230,350" fill="#fbf7ea" stroke="#2b2a25" stroke-width="2.2" opacity="1"/>
+<circle cx="235" cy="408" r="15" fill="none" stroke="#2b2a25" stroke-width="2.2" opacity="1"/>
+<circle cx="330" cy="408" r="15" fill="none" stroke="#2b2a25" stroke-width="2.2" opacity="1"/>
+<text x="280" y="330" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">酉山</text>
+<circle cx="295" cy="278.0" r="6.5" fill="none" stroke="#2b2a25" stroke-width="1.1"/><line x1="295" y1="284.5" x2="295" y2="303.0" stroke="#2b2a25" stroke-width="1.25" opacity="1" stroke-linecap="round"/><line x1="295" y1="289.0" x2="284.0" y2="305.0" stroke="#2b2a25" stroke-width="1.1" opacity="1" stroke-linecap="round"/><line x1="295" y1="289.0" x2="306.0" y2="305.0" stroke="#2b2a25" stroke-width="1.1" opacity="1" stroke-linecap="round"/><line x1="295" y1="303.0" x2="286.0" y2="322" stroke="#2b2a25" stroke-width="1.25" opacity="1" stroke-linecap="round"/><line x1="295" y1="303.0" x2="304.0" y2="322" stroke="#2b2a25" stroke-width="1.25" opacity="1" stroke-linecap="round"/>
+<line x1="320" y1="330" x2="380" y2="330" stroke="#2b2a25" stroke-width="2" opacity="1" stroke-linecap="round"/>
+<path d="M400,390 L400,330 L430,320 L450,300 L470,320 L470,390" fill="none" stroke="#9c4b33" stroke-width="2.6"/>
+<path d="M450,300 L470,288 L478,306" fill="none" stroke="#9c4b33" stroke-width="2.2"/>
+<line x1="420" y1="390" x2="420" y2="420" stroke="#9c4b33" stroke-width="2.4" opacity="1" stroke-linecap="round"/>
+<line x1="455" y1="390" x2="455" y2="420" stroke="#9c4b33" stroke-width="2.4" opacity="1" stroke-linecap="round"/>
+<text x="445" y="280" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#9c4b33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">欲望</text>
+<text x="370" y="300" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#a67c33" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">控制</text>
+<line x1="1000" y1="400" x2="1120" y2="300" stroke="#2f6076" stroke-width="3.4" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#2f6076"/>
+<line x1="1000" y1="400" x2="1120" y2="500" stroke="#9c4b33" stroke-width="3.4" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#9c4b33"/>
+<rect x="1180" y="220" width="130" height="70" rx="0" fill="none" stroke="#2b2a25" stroke-width="2.2" opacity="1"/>
+<line x1="1180" y1="250" x2="1310" y2="250" stroke="#2b2a25" stroke-width="1.4" opacity="1" stroke-linecap="round"/>
+<line x1="1245" y1="220" x2="1245" y2="290" stroke="#2b2a25" stroke-width="1.4" opacity="1" stroke-linecap="round"/>
+<polygon points="1370,290 1370,240 1410,210 1450,240 1450,290,1370,290" fill="#fbf7ea" stroke="#2b2a25" stroke-width="2.2" opacity="1"/>
+<text x="1330" y="180" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#2f6076" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">成长与家庭</text>
+<path d="M1180,520 Q1250,560 1320,600 Q1360,620 1340,640 L1200,640 Q1160,600 1180,520" fill="#efe6d0" stroke="#9c4b33" stroke-width="2.4"/>
+<rect x="1400" y="540" width="16" height="44" rx="0" fill="none" stroke="#9c4b33" stroke-width="2" opacity="1"/>
+<rect x="1397" y="532" width="22" height="10" rx="0" fill="none" stroke="#9c4b33" stroke-width="2" opacity="1"/>
+<rect x="1450" y="560" width="22" height="22" rx="0" fill="#fbf7ea" stroke="#9c4b33" stroke-width="2" opacity="1"/>
+<circle cx="1456" cy="566" r="2" fill="#9c4b33" opacity="1"/>
+<circle cx="1466" cy="574" r="2" fill="#9c4b33" opacity="1"/>
+<text x="1360" y="470" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#9c4b33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">纵欲与破财</text>
+<line x1="1010" y1="350" x2="1010" y2="240" stroke="#2b2a25" stroke-width="2.4" opacity="1" stroke-linecap="round"/>
+<rect x="920" y="160" width="240" height="80" rx="0" fill="#f6efdc" stroke="#a67c33" stroke-width="2.2" opacity="1"/>
+<text x="1040" y="186" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">以欲为手段</text><text x="1040" y="212" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">以欲为目的</text>
+<text x="800" y="650" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#a67c33" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">欲望本身不是问题，有没有绳才是——同一匹马跑出去，一边是家、一边是坑</text></svg>

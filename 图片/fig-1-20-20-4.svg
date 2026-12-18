@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 1000" width="1300" height="1000">
+<defs>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="currentColor"/></marker>
+<marker id="dot" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6"><circle cx="4" cy="4" r="3" fill="currentColor"/></marker>
+</defs>
+<rect width="1300" height="1000" fill="#f7f2e4"/>
+<rect width="1300" height="1000" fill="#efe6d0" opacity="0.35"/>
+<rect width="1300" height="1000" filter="url(#grain)" opacity="0.55"/>
+<rect x="34" y="34" width="1232" height="932" fill="none" stroke="#c3b79b" stroke-width="1.6"/>
+<rect x="46" y="46" width="1208" height="908" fill="none" stroke="#c3b79b" stroke-width="0.8" opacity="0.75"/>
+<line x1="34" y1="34" x2="60" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="34" x2="34" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="34" x2="1240" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="34" x2="1266" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="966" x2="60" y2="966" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="966" x2="34" y2="940" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="966" x2="1240" y2="966" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="966" x2="1266" y2="940" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<text x="1238" y="948" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="16" fill="#8d8471" text-anchor="end" font-weight="400" letter-spacing="1" opacity="1">方位：上南下北（西北在右下 · 东南在左上）</text>
+<rect x="320" y="220" width="620" height="580" rx="0" fill="#fbf7ea" stroke="#c3b79b" stroke-width="2.6" opacity="1"/>
+<path d="M700,620 C790,640 880,660 900,720 C880,760 780,760 700,730 C660,700 660,650 700,620" fill="#e6eef0" stroke="#2f6076" stroke-width="2.8"/>
+<circle cx="790" cy="700" r="16" fill="#a67c33" stroke="#a67c33" stroke-width="3" opacity="1"/>
+<line x1="790" y1="684" x2="790" y2="600" stroke="#a67c33" stroke-width="2" opacity="1" stroke-linecap="round"/>
+<line x1="790" y1="716" x2="790" y2="800" stroke="#a67c33" stroke-width="2" opacity="1" stroke-linecap="round"/>
+<text x="790" y="580" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#a67c33" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">在天如奎照</text>
+<text x="790" y="828" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#a67c33" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">在地为文昌</text>
+<path d="M710,640 C600,540 480,440 350,330" fill="none" stroke="#2f6076" stroke-width="2" stroke-dasharray="7 6"/>
+<line x1="370" y1="345" x2="330" y2="310" stroke="#2f6076" stroke-width="2.4" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#2f6076"/>
+<circle cx="300" cy="280" r="34" fill="#e6eef0" stroke="#2f6076" stroke-width="2.4" opacity="1"/>
+<text x="300" y="288" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="22" fill="#2f6076" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">兑</text>
+<text x="220" y="200" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="18" fill="#2f6076" text-anchor="start" font-weight="500" letter-spacing="1" opacity="1">乾水流兑卦出</text>
+<text x="220" y="232" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="16" fill="#8d8471" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">家出军人或警官</text>
+<text x="960" y="640" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#2f6076" text-anchor="start" font-weight="500" letter-spacing="1" opacity="1">六白全是水</text>
+<text x="960" y="672" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#8d8471" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">奎星主文章</text>
+<text x="640" y="470" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="24" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">贵气来自家风</text>
+<text x="650" y="950" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#a67c33" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">先看西北那泓水正不端正，再顺两条线一上一下读贵气，最后跟水尾走到兑卦</text></svg>

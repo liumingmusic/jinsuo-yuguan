@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 860" width="1280" height="860" role="img">
+<title>先看连到哪里，再看势与形</title>
+<rect width="1280" height="860" fill="#fbfaf7"/>
+<text x="64" y="58" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="19" fill="#2f6475" text-anchor="start" font-weight="500" letter-spacing="1">子水连山 · 房份怎样排</text>
+<text x="64" y="112" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="39" fill="#252a29" text-anchor="start" font-weight="600" letter-spacing="0">先看连到哪里，再看势与形</text>
+<line x1="64" y1="148" x2="1216" y2="148" stroke="#d8dcd7" stroke-width="1.4" opacity="1" stroke-linecap="round"/>
+<text x="1216" y="105" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="19" fill="#68716e" text-anchor="end" font-weight="400" letter-spacing="0">罗盘上只标出这条水路 · 上南下北</text>
+<circle cx="620" cy="470" r="370" fill="#fbfaf7" stroke="#d8dcd7" stroke-width="1.6" opacity="1"/>
+<circle cx="620" cy="470" r="312" fill="none" stroke="#d8dcd7" stroke-width="1" opacity="1"/>
+<path d="M620,470 L668.3,836.8 A370,370 0 0 1 571.7,836.8 Z" fill="#eaf2f3" stroke="#d8dcd7" stroke-width="1" opacity="1" stroke-linejoin="round"/>
+<text x="619.9999999999999" y="879.72" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="27" fill="#2f6475" text-anchor="middle" font-weight="500" letter-spacing="0">子</text>
+<path d="M620,470 L571.7,836.8 A370,370 0 0 1 478.4,811.8 Z" fill="#eef1ee" stroke="#d8dcd7" stroke-width="1" opacity="1" stroke-linejoin="round"/>
+<text x="516.4723819589917" y="866.0903305156273" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="27" fill="#252a29" text-anchor="middle" font-weight="500" letter-spacing="0">癸</text>
+<path d="M620,470 L478.4,811.8 A370,370 0 0 1 394.8,763.5 Z" fill="#eef1ee" stroke="#d8dcd7" stroke-width="1" opacity="1" stroke-linejoin="round"/>
+<text x="419.99999999999983" y="826.1301615137754" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="27" fill="#252a29" text-anchor="middle" font-weight="500" letter-spacing="0">丑</text>
+<path d="M620,470 L394.8,763.5 A370,370 0 0 1 326.5,695.2 Z" fill="#eef1ee" stroke="#d8dcd7" stroke-width="1" opacity="1" stroke-linejoin="round"/>
+<text x="337.1572875253809" y="762.562712474619" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="27" fill="#252a29" text-anchor="middle" font-weight="500" letter-spacing="0">艮</text>
+<path d="M620,470 L326.5,695.2 A370,370 0 0 1 278.2,611.6 Z" fill="#f7f6f3" stroke="#d8dcd7" stroke-width="1" opacity="1" stroke-linejoin="round"/>
+<text x="273.58983848622455" y="677.56" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="21" fill="#68716e" text-anchor="middle" font-weight="400" letter-spacing="0">寅</text>
+<path d="M620,470 L278.2,611.6 A370,370 0 0 1 253.2,518.3 Z" fill="#f7f6f3" stroke="#d8dcd7" stroke-width="1" opacity="1" stroke-linejoin="round"/>
+<text x="233.6296694843727" y="581.0876180410082" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="21" fill="#68716e" text-anchor="middle" font-weight="400" letter-spacing="0">甲</text>
+<path d="M620,470 L253.2,518.3 A370,370 0 0 1 253.2,421.7 Z" fill="#f7f6f3" stroke="#d8dcd7" stroke-width="1" opacity="1" stroke-linejoin="round"/>
+<text x="220.0" y="477.55999999999995" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="21" fill="#68716e" text-anchor="middle" font-weight="400" letter-spacing="0">卯</text>
+<path d="M620,470 L253.2,421.7 A370,370 0 0 1 278.2,328.4 Z" fill="#f7f6f3" stroke="#d8dcd7" stroke-width="1" opacity="1" stroke-linejoin="round"/>
+<text x="233.6296694843727" y="374.0323819589916" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="21" fill="#68716e" text-anchor="middle" font-weight="400" letter-spacing="0">乙</text>
+<path d="M620,470 L278.2,328.4 A370,370 0 0 1 326.5,244.8 Z" fill="#f7f6f3" stroke="#d8dcd7" stroke-width="1" opacity="1" stroke-linejoin="round"/>
+<text x="273.5898384862245" y="277.56" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="21" fill="#68716e" text-anchor="middle" font-weight="400" letter-spacing="0">辰</text>
+<path d="M620,470 L326.5,244.8 A370,370 0 0 1 394.8,176.5 Z" fill="#f7f6f3" stroke="#d8dcd7" stroke-width="1" opacity="1" stroke-linejoin="round"/>
+<text x="337.15728752538104" y="194.71728752538098" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="21" fill="#68716e" text-anchor="middle" font-weight="400" letter-spacing="0">巽</text>
+<path d="M620,470 L394.8,176.5 A370,370 0 0 1 478.4,128.2 Z" fill="#f7f6f3" stroke="#d8dcd7" stroke-width="1" opacity="1" stroke-linejoin="round"/>
+<text x="420.00000000000006" y="131.1498384862245" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="21" fill="#68716e" text-anchor="middle" font-weight="400" letter-spacing="0">巳</text>
+<path d="M620,470 L478.4,128.2 A370,370 0 0 1 571.7,103.2 Z" fill="#f7f6f3" stroke="#d8dcd7" stroke-width="1" opacity="1" stroke-linejoin="round"/>
+<text x="516.4723819589917" y="91.1896694843727" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="21" fill="#68716e" text-anchor="middle" font-weight="400" letter-spacing="0">丙</text>
+<path d="M620,470 L571.7,103.2 A370,370 0 0 1 668.3,103.2 Z" fill="#f7f6f3" stroke="#d8dcd7" stroke-width="1" opacity="1" stroke-linejoin="round"/>
+<text x="620.0" y="77.56" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="21" fill="#68716e" text-anchor="middle" font-weight="400" letter-spacing="0">午</text>
+<path d="M620,470 L668.3,103.2 A370,370 0 0 1 761.6,128.2 Z" fill="#f7f6f3" stroke="#d8dcd7" stroke-width="1" opacity="1" stroke-linejoin="round"/>
+<text x="723.5276180410083" y="91.1896694843727" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="21" fill="#68716e" text-anchor="middle" font-weight="400" letter-spacing="0">丁</text>
+<path d="M620,470 L761.6,128.2 A370,370 0 0 1 845.2,176.5 Z" fill="#f7f6f3" stroke="#d8dcd7" stroke-width="1" opacity="1" stroke-linejoin="round"/>
+<text x="820.0" y="131.14983848622455" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="21" fill="#68716e" text-anchor="middle" font-weight="400" letter-spacing="0">未</text>
+<path d="M620,470 L845.2,176.5 A370,370 0 0 1 913.5,244.8 Z" fill="#f7f6f3" stroke="#d8dcd7" stroke-width="1" opacity="1" stroke-linejoin="round"/>
+<text x="902.842712474619" y="194.71728752538104" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="21" fill="#68716e" text-anchor="middle" font-weight="400" letter-spacing="0">坤</text>
+<path d="M620,470 L913.5,244.8 A370,370 0 0 1 961.8,328.4 Z" fill="#f7f6f3" stroke="#d8dcd7" stroke-width="1" opacity="1" stroke-linejoin="round"/>
+<text x="966.4101615137755" y="277.56" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="21" fill="#68716e" text-anchor="middle" font-weight="400" letter-spacing="0">申</text>
+<path d="M620,470 L961.8,328.4 A370,370 0 0 1 986.8,421.7 Z" fill="#f7f6f3" stroke="#d8dcd7" stroke-width="1" opacity="1" stroke-linejoin="round"/>
+<text x="1006.3703305156273" y="374.0323819589917" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="21" fill="#68716e" text-anchor="middle" font-weight="400" letter-spacing="0">庚</text>
+<path d="M620,470 L986.8,421.7 A370,370 0 0 1 986.8,518.3 Z" fill="#f7f6f3" stroke="#d8dcd7" stroke-width="1" opacity="1" stroke-linejoin="round"/>
+<text x="1020.0" y="477.56" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="21" fill="#68716e" text-anchor="middle" font-weight="400" letter-spacing="0">酉</text>
+<path d="M620,470 L986.8,518.3 A370,370 0 0 1 961.8,611.6 Z" fill="#f7f6f3" stroke="#d8dcd7" stroke-width="1" opacity="1" stroke-linejoin="round"/>
+<text x="1006.3703305156273" y="581.0876180410082" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="21" fill="#68716e" text-anchor="middle" font-weight="400" letter-spacing="0">辛</text>
+<path d="M620,470 L961.8,611.6 A370,370 0 0 1 913.5,695.2 Z" fill="#f7f6f3" stroke="#d8dcd7" stroke-width="1" opacity="1" stroke-linejoin="round"/>
+<text x="966.4101615137755" y="677.56" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="21" fill="#68716e" text-anchor="middle" font-weight="400" letter-spacing="0">戌</text>
+<path d="M620,470 L913.5,695.2 A370,370 0 0 1 845.2,763.5 Z" fill="#f7f6f3" stroke="#d8dcd7" stroke-width="1" opacity="1" stroke-linejoin="round"/>
+<text x="902.842712474619" y="760.402712474619" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="21" fill="#68716e" text-anchor="middle" font-weight="400" letter-spacing="0">乾</text>
+<path d="M620,470 L845.2,763.5 A370,370 0 0 1 761.6,811.8 Z" fill="#f7f6f3" stroke="#d8dcd7" stroke-width="1" opacity="1" stroke-linejoin="round"/>
+<text x="820.0" y="823.9701615137753" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="21" fill="#68716e" text-anchor="middle" font-weight="400" letter-spacing="0">亥</text>
+<path d="M620,470 L761.6,811.8 A370,370 0 0 1 668.3,836.8 Z" fill="#eef1ee" stroke="#d8dcd7" stroke-width="1" opacity="1" stroke-linejoin="round"/>
+<text x="723.5276180410083" y="866.0903305156273" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="27" fill="#252a29" text-anchor="middle" font-weight="500" letter-spacing="0">壬</text>
+<circle cx="620" cy="470" r="4" fill="#252a29" stroke="#252a29" stroke-width="1" opacity="1"/>
+<line x1="604" y1="470" x2="636" y2="470" stroke="#d8dcd7" stroke-width="1" opacity="1" stroke-linecap="round"/>
+<line x1="620" y1="454" x2="620" y2="486" stroke="#d8dcd7" stroke-width="1" opacity="1" stroke-linecap="round"/>
+<path d="M620.0,800.0 A330,330 0 0 0 705.4,788.8" fill="none" stroke="#2f6475" stroke-width="12" stroke-linecap="round" opacity="1"/>
+<text x="659.1578576660155" y="774.4334584121432" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="21" fill="#2f6475" text-anchor="middle" font-weight="600" letter-spacing="0">连壬 · 近 → 老二</text>
+<path d="M620.0,720.0 A250,250 0 0 1 443.2,646.8" fill="none" stroke="#2f6475" stroke-width="10" stroke-linecap="round" opacity="1" stroke-dasharray="16 10"/>
+<text x="539.6364792033312" y="671.0147018273702" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="21" fill="#2f6475" text-anchor="middle" font-weight="600" letter-spacing="0">兼艮 · 远 → 老五</text>
+<text x="64" y="818" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="22" fill="#526b5c" text-anchor="start" font-weight="500" letter-spacing="0">水势大、形又坏时，老二 → 老五 → 老八依次应。</text></svg>

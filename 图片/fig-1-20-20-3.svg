@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1300" width="1000" height="1300">
+<defs>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="currentColor"/></marker>
+<marker id="dot" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6"><circle cx="4" cy="4" r="3" fill="currentColor"/></marker>
+</defs>
+<rect width="1000" height="1300" fill="#f7f2e4"/>
+<rect width="1000" height="1300" fill="#efe6d0" opacity="0.35"/>
+<rect width="1000" height="1300" filter="url(#grain)" opacity="0.55"/>
+<rect x="34" y="34" width="932" height="1232" fill="none" stroke="#c3b79b" stroke-width="1.6"/>
+<rect x="46" y="46" width="908" height="1208" fill="none" stroke="#c3b79b" stroke-width="0.8" opacity="0.75"/>
+<line x1="34" y1="34" x2="60" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="34" x2="34" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="966" y1="34" x2="940" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="966" y1="34" x2="966" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="1266" x2="60" y2="1266" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="1266" x2="34" y2="1240" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="966" y1="1266" x2="940" y2="1266" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="966" y1="1266" x2="966" y2="1240" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<rect x="160" y="980" width="440" height="56" rx="0" fill="#fbf7ea" stroke="#2b2a25" stroke-width="2.4" opacity="1"/>
+<rect x="200" y="700" width="400" height="56" rx="0" fill="#fbf7ea" stroke="#2b2a25" stroke-width="2.4" opacity="1"/>
+<rect x="240" y="420" width="360" height="56" rx="0" fill="#fbf7ea" stroke="#2b2a25" stroke-width="2.4" opacity="1"/>
+<path d="M330,960 Q360,910 320,930 Q280,950 340,940 Q400,930 360,960 Q330,975 310,955" fill="none" stroke="#9c4b33" stroke-width="2.4"/>
+<text x="380" y="1066" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#9c4b33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">气滞，补不进去</text>
+<path d="M350,680 Q380,636 340,654 Q305,668 360,660 L430,646" fill="none" stroke="#2f6076" stroke-width="2.4"/>
+<text x="400" y="786" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#2f6076" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">先通络</text>
+<polygon points="360,420 360,320 420,280 480,320 480,420,360,420" fill="#fbf7ea" stroke="#a67c33" stroke-width="2.6" opacity="1"/>
+<line x1="360" y1="340" x2="480" y2="340" stroke="#a67c33" stroke-width="1.6" opacity="1" stroke-linecap="round"/>
+<text x="420" y="486" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">再补益，才有资本</text>
+<line x1="420" y1="960" x2="420" y2="780" stroke="#2b2a25" stroke-width="2.6" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#2b2a25"/>
+<line x1="430" y1="680" x2="440" y2="500" stroke="#2b2a25" stroke-width="2.6" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#2b2a25"/>
+<path d="M700,1000 C688,964 716,968 704,936 C724,960 720,988 700,1000" fill="#f6efdc" stroke="#a67c33" stroke-width="2"/>
+<ellipse cx="702" cy="1016" rx="26" ry="16" fill="none" stroke="#2b2a25" stroke-width="2"/>
+<line x1="668" y1="930" x2="740" y2="1020" stroke="#9c4b33" stroke-width="3" opacity="1" stroke-linecap="round"/>
+<text x="760" y="1046" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="16" fill="#9c4b33" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">气滞者不可直接灸神阙</text>
+<line x1="840" y1="300" x2="840" y2="1040" stroke="#a67c33" stroke-width="2.4" opacity="1" stroke-linecap="round"/>
+<text x="868" y="380" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#a67c33" text-anchor="start" font-weight="500" letter-spacing="1" opacity="1">不可见症就灸</text><text x="868" y="410" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#a67c33" text-anchor="start" font-weight="500" letter-spacing="1" opacity="1">见虚就补</text>
+<text x="400" y="1180" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="18" fill="#a67c33" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">结没开就上粮仓，等于白补——先看线结松没松，再谈补益</text></svg>

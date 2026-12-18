@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 700" width="1600" height="700">
+<defs>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="currentColor"/></marker>
+<marker id="dot" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6"><circle cx="4" cy="4" r="3" fill="currentColor"/></marker>
+</defs>
+<rect width="1600" height="700" fill="#f7f2e4"/>
+<rect width="1600" height="700" fill="#efe6d0" opacity="0.35"/>
+<rect width="1600" height="700" filter="url(#grain)" opacity="0.55"/>
+<rect x="34" y="34" width="1532" height="632" fill="none" stroke="#c3b79b" stroke-width="1.6"/>
+<rect x="46" y="46" width="1508" height="608" fill="none" stroke="#c3b79b" stroke-width="0.8" opacity="0.75"/>
+<line x1="34" y1="34" x2="60" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="34" x2="34" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1566" y1="34" x2="1540" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1566" y1="34" x2="1566" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="666" x2="60" y2="666" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="666" x2="34" y2="640" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1566" y1="666" x2="1540" y2="666" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1566" y1="666" x2="1566" y2="640" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="800" y1="130" x2="800" y2="560" stroke="#a67c33" stroke-width="2.2" opacity="1" stroke-linecap="round"/>
+<text x="800" y="110" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="21" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">同一个艮 · 两种状态</text>
+<circle cx="280" cy="345.2" r="11.0" fill="none" stroke="#2b2a25" stroke-width="1.9"/><line x1="280" y1="356.25" x2="280" y2="387.7" stroke="#2b2a25" stroke-width="2.125" opacity="1" stroke-linecap="round"/><line x1="280" y1="363.9" x2="261.3" y2="391.1" stroke="#2b2a25" stroke-width="1.87" opacity="1" stroke-linecap="round"/><line x1="280" y1="363.9" x2="298.7" y2="391.1" stroke="#2b2a25" stroke-width="1.87" opacity="1" stroke-linecap="round"/><line x1="280" y1="387.7" x2="264.7" y2="420" stroke="#2b2a25" stroke-width="2.125" opacity="1" stroke-linecap="round"/><line x1="280" y1="387.7" x2="295.3" y2="420" stroke="#2b2a25" stroke-width="2.125" opacity="1" stroke-linecap="round"/>
+<polygon points="320,330 400,330 400,370 320,370" fill="#fbf7ea" stroke="#2b2a25" stroke-width="2" opacity="1"/>
+<line x1="200" y1="250" x2="200" y2="350" stroke="#2b2a25" stroke-width="2.6" opacity="1" stroke-linecap="round"/>
+<path d="M200,250 C190,232 214,232 200,250" fill="#f6efdc" stroke="#a67c33" stroke-width="1.8"/>
+<ellipse cx="430" cy="410" rx="42" ry="20" fill="#fbf7ea" stroke="#2b2a25" stroke-width="2"/>
+<circle cx="400" cy="404" r="4" fill="#2b2a25" opacity="1"/>
+<line x1="395" y1="414" x2="402" y2="414" stroke="#2b2a25" stroke-width="1.2" opacity="1" stroke-linecap="round"/>
+<line x1="480" y1="480" x2="700" y2="480" stroke="#2f6076" stroke-width="3" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#2f6076"/>
+<circle cx="540" cy="486.0" r="6.5" fill="none" stroke="#2b2a25" stroke-width="1.1"/><line x1="540" y1="492.5" x2="540" y2="511.0" stroke="#2b2a25" stroke-width="1.25" opacity="1" stroke-linecap="round"/><line x1="540" y1="497.0" x2="529.0" y2="513.0" stroke="#2b2a25" stroke-width="1.1" opacity="1" stroke-linecap="round"/><line x1="540" y1="497.0" x2="551.0" y2="513.0" stroke="#2b2a25" stroke-width="1.1" opacity="1" stroke-linecap="round"/><line x1="540" y1="511.0" x2="531.0" y2="530" stroke="#2b2a25" stroke-width="1.25" opacity="1" stroke-linecap="round"/><line x1="540" y1="511.0" x2="549.0" y2="530" stroke="#2b2a25" stroke-width="1.25" opacity="1" stroke-linecap="round"/>
+<circle cx="610" cy="486.0" r="6.5" fill="none" stroke="#2b2a25" stroke-width="1.1"/><line x1="610" y1="492.5" x2="610" y2="511.0" stroke="#2b2a25" stroke-width="1.25" opacity="1" stroke-linecap="round"/><line x1="610" y1="497.0" x2="599.0" y2="513.0" stroke="#2b2a25" stroke-width="1.1" opacity="1" stroke-linecap="round"/><line x1="610" y1="497.0" x2="621.0" y2="513.0" stroke="#2b2a25" stroke-width="1.1" opacity="1" stroke-linecap="round"/><line x1="610" y1="511.0" x2="601.0" y2="530" stroke="#2b2a25" stroke-width="1.25" opacity="1" stroke-linecap="round"/><line x1="610" y1="511.0" x2="619.0" y2="530" stroke="#2b2a25" stroke-width="1.25" opacity="1" stroke-linecap="round"/>
+<circle cx="680" cy="486.0" r="6.5" fill="none" stroke="#2b2a25" stroke-width="1.1"/><line x1="680" y1="492.5" x2="680" y2="511.0" stroke="#2b2a25" stroke-width="1.25" opacity="1" stroke-linecap="round"/><line x1="680" y1="497.0" x2="669.0" y2="513.0" stroke="#2b2a25" stroke-width="1.1" opacity="1" stroke-linecap="round"/><line x1="680" y1="497.0" x2="691.0" y2="513.0" stroke="#2b2a25" stroke-width="1.1" opacity="1" stroke-linecap="round"/><line x1="680" y1="511.0" x2="671.0" y2="530" stroke="#2b2a25" stroke-width="1.25" opacity="1" stroke-linecap="round"/><line x1="680" y1="511.0" x2="689.0" y2="530" stroke="#2b2a25" stroke-width="1.25" opacity="1" stroke-linecap="round"/>
+<text x="540" y="200" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="22" fill="#2f6076" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">艮水 · 儿郎多</text>
+<text x="540" y="238" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#8d8471" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">聪慧省心 · 上行下效</text>
+<circle cx="950" cy="345.2" r="11.0" fill="none" stroke="#2b2a25" stroke-width="1.9"/><line x1="950" y1="356.25" x2="950" y2="387.7" stroke="#2b2a25" stroke-width="2.125" opacity="1" stroke-linecap="round"/><line x1="950" y1="363.9" x2="931.3" y2="391.1" stroke="#2b2a25" stroke-width="1.87" opacity="1" stroke-linecap="round"/><line x1="950" y1="363.9" x2="968.7" y2="391.1" stroke="#2b2a25" stroke-width="1.87" opacity="1" stroke-linecap="round"/><line x1="950" y1="387.7" x2="934.7" y2="420" stroke="#2b2a25" stroke-width="2.125" opacity="1" stroke-linecap="round"/><line x1="950" y1="387.7" x2="965.3" y2="420" stroke="#2b2a25" stroke-width="2.125" opacity="1" stroke-linecap="round"/>
+<line x1="985" y1="320" x2="1020" y2="290" stroke="#9c4b33" stroke-width="2.4" opacity="1" stroke-linecap="round"/>
+<rect x="1010" y="270" width="46" height="30" rx="0" fill="#fbf7ea" stroke="#2b2a25" stroke-width="2" opacity="1"/>
+<line x1="1008" y1="290" x2="1050" y2="296" stroke="#2b2a25" stroke-width="1.4" opacity="1" stroke-linecap="round"/>
+<ellipse cx="1100" cy="410" rx="40" ry="20" fill="#fbf7ea" stroke="#9c4b33" stroke-width="2"/>
+<line x1="1085" y1="396" x2="1098" y2="408" stroke="#9c4b33" stroke-width="1.6" opacity="1" stroke-linecap="round"/>
+<line x1="1112" y1="394" x2="1124" y2="404" stroke="#9c4b33" stroke-width="1.6" opacity="1" stroke-linecap="round"/>
+<line x1="1150" y1="470" x2="1330" y2="380" stroke="#9c4b33" stroke-width="2.6" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#9c4b33"/>
+<line x1="1150" y1="490" x2="1340" y2="470" stroke="#9c4b33" stroke-width="2.6" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#9c4b33"/>
+<line x1="1150" y1="510" x2="1330" y2="540" stroke="#9c4b33" stroke-width="2.6" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#9c4b33"/>
+<text x="1180" y="200" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="22" fill="#9c4b33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">艮砂 · 胎元伤</text>
+<text x="1180" y="238" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#8d8471" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">难养费心 · 抗上爆雷</text>
+<text x="800" y="650" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#a67c33" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">差别不在聪慧有没有，而在劲儿往哪使——顺则报恩，逆则讨债</text></svg>

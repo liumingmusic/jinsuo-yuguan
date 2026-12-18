@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 700" width="1600" height="700">
+<defs>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="currentColor"/></marker>
+<marker id="dot" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6"><circle cx="4" cy="4" r="3" fill="currentColor"/></marker>
+</defs>
+<rect width="1600" height="700" fill="#f7f2e4"/>
+<rect width="1600" height="700" fill="#efe6d0" opacity="0.35"/>
+<rect width="1600" height="700" filter="url(#grain)" opacity="0.55"/>
+<rect x="34" y="34" width="1532" height="632" fill="none" stroke="#c3b79b" stroke-width="1.6"/>
+<rect x="46" y="46" width="1508" height="608" fill="none" stroke="#c3b79b" stroke-width="0.8" opacity="0.75"/>
+<line x1="34" y1="34" x2="60" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="34" x2="34" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1566" y1="34" x2="1540" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1566" y1="34" x2="1566" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="666" x2="60" y2="666" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="666" x2="34" y2="640" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1566" y1="666" x2="1540" y2="666" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1566" y1="666" x2="1566" y2="640" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<text x="1538" y="648" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="16" fill="#8d8471" text-anchor="end" font-weight="400" letter-spacing="1" opacity="1">正东立砂 · 对宫在右</text>
+<path d="M140.0,480.0 Q175.2,370.0 200.8,280.0 Q220.0,356.0 245.6,304.0 Q274.4,396.0 300.0,480.0 Z" fill="#f4e7e0" stroke="#9c4b33" stroke-width="2.8" opacity="1"/>
+<text x="220" y="250" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#9c4b33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">甲山见砂</text>
+<line x1="300" y1="340" x2="700" y2="240" stroke="#2b2a25" stroke-width="2.6" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#2b2a25"/>
+<line x1="300" y1="400" x2="700" y2="520" stroke="#2b2a25" stroke-width="2.6" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#2b2a25"/>
+<path d="M760,220.0 Q850.0,210.4 940.0,220.0 T1120.0,220.0" fill="none" stroke="#2f6076" stroke-width="3" opacity="1" stroke-linecap="round"/><path d="M760,235.0 Q850.0,225.4 940.0,235.0 T1120.0,235.0" fill="none" stroke="#2f6076" stroke-width="3" opacity="1" stroke-linecap="round"/><path d="M760,250.0 Q850.0,240.4 940.0,250.0 T1120.0,250.0" fill="none" stroke="#2f6076" stroke-width="3" opacity="1" stroke-linecap="round"/><path d="M760,265.0 Q850.0,255.4 940.0,265.0 T1120.0,265.0" fill="none" stroke="#2f6076" stroke-width="3" opacity="1" stroke-linecap="round"/><path d="M760,280.0 Q850.0,270.4 940.0,280.0 T1120.0,280.0" fill="none" stroke="#2f6076" stroke-width="3" opacity="1" stroke-linecap="round"/>
+<text x="940" y="160" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="18" fill="#2f6076" text-anchor="middle" font-weight="500" letter-spacing="0" opacity="1">庚酉波浪起 · 连波 · 连天涌</text>
+<rect x="1240" y="200" width="240" height="130" rx="0" fill="#fbf7ea" stroke="#c3b79b" stroke-width="1.6" opacity="1"/><text x="1360.0" y="231" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="21" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">四通八达</text>
+<rect x="860" y="480" width="260" height="130" rx="0" fill="none" stroke="#c3b79b" stroke-width="1.6" opacity="1" stroke-dasharray="6 6"/>
+<text x="990" y="550" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#8d8471" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">对宫</text>
+<rect x="1240" y="480" width="240" height="130" rx="0" fill="#fbf7ea" stroke="#9c4b33" stroke-width="1.6" opacity="1"/><text x="1360.0" y="511" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="21" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">有勇无谋</text></svg>

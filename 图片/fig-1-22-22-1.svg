@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 1000" width="1300" height="1000">
+<defs>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="currentColor"/></marker>
+<marker id="dot" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6"><circle cx="4" cy="4" r="3" fill="currentColor"/></marker>
+</defs>
+<rect width="1300" height="1000" fill="#f7f2e4"/>
+<rect width="1300" height="1000" fill="#efe6d0" opacity="0.35"/>
+<rect width="1300" height="1000" filter="url(#grain)" opacity="0.55"/>
+<rect x="34" y="34" width="1232" height="932" fill="none" stroke="#c3b79b" stroke-width="1.6"/>
+<rect x="46" y="46" width="1208" height="908" fill="none" stroke="#c3b79b" stroke-width="0.8" opacity="0.75"/>
+<line x1="34" y1="34" x2="60" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="34" x2="34" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="34" x2="1240" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="34" x2="1266" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="966" x2="60" y2="966" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="966" x2="34" y2="940" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="966" x2="1240" y2="966" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="966" x2="1266" y2="940" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="200" y1="470" x2="1100" y2="470" stroke="#2b2a25" stroke-width="2.4" opacity="1" stroke-linecap="round"/>
+<line x1="650" y1="450" x2="650" y2="320" stroke="#2f6076" stroke-width="3" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#2f6076"/>
+<line x1="650" y1="490" x2="650" y2="620" stroke="#9c4b33" stroke-width="3" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#9c4b33"/>
+<line x1="430" y1="380" x2="430" y2="300" stroke="#2b2a25" stroke-width="2.6" opacity="1" stroke-linecap="round"/>
+<rect x="410" y="380" width="40" height="14" rx="0" fill="#fbf7ea" stroke="#2b2a25" stroke-width="2" opacity="1"/>
+<path d="M430,300 C422,282 438,282 430,300" fill="#f6efdc" stroke="#a67c33" stroke-width="2"/>
+<path d="M430,282 C426,262 442,266 436,250 M434,284 C444,268 448,258 444,244" fill="none" stroke="#8d8471" stroke-width="1.4"/>
+<polygon points="530,394 640,394 620,330 550,330,530,394" fill="#fbf7ea" stroke="#2b2a25" stroke-width="2.2" opacity="1"/>
+<line x1="548" y1="352" x2="622" y2="352" stroke="#2b2a25" stroke-width="1.2" opacity="1" stroke-linecap="round"/>
+<line x1="546" y1="370" x2="618" y2="370" stroke="#2b2a25" stroke-width="1.2" opacity="1" stroke-linecap="round"/>
+<text x="650" y="200" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="21" fill="#2f6076" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">精神层 · 浪漫 · 兴趣 · 高维滋养</text>
+<path d="M560,700 A60,26 0 0 0 680,700 L668,650 L572,650 Z" fill="#fbf7ea" stroke="#2b2a25" stroke-width="2.2"/>
+<path d="M578,650 L668,650 L662,672 Q620,684 584,672 Z" fill="#e6eef0" stroke="#2f6076" stroke-width="1.2"/>
+<line x1="720" y1="640" x2="740" y2="700" stroke="#9c4b33" stroke-width="2.4" opacity="1" stroke-linecap="round"/>
+<line x1="734" y1="640" x2="754" y2="700" stroke="#9c4b33" stroke-width="2.4" opacity="1" stroke-linecap="round"/>
+<path d="M850,660 Q900,640 940,670 Q980,700 940,730 Q900,760 860,730" fill="none" stroke="#9c4b33" stroke-width="2.4"/>
+<text x="770" y="800" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="21" fill="#9c4b33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">肉体层 · 食 · 性 · 荷尔蒙</text>
+<circle cx="230" cy="470" r="22" fill="#f6efdc" stroke="#a67c33" stroke-width="2.6" opacity="1"/>
+<rect x="220" y="460" width="20" height="20" rx="0" fill="none" stroke="#a67c33" stroke-width="2" opacity="1"/>
+<text x="230" y="520" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#a67c33" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">酉金</text>
+<path d="M1060,470 Q1090,440 1120,470 Q1090,500 1060,470 M1060,470 L1000,470" fill="none" stroke="#8d8471" stroke-width="1.8"/>
+<text x="1060" y="520" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#8d8471" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">灵性</text>
+<text x="650" y="560" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">本我 · 欲望放大器</text>
+<text x="650" y="950" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#a67c33" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">上下不是两件事，是一股劲的两个出口——酉山放大的是「所有让生活有滋味的东西」</text></svg>

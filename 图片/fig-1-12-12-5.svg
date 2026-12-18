@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 1000" width="1300" height="1000">
+<defs>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="currentColor"/></marker>
+<marker id="dot" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6"><circle cx="4" cy="4" r="3" fill="currentColor"/></marker>
+</defs>
+<rect width="1300" height="1000" fill="#f7f2e4"/>
+<rect width="1300" height="1000" fill="#efe6d0" opacity="0.35"/>
+<rect width="1300" height="1000" filter="url(#grain)" opacity="0.55"/>
+<rect x="34" y="34" width="1232" height="932" fill="none" stroke="#c3b79b" stroke-width="1.6"/>
+<rect x="46" y="46" width="1208" height="908" fill="none" stroke="#c3b79b" stroke-width="0.8" opacity="0.75"/>
+<line x1="34" y1="34" x2="60" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="34" x2="34" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="34" x2="1240" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="34" x2="1266" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="966" x2="60" y2="966" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="966" x2="34" y2="940" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="966" x2="1240" y2="966" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="966" x2="1266" y2="940" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<text x="1238" y="948" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="16" fill="#8d8471" text-anchor="end" font-weight="400" letter-spacing="1" opacity="1">方位：上南下北（甲在正东 · 左）</text>
+<circle cx="650" cy="490" r="300" fill="#fbf7ea" stroke="#c3b79b" stroke-width="2.4" opacity="1"/>
+<ellipse cx="418.1778016906236" cy="552.116570824605" rx="52" ry="26" fill="#e6eef0" stroke="#2f6076" stroke-width="2.4"/>
+<path d="M378.1778016906236,548.1 Q398.2,546.2 418.2,548.1 T458.2,548.1" fill="none" stroke="#2f6076" stroke-width="2.2" opacity="1" stroke-linecap="round"/><path d="M378.1778016906236,560.1 Q398.2,558.2 418.2,560.1 T458.2,560.1" fill="none" stroke="#2f6076" stroke-width="2.2" opacity="1" stroke-linecap="round"/>
+<text x="418.1778016906236" y="608.116570824605" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="22" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">甲位水口</text>
+<path d="M418.1778016906236,532.116570824605 C268.1778016906236,442.116570824605 620.2943725152286,440.2943725152286 480.2943725152286,320.2943725152286" fill="none" stroke="#2f6076" stroke-width="3.4"/>
+<line x1="520.2943725152286" y1="356.2943725152286" x2="480.2943725152286" y2="320.2943725152286" stroke="#2f6076" stroke-width="3" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#2f6076"/>
+<circle cx="430" cy="330" r="15" fill="none" stroke="#2b2a25" stroke-width="2.2" opacity="1"/>
+<line x1="443" y1="321" x2="476" y2="300" stroke="#2b2a25" stroke-width="3" opacity="1" stroke-linecap="round"/>
+<text x="430" y="370" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="16" fill="#8d8471" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">一勺盐</text>
+<path d="M288,245 A42,26 0 0 0 372,245 Z" fill="#fbf7ea" stroke="#2b2a25" stroke-width="2.2"/>
+<path d="M330,219 L338,233 L326,243" fill="none" stroke="#2b2a25" stroke-width="1.8"/>
+<text x="330" y="289" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="16" fill="#8d8471" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">摔裂的锅</text>
+<text x="180" y="150" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="21" fill="#2b2a25" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">长男与长媳</text>
+<text x="180" y="182" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#8d8471" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">家庭氛围</text>
+<text x="180" y="216" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="16" fill="#9c4b33" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">少放一勺盐就摔锅回娘家</text>
+<path d="M418.1778016906236,572.116570824605 C258.1778016906236,662.116570824605 620.2943725152286,549.7056274847714 480.2943725152286,659.7056274847714" fill="none" stroke="#2f6076" stroke-width="3.4"/>
+<line x1="520.2943725152286" y1="623.7056274847714" x2="480.2943725152286" y2="659.7056274847714" stroke="#2f6076" stroke-width="3" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#2f6076"/>
+<path d="M390,660 A40,20 0 0 0 470,660 L464,634 L396,634 Z" fill="#fbf7ea" stroke="#2b2a25" stroke-width="2.2"/>
+<path d="M404,634 L456,634 L452,648 Q430,656 408,648 Z" fill="#e6eef0" stroke="#2f6076" stroke-width="1.2"/>
+<text x="430" y="696" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="16" fill="#8d8471" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">半碗水</text>
+<circle cx="300" cy="647.2" r="7.8" fill="none" stroke="#2b2a25" stroke-width="1.3"/><line x1="300" y1="655.0" x2="300" y2="677.2" stroke="#2b2a25" stroke-width="1.5" opacity="1" stroke-linecap="round"/><line x1="300" y1="660.4" x2="286.8" y2="679.6" stroke="#2b2a25" stroke-width="1.32" opacity="1" stroke-linecap="round"/><line x1="300" y1="660.4" x2="313.2" y2="679.6" stroke="#2b2a25" stroke-width="1.32" opacity="1" stroke-linecap="round"/><line x1="300" y1="677.2" x2="289.2" y2="700" stroke="#2b2a25" stroke-width="1.5" opacity="1" stroke-linecap="round"/><line x1="300" y1="677.2" x2="310.8" y2="700" stroke="#2b2a25" stroke-width="1.5" opacity="1" stroke-linecap="round"/>
+<circle cx="350" cy="651.6" r="7.2" fill="none" stroke="#2b2a25" stroke-width="1.2"/><line x1="350" y1="658.75" x2="350" y2="679.1" stroke="#2b2a25" stroke-width="1.375" opacity="1" stroke-linecap="round"/><line x1="350" y1="663.7" x2="337.9" y2="681.3" stroke="#2b2a25" stroke-width="1.2100000000000002" opacity="1" stroke-linecap="round"/><line x1="350" y1="663.7" x2="362.1" y2="681.3" stroke="#2b2a25" stroke-width="1.2100000000000002" opacity="1" stroke-linecap="round"/><line x1="350" y1="679.1" x2="340.1" y2="700" stroke="#2b2a25" stroke-width="1.375" opacity="1" stroke-linecap="round"/><line x1="350" y1="679.1" x2="359.9" y2="700" stroke="#2b2a25" stroke-width="1.375" opacity="1" stroke-linecap="round"/>
+<text x="180" y="790" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="21" fill="#2b2a25" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">兄弟</text>
+<text x="180" y="822" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#8d8471" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">内耗</text>
+<text x="180" y="856" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="16" fill="#9c4b33" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">只用祖宅阴宅</text>
+<text x="540.2943725152286" y="326.2943725152286" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="26" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">巽</text>
+<text x="540.2943725152286" y="665.7056274847714" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="26" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">艮</text>
+<text x="496.1778016906236" y="548.116570824605" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="26" fill="#a67c33" text-anchor="start" font-weight="500" letter-spacing="1" opacity="1">甲</text>
+<text x="650" y="950" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#a67c33" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">水往哪边流：入巽问夫妻氛围，入艮问兄弟；入艮那条只用于祖宅、阴宅</text></svg>

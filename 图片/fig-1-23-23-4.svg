@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 700" width="1600" height="700">
+<defs>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="currentColor"/></marker>
+<marker id="dot" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6"><circle cx="4" cy="4" r="3" fill="currentColor"/></marker>
+</defs>
+<rect width="1600" height="700" fill="#f7f2e4"/>
+<rect width="1600" height="700" fill="#efe6d0" opacity="0.35"/>
+<rect width="1600" height="700" filter="url(#grain)" opacity="0.55"/>
+<rect x="34" y="34" width="1532" height="632" fill="none" stroke="#c3b79b" stroke-width="1.6"/>
+<rect x="46" y="46" width="1508" height="608" fill="none" stroke="#c3b79b" stroke-width="0.8" opacity="0.75"/>
+<line x1="34" y1="34" x2="60" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="34" x2="34" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1566" y1="34" x2="1540" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1566" y1="34" x2="1566" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="666" x2="60" y2="666" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="666" x2="34" y2="640" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1566" y1="666" x2="1540" y2="666" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1566" y1="666" x2="1566" y2="640" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="800" y1="130" x2="800" y2="560" stroke="#2b2a25" stroke-width="2" opacity="1" stroke-linecap="round"/>
+<text x="800" y="110" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">见砂 ／ 见水</text>
+<rect x="160" y="200" width="70" height="110" rx="0" fill="#fbf7ea" stroke="#9c4b33" stroke-width="2.4" opacity="1"/>
+<rect x="180" y="184" width="30" height="16" rx="0" fill="none" stroke="#9c4b33" stroke-width="2" opacity="1"/>
+<path d="M230,270 L280,300" stroke="#9c4b33" stroke-width="2"/>
+<circle cx="360" cy="330" r="50" fill="none" stroke="#9c4b33" stroke-width="2.6" opacity="1"/>
+<line x1="382.73723533611115" y1="374.53109171433255" x2="395.4700871243334" y2="399.46850307435875" stroke="#9c4b33" stroke-width="1.6" opacity="1" stroke-linecap="round"/>
+<line x1="334.9408907048938" y1="373.2670895870744" x2="320.9077894996343" y2="397.49665975583605" stroke="#9c4b33" stroke-width="1.6" opacity="1" stroke-linecap="round"/>
+<line x1="369.39622374618915" y1="280.8908259149927" x2="374.6581090440551" y2="253.38968842738865" stroke="#9c4b33" stroke-width="1.6" opacity="1" stroke-linecap="round"/>
+<line x1="342.9371191626678" y1="283.0015096249784" x2="333.3819058937617" y2="256.6823550149663" stroke="#9c4b33" stroke-width="1.6" opacity="1" stroke-linecap="round"/>
+<line x1="352.2505931004608" y1="379.39581655064904" x2="347.91092523671875" y2="407.0574738190125" stroke="#9c4b33" stroke-width="1.6" opacity="1" stroke-linecap="round"/>
+<line x1="336.2567275267564" y1="285.99707950304537" x2="322.96049494173997" y2="261.35544402475074" stroke="#9c4b33" stroke-width="1.6" opacity="1" stroke-linecap="round"/>
+<line x1="321.274123588595" y1="298.37237763965516" x2="299.5876327982082" y2="280.66090911786205" stroke="#9c4b33" stroke-width="1.6" opacity="1" stroke-linecap="round"/>
+<line x1="386.55843541626086" y1="287.636696207209" x2="401.431159249367" y2="263.91324608324607" stroke="#9c4b33" stroke-width="1.6" opacity="1" stroke-linecap="round"/>
+<line x1="369.1420792756361" y1="379.1571193879176" x2="374.2616436699923" y2="406.6851062451515" stroke="#9c4b33" stroke-width="1.6" opacity="1" stroke-linecap="round"/>
+<line x1="323.26976360052737" y1="296.0752342080471" x2="302.70083121682273" y2="277.0773653645535" stroke="#9c4b33" stroke-width="1.6" opacity="1" stroke-linecap="round"/>
+<ellipse cx="270" cy="280" rx="9" ry="6" fill="#f4e7e0" stroke="#9c4b33" stroke-width="1.4" transform="rotate(30 270 280)"/>
+<ellipse cx="455" cy="290" rx="9" ry="6" fill="#f4e7e0" stroke="#9c4b33" stroke-width="1.4" transform="rotate(30 455 290)"/>
+<ellipse cx="300" cy="420" rx="9" ry="6" fill="#f4e7e0" stroke="#9c4b33" stroke-width="1.4" transform="rotate(30 300 420)"/>
+<ellipse cx="445" cy="415" rx="9" ry="6" fill="#f4e7e0" stroke="#9c4b33" stroke-width="1.4" transform="rotate(30 445 415)"/>
+<text x="400" y="480" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#9c4b33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">消炎药 · 越抗越抗不住</text>
+<text x="400" y="514" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#8d8471" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">怨天尤人 · 肝肺败坏</text>
+<path d="M900,220 L970,260 L940,320 L900,280 Z" fill="#fbf7ea" stroke="#2f6076" stroke-width="2.4"/>
+<line x1="905" y1="225" x2="975" y2="265" stroke="#2f6076" stroke-width="2" opacity="1" stroke-linecap="round"/>
+<path d="M1000,300 C1100,340 1250,340 1380,330" fill="none" stroke="#2f6076" stroke-width="3"/>
+<path d="M1080,318 L1096,326 L1080,334 L1064,326 Z" fill="#e6eef0" stroke="#2f6076" stroke-width="1.8"/>
+<path d="M1160,318 L1176,326 L1160,334 L1144,326 Z" fill="#e6eef0" stroke="#2f6076" stroke-width="1.8"/>
+<path d="M1240,318 L1256,326 L1240,334 L1224,326 Z" fill="#e6eef0" stroke="#2f6076" stroke-width="1.8"/>
+<path d="M1320,318 L1336,326 L1320,334 L1304,326 Z" fill="#e6eef0" stroke="#2f6076" stroke-width="1.8"/>
+<circle cx="1420" cy="326" r="40" fill="#e6eef0" stroke="#2f6076" stroke-width="2.6" opacity="1"/>
+<path d="M1406,322 Q1414,330 1406,338 M1422,320 Q1430,330 1422,340" fill="none" stroke="#2f6076" stroke-width="1.8"/>
+<text x="1160" y="480" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#2f6076" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">疫苗 · 与它共存</text>
+<text x="1160" y="514" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#8d8471" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">强大自身 · 立于不败</text>
+<text x="1180" y="396" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#a67c33" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">遣其欲而心自静</text>
+<text x="800" y="650" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#a67c33" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">两边都在处理同一团东西——一边想打死它，一边想活得比它强；辛山的化解思路是后者</text></svg>

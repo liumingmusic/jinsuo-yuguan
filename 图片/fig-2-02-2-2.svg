@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 1000" width="1300" height="1000">
+<defs>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="currentColor"/></marker>
+<marker id="dot" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6"><circle cx="4" cy="4" r="3" fill="currentColor"/></marker>
+</defs>
+<rect width="1300" height="1000" fill="#f7f2e4"/>
+<rect width="1300" height="1000" fill="#efe6d0" opacity="0.35"/>
+<rect width="1300" height="1000" filter="url(#grain)" opacity="0.55"/>
+<rect x="34" y="34" width="1232" height="932" fill="none" stroke="#c3b79b" stroke-width="1.6"/>
+<rect x="46" y="46" width="1208" height="908" fill="none" stroke="#c3b79b" stroke-width="0.8" opacity="0.75"/>
+<line x1="34" y1="34" x2="60" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="34" x2="34" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="34" x2="1240" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="34" x2="1266" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="966" x2="60" y2="966" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="966" x2="34" y2="940" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="966" x2="1240" y2="966" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="966" x2="1266" y2="940" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<circle cx="650" cy="470" r="165" fill="#fbf7ea" stroke="#c3b79b" stroke-width="2" opacity="1"/>
+<text x="650" y="462" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="30" fill="#2b2a25" text-anchor="middle" font-weight="500" letter-spacing="3" opacity="1">坤为地</text>
+<text x="650" y="504" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="24" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="3" opacity="1">为母</text>
+<line x1="650.0" y1="629.0" x2="250" y2="216" stroke="#2b2a25" stroke-width="2" opacity="1" stroke-linecap="round"/>
+<text x="250" y="200" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="21" fill="#2b2a25" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">母亲、家运</text>
+<line x1="512.3019607982742" y1="549.5" x2="1060" y2="216" stroke="#9c4b33" stroke-width="2" opacity="1" stroke-linecap="round"/>
+<text x="1060" y="200" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="21" fill="#9c4b33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">产能、利润</text>
+<line x1="547.7967700598402" y1="348.1989335440825" x2="250" y2="796" stroke="#2f6076" stroke-width="2" opacity="1" stroke-linecap="round"/>
+<text x="250" y="780" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="21" fill="#2f6076" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">消化系统、子宫</text>
+<line x1="787.6980392017258" y1="390.5" x2="1060" y2="796" stroke="#2b2a25" stroke-width="2" opacity="1" stroke-linecap="round"/>
+<text x="1060" y="780" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="21" fill="#2b2a25" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">灵性能量的沟通</text>
+<text x="650" y="905" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#a67c33" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">「掌控欲」「粉丝与流量」——四簇其实都是一个「养」字</text></svg>

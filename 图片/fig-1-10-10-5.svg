@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 1000" width="1300" height="1000">
+<defs>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="currentColor"/></marker>
+<marker id="dot" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6"><circle cx="4" cy="4" r="3" fill="currentColor"/></marker>
+</defs>
+<rect width="1300" height="1000" fill="#f7f2e4"/>
+<rect width="1300" height="1000" fill="#efe6d0" opacity="0.35"/>
+<rect width="1300" height="1000" filter="url(#grain)" opacity="0.55"/>
+<rect x="34" y="34" width="1232" height="932" fill="none" stroke="#c3b79b" stroke-width="1.6"/>
+<rect x="46" y="46" width="1208" height="908" fill="none" stroke="#c3b79b" stroke-width="0.8" opacity="0.75"/>
+<line x1="34" y1="34" x2="60" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="34" x2="34" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="34" x2="1240" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="34" x2="1266" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="966" x2="60" y2="966" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="966" x2="34" y2="940" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="966" x2="1240" y2="966" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="966" x2="1266" y2="940" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<text x="1238" y="948" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="16" fill="#8d8471" text-anchor="end" font-weight="400" letter-spacing="1" opacity="1">甲 / 兑 / 丙 三点（上南下北 · 甲左兑右丙上）</text>
+<circle cx="650" cy="500" r="270" fill="#fbf7ea" stroke="#c3b79b" stroke-width="2" opacity="1"/>
+<polygon points="485.7926095308584,543.9992376674286 870.0,500.0 593.0598100774454,287.496318216405,485.7926095308584,543.9992376674286" fill="none" stroke="#2b2a25" stroke-width="2.6" opacity="1"/>
+<circle cx="485.7926095308584" cy="543.9992376674286" r="14" fill="#a67c33" stroke="#a67c33" stroke-width="2" opacity="1"/>
+<circle cx="485.7926095308584" cy="543.9992376674286" r="28" fill="none" stroke="#a67c33" stroke-width="2.4" opacity="1"/>
+<circle cx="870.0" cy="500.0" r="12" fill="#2b2a25" opacity="1"/>
+<circle cx="593.0598100774454" cy="287.496318216405" r="12" fill="#2b2a25" opacity="1"/>
+<text x="465.7926095308584" y="491.9992376674286" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">甲 · 用神</text>
+<text x="870.0" y="552.0" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="18" fill="#2b2a25" text-anchor="middle" font-weight="500" letter-spacing="0" opacity="1">兑 · 对宫</text>
+<text x="653.0598100774454" y="317.496318216405" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="18" fill="#2b2a25" text-anchor="middle" font-weight="500" letter-spacing="0" opacity="1">丙 · 先天位</text>
+<text x="689.0598100774454" y="263.496318216405" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="15" fill="#8d8471" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">震之先天在离</text>
+<line x1="870.0" y1="500.0" x2="485.7926095308584" y2="543.9992376674286" stroke="#a67c33" stroke-width="2.4" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#a67c33"/>
+<line x1="593.0598100774454" y1="287.496318216405" x2="485.7926095308584" y2="543.9992376674286" stroke="#a67c33" stroke-width="2.4" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#a67c33"/>
+<text x="650" y="930" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="18" fill="#a67c33" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">先求名、再求流量——第三步必须跟用神有关系</text></svg>

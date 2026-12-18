@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 900" width="1500" height="900">
+<defs>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="currentColor"/></marker>
+<marker id="dot" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6"><circle cx="4" cy="4" r="3" fill="currentColor"/></marker>
+</defs>
+<rect width="1500" height="900" fill="#f7f2e4"/>
+<rect width="1500" height="900" fill="#efe6d0" opacity="0.35"/>
+<rect width="1500" height="900" filter="url(#grain)" opacity="0.55"/>
+<rect x="34" y="34" width="1432" height="832" fill="none" stroke="#c3b79b" stroke-width="1.6"/>
+<rect x="46" y="46" width="1408" height="808" fill="none" stroke="#c3b79b" stroke-width="0.8" opacity="0.75"/>
+<line x1="34" y1="34" x2="60" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="34" x2="34" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1466" y1="34" x2="1440" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1466" y1="34" x2="1466" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="866" x2="60" y2="866" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="866" x2="34" y2="840" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1466" y1="866" x2="1440" y2="866" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1466" y1="866" x2="1466" y2="840" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="750" y1="120" x2="750" y2="800" stroke="#c3b79b" stroke-width="2" opacity="1" stroke-linecap="round"/>
+<rect x="260" y="620" width="120" height="26" rx="0" fill="#fbf7ea" stroke="#2b2a25" stroke-width="2.2" opacity="1"/>
+<line x1="292" y1="646" x2="292" y2="700" stroke="#2b2a25" stroke-width="2.2" opacity="1" stroke-linecap="round"/>
+<line x1="346" y1="646" x2="346" y2="700" stroke="#2b2a25" stroke-width="2.2" opacity="1" stroke-linecap="round"/>
+<rect x="400" y="626" width="90" height="60" rx="0" fill="#fbf7ea" stroke="#2b2a25" stroke-width="2" opacity="1"/>
+<line x1="415" y1="646" x2="475" y2="646" stroke="#2b2a25" stroke-width="1.2" opacity="1" stroke-linecap="round"/>
+<line x1="415" y1="662" x2="465" y2="662" stroke="#2b2a25" stroke-width="1.2" opacity="1" stroke-linecap="round"/>
+<line x1="390" y1="600" x2="390" y2="380" stroke="#2f6076" stroke-width="3.4" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#2f6076"/>
+<path d="M390,340 L400,362 L424,362 L404,376 L412,400 L390,386 L368,400 L376,376 L356,362 L380,362 Z" fill="#f6efdc" stroke="#a67c33" stroke-width="2"/>
+<circle cx="390" cy="330" r="16" fill="#a67c33" stroke="#a67c33" stroke-width="2.6" opacity="1"/>
+<text x="390" y="240" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="24" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">催</text>
+<text x="390" y="190" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="21" fill="#2f6076" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">巽卦 · 文笔 · 理解力</text>
+<polygon points="900,700 900,480 950,430 1330,430 1380,480 1380,700,900,700" fill="#fbf7ea" stroke="#2b2a25" stroke-width="2.4" opacity="1"/>
+<circle cx="1030" cy="600.8" r="11.7" fill="none" stroke="#2b2a25" stroke-width="2.0"/><line x1="1030" y1="612.5" x2="1030" y2="645.8" stroke="#2b2a25" stroke-width="2.25" opacity="1" stroke-linecap="round"/><line x1="1030" y1="620.6" x2="1010.2" y2="649.4" stroke="#2b2a25" stroke-width="1.9800000000000002" opacity="1" stroke-linecap="round"/><line x1="1030" y1="620.6" x2="1049.8" y2="649.4" stroke="#2b2a25" stroke-width="1.9800000000000002" opacity="1" stroke-linecap="round"/><line x1="1030" y1="645.8" x2="1013.8" y2="680" stroke="#2b2a25" stroke-width="2.25" opacity="1" stroke-linecap="round"/><line x1="1030" y1="645.8" x2="1046.2" y2="680" stroke="#2b2a25" stroke-width="2.25" opacity="1" stroke-linecap="round"/>
+<circle cx="1180" cy="600.8" r="11.7" fill="none" stroke="#2b2a25" stroke-width="2.0"/><line x1="1180" y1="612.5" x2="1180" y2="645.8" stroke="#2b2a25" stroke-width="2.25" opacity="1" stroke-linecap="round"/><line x1="1180" y1="620.6" x2="1160.2" y2="649.4" stroke="#2b2a25" stroke-width="1.9800000000000002" opacity="1" stroke-linecap="round"/><line x1="1180" y1="620.6" x2="1199.8" y2="649.4" stroke="#2b2a25" stroke-width="1.9800000000000002" opacity="1" stroke-linecap="round"/><line x1="1180" y1="645.8" x2="1163.8" y2="680" stroke="#2b2a25" stroke-width="2.25" opacity="1" stroke-linecap="round"/><line x1="1180" y1="645.8" x2="1196.2" y2="680" stroke="#2b2a25" stroke-width="2.25" opacity="1" stroke-linecap="round"/>
+<text x="970" y="560" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="16" fill="#8d8471" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">父</text>
+<text x="1120" y="560" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="16" fill="#8d8471" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">母</text>
+<circle cx="1105" cy="449.6" r="10.4" fill="none" stroke="#2b2a25" stroke-width="1.8"/><line x1="1105" y1="460.0" x2="1105" y2="489.6" stroke="#2b2a25" stroke-width="2.0" opacity="1" stroke-linecap="round"/><line x1="1105" y1="467.2" x2="1087.4" y2="492.8" stroke="#2b2a25" stroke-width="1.7600000000000002" opacity="1" stroke-linecap="round"/><line x1="1105" y1="467.2" x2="1122.6" y2="492.8" stroke="#2b2a25" stroke-width="1.7600000000000002" opacity="1" stroke-linecap="round"/><line x1="1105" y1="489.6" x2="1090.6" y2="520" stroke="#2b2a25" stroke-width="2.0" opacity="1" stroke-linecap="round"/><line x1="1105" y1="489.6" x2="1119.4" y2="520" stroke="#2b2a25" stroke-width="2.0" opacity="1" stroke-linecap="round"/>
+<path d="M1030,600 C1040,560 1080,552 1096,528" fill="none" stroke="#2f6076" stroke-width="2.4"/>
+<path d="M1180,600 C1170,560 1130,552 1114,528" fill="none" stroke="#2f6076" stroke-width="2.4"/>
+<line x1="1105" y1="500" x2="1105" y2="380" stroke="#2f6076" stroke-width="3.4" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#2f6076"/>
+<circle cx="1105" cy="360" r="16" fill="#a67c33" stroke="#a67c33" stroke-width="2.6" opacity="1"/>
+<text x="1105" y="300" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="24" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">催</text>
+<text x="1105" y="250" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">金榜题名</text>
+<text x="1140" y="180" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="21" fill="#9c4b33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">乾卦 · 家风 · 家教 · 思维意识</text>
+<text x="750" y="870" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#a67c33" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">左栏从纸笔直接上去；右栏先从父母汇到孩子——乾卦催的不是文笔，是家里给的思维意识</text></svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 1000" width="1300" height="1000">
+<defs>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="currentColor"/></marker>
+<marker id="dot" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6"><circle cx="4" cy="4" r="3" fill="currentColor"/></marker>
+</defs>
+<rect width="1300" height="1000" fill="#f7f2e4"/>
+<rect width="1300" height="1000" fill="#efe6d0" opacity="0.35"/>
+<rect width="1300" height="1000" filter="url(#grain)" opacity="0.55"/>
+<rect x="34" y="34" width="1232" height="932" fill="none" stroke="#c3b79b" stroke-width="1.6"/>
+<rect x="46" y="46" width="1208" height="908" fill="none" stroke="#c3b79b" stroke-width="0.8" opacity="0.75"/>
+<line x1="34" y1="34" x2="60" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="34" x2="34" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="34" x2="1240" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="34" x2="1266" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="966" x2="60" y2="966" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="966" x2="34" y2="940" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="966" x2="1240" y2="966" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="966" x2="1266" y2="940" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<text x="1238" y="948" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="16" fill="#8d8471" text-anchor="end" font-weight="400" letter-spacing="1" opacity="1">方位：上南下北（西北在右下）</text>
+<circle cx="460" cy="560" r="290" fill="#fbf7ea" stroke="#c3b79b" stroke-width="2.6" opacity="1"/>
+<polygon points="436,542 460,558 436,574,436,542" fill="#f4e7e0" stroke="#9c4b33" stroke-width="2.6" opacity="1"/>
+<polygon points="484,542 460,558 484,574,484,542" fill="#f4e7e0" stroke="#9c4b33" stroke-width="2.6" opacity="1"/>
+<text x="450" y="626" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#9c4b33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">乾阀门</text>
+<text x="468" y="594" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#2f6076" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">坤管道</text>
+<line x1="400" y1="580" x2="150" y2="860" stroke="#2f6076" stroke-width="9" opacity="0.35" stroke-linecap="round"/>
+<line x1="400" y1="580" x2="150" y2="860" stroke="#2f6076" stroke-width="5" opacity="0.6" stroke-linecap="round"/>
+<text x="230" y="880" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#2f6076" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">能量</text>
+<line x1="520" y1="580" x2="700" y2="850" stroke="#9c4b33" stroke-width="9" opacity="0.3" stroke-linecap="round"/>
+<line x1="520" y1="580" x2="700" y2="850" stroke="#9c4b33" stroke-width="5" opacity="0.55" stroke-linecap="round"/>
+<text x="730" y="880" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#9c4b33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">信息</text>
+<path d="M460,560 L740.1,635.1 A290,290 0 0 1 535.1,840.1 Z" fill="#f4e7e0" stroke="#9c4b33" stroke-width="2" opacity="1" stroke-linejoin="round"/>
+<line x1="545.057523079731" y1="850.1184896238299" x2="850" y2="330" stroke="#a67c33" stroke-width="2.6" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#a67c33"/>
+<line x1="700" y1="850" x2="850" y2="380" stroke="#9c4b33" stroke-width="2.6" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#9c4b33"/>
+<rect x="850" y="250" width="150" height="130" rx="0" fill="#fbf7ea" stroke="#9c4b33" stroke-width="2.6" opacity="1"/>
+<text x="925" y="300" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="22" fill="#9c4b33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">戌山</text>
+<rect x="1010" y="250" width="150" height="130" rx="0" fill="#f6efdc" stroke="#a67c33" stroke-width="2.6" opacity="1"/>
+<text x="1085" y="300" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="22" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">乾山</text>
+<circle cx="1085" cy="345" r="14" fill="#a67c33" stroke="#a67c33" stroke-width="2.4" opacity="1"/>
+<text x="1085" y="408" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="16" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="0" opacity="1">本讲 · 开关</text>
+<rect x="1170" y="250" width="150" height="130" rx="0" fill="#fbf7ea" stroke="#9c4b33" stroke-width="2.6" opacity="1"/>
+<text x="1245" y="300" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="22" fill="#9c4b33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">亥山</text>
+<line x1="850" y1="315" x2="850" y2="250" stroke="none" stroke-width="0" opacity="1" stroke-linecap="round"/>
+<text x="650" y="950" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#a67c33" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">两条管道都从盘心阀门经过；沿箭头走到放大卡槽——中间那格就是本讲要立的乾山</text></svg>

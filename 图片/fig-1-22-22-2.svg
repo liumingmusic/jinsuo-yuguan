@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 900" width="1500" height="900">
+<defs>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="currentColor"/></marker>
+<marker id="dot" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6"><circle cx="4" cy="4" r="3" fill="currentColor"/></marker>
+</defs>
+<rect width="1500" height="900" fill="#f7f2e4"/>
+<rect width="1500" height="900" fill="#efe6d0" opacity="0.35"/>
+<rect width="1500" height="900" filter="url(#grain)" opacity="0.55"/>
+<rect x="34" y="34" width="1432" height="832" fill="none" stroke="#c3b79b" stroke-width="1.6"/>
+<rect x="46" y="46" width="1408" height="808" fill="none" stroke="#c3b79b" stroke-width="0.8" opacity="0.75"/>
+<line x1="34" y1="34" x2="60" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="34" x2="34" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1466" y1="34" x2="1440" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1466" y1="34" x2="1466" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="866" x2="60" y2="866" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="866" x2="34" y2="840" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1466" y1="866" x2="1440" y2="866" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1466" y1="866" x2="1466" y2="840" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="500" y1="140" x2="500" y2="760" stroke="#c3b79b" stroke-width="1.6" opacity="1" stroke-linecap="round" stroke-dasharray="7 7"/>
+<line x1="1000" y1="140" x2="1000" y2="760" stroke="#c3b79b" stroke-width="1.6" opacity="1" stroke-linecap="round" stroke-dasharray="7 7"/>
+<path d="M240,340 Q240,260 250,240" fill="none" stroke="#9c4b33" stroke-width="2.4"/>
+<circle cx="280" cy="340" r="56" fill="#f6efdc" stroke="#a67c33" stroke-width="2.4" opacity="1"/>
+<line x1="280" y1="284" x2="280" y2="250" stroke="#9c4b33" stroke-width="2.2" opacity="1" stroke-linecap="round"/>
+<ellipse cx="258" cy="322" rx="4" ry="3" fill="#9c4b33"/>
+<ellipse cx="292" cy="330" rx="4" ry="3" fill="#9c4b33"/>
+<ellipse cx="270" cy="356" rx="4" ry="3" fill="#9c4b33"/>
+<ellipse cx="300" cy="352" rx="4" ry="3" fill="#9c4b33"/>
+<ellipse cx="278" cy="300" rx="4" ry="3" fill="#9c4b33"/>
+<text x="250" y="200" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#2b2a25" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">酉 · 老 · 仲秋八月</text>
+<text x="250" y="236" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="16" fill="#8d8471" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">成熟的人性</text>
+<text x="250" y="760" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="22" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">成熟</text>
+<path d="M690,420 A60,60 0 0 1 810,420 L790,430 L710,430 Z" fill="#fbf7ea" stroke="#2b2a25" stroke-width="2.4"/>
+<rect x="736" y="410" width="28" height="22" rx="0" fill="#fbf7ea" stroke="#2b2a25" stroke-width="2" opacity="1"/>
+<circle cx="750" cy="442" r="8" fill="#2b2a25" opacity="1"/>
+<path d="M660,380 A110,110 0 0 1 700,300" fill="none" stroke="#2f6076" stroke-width="1.8"/>
+<path d="M680,400 A80,80 0 0 1 712,340" fill="none" stroke="#2f6076" stroke-width="1.8"/>
+<polygon points="880,300 880,420 940,420 940,300" fill="none" stroke="#2b2a25" stroke-width="2.4" opacity="1"/>
+<text x="750" y="200" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#2b2a25" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">寺钟 · 天门之旁</text>
+<text x="750" y="236" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="16" fill="#8d8471" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">对高维能量的喜好</text>
+<text x="750" y="760" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="22" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">佛性</text>
+<path d="M1180,360 C1150,320 1200,290 1220,330 C1240,290 1290,320 1260,360 C1240,390 1220,410 1220,410 C1220,410 1200,390 1180,360" fill="#f4e7e0" stroke="#9c4b33" stroke-width="2.4"/>
+<line x1="1220" y1="300" x2="1220" y2="240" stroke="#2f6076" stroke-width="2.6" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#2f6076"/>
+<line x1="1220" y1="420" x2="1220" y2="480" stroke="#9c4b33" stroke-width="2.6" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#9c4b33"/>
+<text x="1220" y="200" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#2b2a25" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">本我 · 欲望</text>
+<text x="1220" y="236" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="16" fill="#8d8471" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">灵与肉</text>
+<text x="1220" y="760" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="22" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">本我</text>
+<text x="750" y="860" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#a67c33" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">三栏是同一个字的三种读法——熟了、响了、动了；先问落在哪一栏，再定桃花、佛缘还是纵欲</text></svg>

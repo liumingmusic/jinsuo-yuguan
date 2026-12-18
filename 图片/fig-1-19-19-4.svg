@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 900" width="1500" height="900">
+<defs>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="currentColor"/></marker>
+<marker id="dot" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6"><circle cx="4" cy="4" r="3" fill="currentColor"/></marker>
+</defs>
+<rect width="1500" height="900" fill="#f7f2e4"/>
+<rect width="1500" height="900" fill="#efe6d0" opacity="0.35"/>
+<rect width="1500" height="900" filter="url(#grain)" opacity="0.55"/>
+<rect x="34" y="34" width="1432" height="832" fill="none" stroke="#c3b79b" stroke-width="1.6"/>
+<rect x="46" y="46" width="1408" height="808" fill="none" stroke="#c3b79b" stroke-width="0.8" opacity="0.75"/>
+<line x1="34" y1="34" x2="60" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="34" x2="34" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1466" y1="34" x2="1440" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1466" y1="34" x2="1466" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="866" x2="60" y2="866" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="866" x2="34" y2="840" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1466" y1="866" x2="1440" y2="866" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1466" y1="866" x2="1466" y2="840" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="750" y1="120" x2="750" y2="800" stroke="#c3b79b" stroke-width="2" opacity="1" stroke-linecap="round"/>
+<circle cx="330" cy="380" r="52" fill="none" stroke="#2b2a25" stroke-width="2.6"/>
+<path d="M295,395 Q330,430 365,395" fill="none" stroke="#2b2a25" stroke-width="2"/>
+<circle cx="318" cy="372" r="4" fill="#2b2a25" opacity="1"/>
+<circle cx="344" cy="372" r="4" fill="#2b2a25" opacity="1"/>
+<path d="M300,420 Q310,452 330,448 Q350,452 360,420" fill="none" stroke="#9c4b33" stroke-width="2"/>
+<text x="330" y="300" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="18" fill="#8d8471" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">蜷着 · 难受</text>
+<path d="M270,480 Q290,460 310,486 Q330,502 352,478 Q368,462 386,484" fill="none" stroke="#9c4b33" stroke-width="2.2"/>
+<text x="330" y="516" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="16" fill="#9c4b33" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">积食 · 绞痛</text>
+<rect x="430" y="430" width="60" height="90" rx="0" fill="none" stroke="#2b2a25" stroke-width="2.2" opacity="1"/>
+<rect x="442" y="414" width="36" height="18" rx="0" fill="none" stroke="#2b2a25" stroke-width="2" opacity="1"/>
+<text x="460" y="552" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="14" fill="#8d8471" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">空奶瓶</text>
+<line x1="330" y1="580" x2="330" y2="640" stroke="#9c4b33" stroke-width="2.8" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#9c4b33"/>
+<path d="M265.0,730.0 Q293.6,686.0 314.4,650.0 Q330.0,680.4 350.8,659.6 Q374.2,696.4 395.0,730.0 Z" fill="#f4e7e0" stroke="#9c4b33" stroke-width="2.4" opacity="1"/>
+<text x="330" y="760" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#9c4b33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">见砂</text>
+<text x="330" y="190" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="24" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">气不足</text>
+<text x="160" y="230" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="18" fill="#2b2a25" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">肠绞痛、积食</text><text x="160" y="260" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="18" fill="#2b2a25" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">难受而哭</text>
+<text x="330" y="840" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#9c4b33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">气虚神弱</text>
+<circle cx="1120" cy="380" r="52" fill="none" stroke="#2b2a25" stroke-width="2.6" opacity="1"/>
+<circle cx="1108" cy="372" r="5" fill="#2b2a25" opacity="1"/>
+<circle cx="1134" cy="372" r="5" fill="#2b2a25" opacity="1"/>
+<line x1="1112" y1="398" x2="1130" y2="398" stroke="#2b2a25" stroke-width="2" opacity="1" stroke-linecap="round"/>
+<line x1="1120.0" y1="440.0" x2="1120.0" y2="466.0" stroke="#2f6076" stroke-width="1.8" opacity="1" stroke-linecap="round"/>
+<line x1="1077.573593128807" y1="422.42640687119285" x2="1059.1888168179569" y2="440.81118318204307" stroke="#2f6076" stroke-width="1.8" opacity="1" stroke-linecap="round"/>
+<line x1="1060.0" y1="380.0" x2="1034.0" y2="380.0" stroke="#2f6076" stroke-width="1.8" opacity="1" stroke-linecap="round"/>
+<line x1="1077.5735931288073" y1="337.57359312880715" x2="1059.1888168179569" y2="319.18881681795693" stroke="#2f6076" stroke-width="1.8" opacity="1" stroke-linecap="round"/>
+<line x1="1120.0" y1="320.0" x2="1120.0" y2="294.0" stroke="#2f6076" stroke-width="1.8" opacity="1" stroke-linecap="round"/>
+<line x1="1162.4264068711927" y1="337.57359312880715" x2="1180.8111831820431" y2="319.18881681795693" stroke="#2f6076" stroke-width="1.8" opacity="1" stroke-linecap="round"/>
+<line x1="1180.0" y1="380.0" x2="1206.0" y2="380.0" stroke="#2f6076" stroke-width="1.8" opacity="1" stroke-linecap="round"/>
+<line x1="1162.4264068711927" y1="422.42640687119285" x2="1180.8111831820431" y2="440.81118318204307" stroke="#2f6076" stroke-width="1.8" opacity="1" stroke-linecap="round"/>
+<text x="1120" y="300" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="18" fill="#8d8471" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">睁眼 · 精神</text>
+<rect x="1210" y="440" width="56" height="90" rx="0" fill="none" stroke="#2b2a25" stroke-width="2.2" opacity="1"/>
+<rect x="1222" y="414" width="32" height="18" rx="0" fill="none" stroke="#2b2a25" stroke-width="2" opacity="1"/>
+<ellipse cx="1238" cy="438" rx="14" ry="6" fill="#8d8471" opacity="0.4"/>
+<text x="1238" y="552" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="14" fill="#8d8471" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">倒扣的奶瓶</text>
+<line x1="1120" y1="580" x2="1120" y2="640" stroke="#2f6076" stroke-width="2.8" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#2f6076"/>
+<ellipse cx="1120" cy="710" rx="80" ry="34" fill="#e6eef0" stroke="#2f6076" stroke-width="2.4"/>
+<path d="M1055,702.0 Q1087.5,700.7 1120.0,702.0 T1185.0,702.0" fill="none" stroke="#2f6076" stroke-width="2" opacity="1" stroke-linecap="round"/><path d="M1055,710.0 Q1087.5,708.7 1120.0,710.0 T1185.0,710.0" fill="none" stroke="#2f6076" stroke-width="2" opacity="1" stroke-linecap="round"/>
+<text x="1120" y="780" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#2f6076" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">见水</text>
+<text x="1120" y="190" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="24" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">气太足</text>
+<text x="1290" y="230" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="18" fill="#2b2a25" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">神满不思睡</text><text x="1290" y="260" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="18" fill="#2b2a25" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">不饿也哭</text>
+<text x="1120" y="840" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#2f6076" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">气足神足</text>
+<text x="750" y="880" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#a67c33" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">夜啼分气虚与气足两个极端——先看清是哪一种</text></svg>

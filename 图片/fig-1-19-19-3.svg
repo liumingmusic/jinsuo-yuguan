@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 1000" width="1300" height="1000">
+<defs>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="currentColor"/></marker>
+<marker id="dot" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6"><circle cx="4" cy="4" r="3" fill="currentColor"/></marker>
+</defs>
+<rect width="1300" height="1000" fill="#f7f2e4"/>
+<rect width="1300" height="1000" fill="#efe6d0" opacity="0.35"/>
+<rect width="1300" height="1000" filter="url(#grain)" opacity="0.55"/>
+<rect x="34" y="34" width="1232" height="932" fill="none" stroke="#c3b79b" stroke-width="1.6"/>
+<rect x="46" y="46" width="1208" height="908" fill="none" stroke="#c3b79b" stroke-width="0.8" opacity="0.75"/>
+<line x1="34" y1="34" x2="60" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="34" x2="34" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="34" x2="1240" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="34" x2="1266" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="966" x2="60" y2="966" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="966" x2="34" y2="940" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="966" x2="1240" y2="966" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="966" x2="1266" y2="940" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<text x="1238" y="948" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="16" fill="#8d8471" text-anchor="end" font-weight="400" letter-spacing="1" opacity="1">分层：中心 → 内圈 → 五格 → 盘缘</text>
+<circle cx="620" cy="480" r="290" fill="#fbf7ea" stroke="#c3b79b" stroke-width="2.6" opacity="1"/>
+<polygon points="578,450 610,432 654,446 664,486 638,520 592,514 574,480,578,450" fill="#f4e7e0" stroke="#9c4b33" stroke-width="2.6" opacity="1"/>
+<text x="620" y="489" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="24" fill="#9c4b33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">亥</text>
+<text x="620" y="402" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#9c4b33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">核 · 骸骨</text>
+<text x="620" y="576" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#2b2a25" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">收藏</text>
+<text x="532" y="546" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#2b2a25" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">内敛</text>
+<text x="708" y="546" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#2b2a25" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">内耗</text>
+<path d="M885.0,480.0 A265,265 0 0 1 701.9,732.0 L666.4,622.7 A150,150 0 0 0 770.0,480.0 Z" fill="#e6eef0" stroke="#2f6076" stroke-width="1.8" opacity="1" stroke-linejoin="round"/>
+<path d="M751.8484838468642,600.5 Q768.8,598.9 785.8,600.5 T819.8,600.5" fill="none" stroke="#2f6076" stroke-width="2" opacity="1" stroke-linecap="round"/><path d="M751.8484838468642,610.5 Q768.8,608.9 785.8,610.5 T819.8,610.5" fill="none" stroke="#2f6076" stroke-width="2" opacity="1" stroke-linecap="round"/>
+<text x="718.7000733137436" y="557.7098007796817" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="15" fill="#2f6076" text-anchor="middle" font-weight="500" letter-spacing="0" opacity="1">悬河 · 天门</text>
+<path d="M701.9,732.0 A265,265 0 0 1 405.6,635.8 L498.6,568.2 A150,150 0 0 0 666.4,622.7 Z" fill="#fbf7ea" stroke="#2b2a25" stroke-width="1.8" opacity="1" stroke-linejoin="round"/>
+<polygon points="524.6515161531357,692.9665858405065 556.6515161531357,652.9665858405065 588.6515161531357,692.9665858405065,524.6515161531357,692.9665858405065" fill="none" stroke="#2b2a25" stroke-width="2.2" opacity="1"/>
+<text x="582.2999266862564" y="602.0288949880087" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="15" fill="#2b2a25" text-anchor="middle" font-weight="500" letter-spacing="0" opacity="1">寺院 · 水地</text>
+<path d="M405.6,635.8 A265,265 0 0 1 405.6,324.2 L498.6,391.8 A150,150 0 0 0 498.6,568.2 Z" fill="#fbf7ea" stroke="#9c4b33" stroke-width="1.8" opacity="1" stroke-linejoin="round"/>
+<path d="M415.0,460.0 C429.0,484.0 425.0,498.0 415.0,498.0 C405.0,498.0 401.0,484.0 415.0,460.0 Z" fill="none" stroke="#9c4b33" stroke-width="2"/>
+<text x="498.0" y="486.0" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="15" fill="#9c4b33" text-anchor="middle" font-weight="500" letter-spacing="0" opacity="1">头 · 肾 · 血液</text>
+<path d="M405.6,324.2 A265,265 0 0 1 701.9,228.0 L666.4,337.3 A150,150 0 0 0 498.6,391.8 Z" fill="#e6eef0" stroke="#2f6076" stroke-width="1.8" opacity="1" stroke-linejoin="round"/>
+<path d="M556.6515161531358,265.03341415949353 C570.6515161531358,289.03341415949353 566.6515161531358,303.03341415949353 556.6515161531358,303.03341415949353 C546.6515161531358,303.03341415949353 542.6515161531358,289.03341415949353 556.6515161531358,265.03341415949353 Z" fill="#e6eef0" stroke="#2f6076" stroke-width="2"/>
+<text x="582.2999266862564" y="369.97110501199126" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="15" fill="#2f6076" text-anchor="middle" font-weight="500" letter-spacing="0" opacity="1">阴水</text>
+<path d="M701.9,228.0 A265,265 0 0 1 885.0,480.0 L770.0,480.0 A150,150 0 0 0 666.4,337.3 Z" fill="#fbf7ea" stroke="#2b2a25" stroke-width="1.8" opacity="1" stroke-linejoin="round"/>
+<circle cx="785.8484838468643" cy="359.504023280043" r="24" fill="none" stroke="#2b2a25" stroke-width="2.2" opacity="1" stroke-dasharray="5 5"/>
+<text x="718.7000733137436" y="414.2901992203183" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="15" fill="#2b2a25" text-anchor="middle" font-weight="500" letter-spacing="0" opacity="1">玄武</text>
+<path d="M834.389503509361,635.7630918575054 C924.389503509361,675.7630918575054 964.389503509361,725.7630918575054 984.389503509361,775.7630918575054" fill="none" stroke="#8d8471" stroke-width="2" stroke-dasharray="7 7"/>
+<polygon points="964.389503509361,765.7630918575054 964.389503509361,835.7630918575054 1004.389503509361,835.7630918575054 1004.389503509361,765.7630918575054" fill="none" stroke="#2b2a25" stroke-width="2.2" opacity="1"/>
+<path d="M1004.389503509361,765.7630918575054 A40,70 0 0 0 1004.389503509361,835.7630918575054" fill="none" stroke="#8d8471" stroke-width="1.8"/>
+<text x="874.389503509361" y="725.7630918575054" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="16" fill="#8d8471" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">看不见、暗中、深藏</text>
+<text x="650" y="950" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#a67c33" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">先看盘心硬核——亥的本义是收藏后的坚硬内核；玄武是亥最关键的隐藏面</text></svg>

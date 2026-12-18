@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 1000" width="1300" height="1000">
+<defs>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="currentColor"/></marker>
+<marker id="dot" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6"><circle cx="4" cy="4" r="3" fill="currentColor"/></marker>
+</defs>
+<rect width="1300" height="1000" fill="#f7f2e4"/>
+<rect width="1300" height="1000" fill="#efe6d0" opacity="0.35"/>
+<rect width="1300" height="1000" filter="url(#grain)" opacity="0.55"/>
+<rect x="34" y="34" width="1232" height="932" fill="none" stroke="#c3b79b" stroke-width="1.6"/>
+<rect x="46" y="46" width="1208" height="908" fill="none" stroke="#c3b79b" stroke-width="0.8" opacity="0.75"/>
+<line x1="34" y1="34" x2="60" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="34" x2="34" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="34" x2="1240" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="34" x2="1266" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="966" x2="60" y2="966" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="966" x2="34" y2="940" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="966" x2="1240" y2="966" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="966" x2="1266" y2="940" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<path d="M610,200 C580,160 640,120 660,170 C680,120 740,160 710,200 C690,232 660,255 660,255 C660,255 630,232 610,200" fill="#f6efdc" stroke="#a67c33" stroke-width="2.6"/>
+<circle cx="660" cy="180" r="30" fill="#f6efdc" stroke="#a67c33" stroke-width="1.6" opacity="0.6"/>
+<text x="660" y="110" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">以善为本 · 心有暖阳</text>
+<line x1="660" y1="255" x2="660" y2="330" stroke="#a67c33" stroke-width="1.8" opacity="1" stroke-linecap="round"/>
+<polygon points="600,330 720,330 672,400 648,400,600,330" fill="#fbf7ea" stroke="#2b2a25" stroke-width="2.4" opacity="1"/>
+<text x="760" y="370" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#2b2a25" text-anchor="start" font-weight="500" letter-spacing="1" opacity="1">言由心生</text>
+<path d="M610,480 Q660,450 710,480 Q700,530 660,545 Q620,530 610,480" fill="#f4e7e0" stroke="#9c4b33" stroke-width="2.4"/>
+<line x1="630" y1="500" x2="690" y2="500" stroke="#9c4b33" stroke-width="2" opacity="1" stroke-linecap="round"/>
+<text x="800" y="520" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#9c4b33" text-anchor="start" font-weight="500" letter-spacing="1" opacity="1">口才 · 表达</text>
+<path d="M620,560 Q520,600 440,650 M700,560 Q780,600 860,650" fill="none" stroke="#8d8471" stroke-width="1.6"/>
+<circle cx="400" cy="689.6" r="10.4" fill="none" stroke="#2b2a25" stroke-width="1.8"/><line x1="400" y1="700.0" x2="400" y2="729.6" stroke="#2b2a25" stroke-width="2.0" opacity="1" stroke-linecap="round"/><line x1="400" y1="707.2" x2="376.0" y2="724.8" stroke="#2b2a25" stroke-width="1.7600000000000002" opacity="1" stroke-linecap="round"/><line x1="400" y1="707.2" x2="424.0" y2="723.2" stroke="#2b2a25" stroke-width="1.7600000000000002" opacity="1" stroke-linecap="round"/><line x1="400" y1="729.6" x2="385.6" y2="760" stroke="#2b2a25" stroke-width="2.0" opacity="1" stroke-linecap="round"/><line x1="400" y1="729.6" x2="414.4" y2="760" stroke="#2b2a25" stroke-width="2.0" opacity="1" stroke-linecap="round"/>
+<circle cx="560" cy="694.0" r="9.8" fill="none" stroke="#2b2a25" stroke-width="1.7"/><line x1="560" y1="703.75" x2="560" y2="731.5" stroke="#2b2a25" stroke-width="1.875" opacity="1" stroke-linecap="round"/><line x1="560" y1="710.5" x2="543.5" y2="734.5" stroke="#2b2a25" stroke-width="1.6500000000000001" opacity="1" stroke-linecap="round"/><line x1="560" y1="710.5" x2="576.5" y2="734.5" stroke="#2b2a25" stroke-width="1.6500000000000001" opacity="1" stroke-linecap="round"/><line x1="560" y1="731.5" x2="546.5" y2="760" stroke="#2b2a25" stroke-width="1.875" opacity="1" stroke-linecap="round"/><line x1="560" y1="731.5" x2="573.5" y2="760" stroke="#2b2a25" stroke-width="1.875" opacity="1" stroke-linecap="round"/>
+<text x="480" y="800" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="18" fill="#a67c33" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">如沐春风</text>
+<path d="M980,640 L1010,680 L1000,690 L1030,730" fill="none" stroke="#9c4b33" stroke-width="2.2"/>
+<line x1="1008" y1="676" x2="1022" y2="664" stroke="#9c4b33" stroke-width="1.8" opacity="1" stroke-linecap="round"/>
+<line x1="1028" y1="726" x2="1044" y2="716" stroke="#9c4b33" stroke-width="1.8" opacity="1" stroke-linecap="round"/>
+<path d="M1090,760 C1070,735 1100,712 1115,735 C1130,712 1160,735 1140,760 C1128,775 1115,785 1115,785 C1115,785 1102,775 1090,760" fill="none" stroke="#9c4b33" stroke-width="2.2"/>
+<line x1="1030" y1="730" x2="1088" y2="762" stroke="#9c4b33" stroke-width="1.8" opacity="1" stroke-linecap="round"/>
+<text x="1115" y="830" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="18" fill="#9c4b33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">刀子嘴＝刀子心</text>
+<text x="650" y="950" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#a67c33" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">线从心里出来、经漏斗再出口——辛山不是练嘴，是修心</text></svg>

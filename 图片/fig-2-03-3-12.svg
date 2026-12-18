@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 1000" width="1300" height="1000">
+<defs>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="currentColor"/></marker>
+<marker id="dot" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6"><circle cx="4" cy="4" r="3" fill="currentColor"/></marker>
+</defs>
+<rect width="1300" height="1000" fill="#f7f2e4"/>
+<rect width="1300" height="1000" fill="#efe6d0" opacity="0.35"/>
+<rect width="1300" height="1000" filter="url(#grain)" opacity="0.55"/>
+<rect x="34" y="34" width="1232" height="932" fill="none" stroke="#c3b79b" stroke-width="1.6"/>
+<rect x="46" y="46" width="1208" height="908" fill="none" stroke="#c3b79b" stroke-width="0.8" opacity="0.75"/>
+<line x1="34" y1="34" x2="60" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="34" x2="34" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="34" x2="1240" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="34" x2="1266" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="966" x2="60" y2="966" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="966" x2="34" y2="940" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="966" x2="1240" y2="966" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="966" x2="1266" y2="940" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<text x="1238" y="948" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="16" fill="#8d8471" text-anchor="end" font-weight="400" letter-spacing="1" opacity="1">构图按要点：左摊坤水（大） · 右摊乙水（小）</text>
+<ellipse cx="480" cy="620" rx="230" ry="110" fill="#e6eef0" stroke="#2f6076" stroke-width="2.6"/>
+<ellipse cx="760" cy="640" rx="150" ry="78" fill="#e6eef0" stroke="#2f6076" stroke-width="2.2"/>
+<path d="M300,590.0 Q380.0,588.4 460.0,590.0 T620.0,590.0" fill="none" stroke="#2f6076" stroke-width="2.2" opacity="1" stroke-linecap="round"/><path d="M300,600.0 Q380.0,598.4 460.0,600.0 T620.0,600.0" fill="none" stroke="#2f6076" stroke-width="2.2" opacity="1" stroke-linecap="round"/>
+<path d="M660,620.0 Q710.0,618.7 760.0,620.0 T860.0,620.0" fill="none" stroke="#2f6076" stroke-width="2" opacity="1" stroke-linecap="round"/><path d="M660,628.0 Q710.0,626.7 760.0,628.0 T860.0,628.0" fill="none" stroke="#2f6076" stroke-width="2" opacity="1" stroke-linecap="round"/>
+<text x="420" y="500" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="24" fill="#2f6076" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">坤水</text>
+<text x="790" y="540" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="24" fill="#2f6076" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">乙水</text>
+<text x="620" y="720" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="22" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">超级迷信</text>
+<rect x="318" y="800" width="124" height="52" rx="0" fill="#fbf7ea" stroke="#a67c33" stroke-width="1.8" opacity="1"/>
+<text x="380" y="833" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">巫婆神汉</text>
+<rect x="488" y="800" width="124" height="52" rx="0" fill="#fbf7ea" stroke="#a67c33" stroke-width="1.8" opacity="1"/>
+<text x="550" y="833" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">自己修丹道</text>
+<rect x="658" y="800" width="124" height="52" rx="0" fill="#fbf7ea" stroke="#a67c33" stroke-width="1.8" opacity="1"/>
+<text x="720" y="833" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">开天眼</text>
+<path d="M540,300 Q650,230 760,300 Q650,370 540,300" fill="#fbf7ea" stroke="#2b2a25" stroke-width="2.4"/>
+<circle cx="650" cy="300" r="34" fill="none" stroke="#2b2a25" stroke-width="2" opacity="1"/>
+<circle cx="650" cy="300" r="14" fill="#a67c33" stroke="#a67c33" stroke-width="2" opacity="1"/>
+<text x="650" y="210" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#8d8471" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">重叠处才到这一步</text>
+<text x="650" y="950" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#a67c33" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">先找到坤、乙两片水的交界处——单见一片，到不了「超级迷信」这一步</text></svg>

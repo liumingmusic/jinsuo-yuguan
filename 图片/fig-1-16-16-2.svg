@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 1000" width="1300" height="1000">
+<defs>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="currentColor"/></marker>
+<marker id="dot" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6"><circle cx="4" cy="4" r="3" fill="currentColor"/></marker>
+</defs>
+<rect width="1300" height="1000" fill="#f7f2e4"/>
+<rect width="1300" height="1000" fill="#efe6d0" opacity="0.35"/>
+<rect width="1300" height="1000" filter="url(#grain)" opacity="0.55"/>
+<rect x="34" y="34" width="1232" height="932" fill="none" stroke="#c3b79b" stroke-width="1.6"/>
+<rect x="46" y="46" width="1208" height="908" fill="none" stroke="#c3b79b" stroke-width="0.8" opacity="0.75"/>
+<line x1="34" y1="34" x2="60" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="34" x2="34" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="34" x2="1240" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="34" x2="1266" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="966" x2="60" y2="966" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="966" x2="34" y2="940" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="966" x2="1240" y2="966" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="966" x2="1266" y2="940" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<rect x="180" y="300" width="260" height="44" rx="0" fill="none" stroke="#2b2a25" stroke-width="2.4" opacity="1"/>
+<circle cx="310" cy="322" r="10" fill="#f4e7e0" stroke="#9c4b33" stroke-width="2.2" opacity="1"/>
+<text x="310" y="388" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="21" fill="#9c4b33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">先天之根 · 水源</text>
+<line x1="440" y1="322" x2="560" y2="322" stroke="#2b2a25" stroke-width="8" opacity="1" stroke-linecap="round"/>
+<line x1="440" y1="322" x2="560" y2="322" stroke="#2f6076" stroke-width="4" opacity="1" stroke-linecap="round"/>
+<rect x="596" y="240" width="48" height="70" rx="0" fill="#fbf7ea" stroke="#2b2a25" stroke-width="2.6" opacity="1"/>
+<path d="M596,270 L716,300 L716,326 L596,300 Z" fill="#fbf7ea" stroke="#2b2a25" stroke-width="2.6"/>
+<circle cx="720" cy="314" r="13" fill="none" stroke="#2b2a25" stroke-width="2.6" opacity="1"/>
+<text x="660" y="376" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="22" fill="#2f6076" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">用神</text>
+<path d="M650,320 C664,450 676,520 680,580" fill="none" stroke="#2f6076" stroke-width="3" opacity="0.85"/>
+<path d="M690,320 C704,450 716,520 720,580" fill="none" stroke="#2f6076" stroke-width="3" opacity="0.85"/>
+<path d="M730,320 C744,450 756,520 760,580" fill="none" stroke="#2f6076" stroke-width="3" opacity="0.85"/>
+<rect x="560" y="600" width="300" height="110" rx="0" fill="none" stroke="#2b2a25" stroke-width="2.6" opacity="1"/>
+<line x1="560" y1="640" x2="860" y2="640" stroke="#2f6076" stroke-width="2" opacity="1" stroke-linecap="round"/>
+<path d="M700,655.0 Q735.0,653.4 770.0,655.0 T840.0,655.0" fill="none" stroke="#2f6076" stroke-width="2" opacity="0.9" stroke-linecap="round"/><path d="M700,665.0 Q735.0,663.4 770.0,665.0 T840.0,665.0" fill="none" stroke="#2f6076" stroke-width="2" opacity="0.9" stroke-linecap="round"/>
+<ellipse cx="790" cy="680" rx="40" ry="12" fill="#8d8471" opacity="0.4"/>
+<text x="710" y="760" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="18" fill="#9c4b33" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">水源不纯，出来还是脏水</text>
+<line x1="620" y1="210" x2="620" y2="250" stroke="#a67c33" stroke-width="3" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#a67c33"/>
+<line x1="700" y1="200" x2="900" y2="260" stroke="#a67c33" stroke-width="3" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#a67c33"/>
+<line x1="540" y1="200" x2="330" y2="280" stroke="#a67c33" stroke-width="3" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#a67c33"/>
+<rect x="930" y="260" width="170" height="130" rx="0" fill="#fbf7ea" stroke="#2b2a25" stroke-width="2.6" opacity="1"/>
+<path d="M950,320.0 Q982.5,318.4 1015.0,320.0 T1080.0,320.0" fill="none" stroke="#2f6076" stroke-width="2" opacity="1" stroke-linecap="round"/><path d="M950,330.0 Q982.5,328.4 1015.0,330.0 T1080.0,330.0" fill="none" stroke="#2f6076" stroke-width="2" opacity="1" stroke-linecap="round"/>
+<text x="1015" y="430" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="21" fill="#2f6076" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">对宫 · 后劲</text>
+<text x="650" y="950" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#a67c33" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">三点不是三处各放一件：中央定「调什么」，右上决定补不补后劲，左侧盯水源纯不纯</text></svg>

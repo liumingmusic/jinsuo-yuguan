@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 700" width="1600" height="700">
+<defs>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="currentColor"/></marker>
+<marker id="dot" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6"><circle cx="4" cy="4" r="3" fill="currentColor"/></marker>
+</defs>
+<rect width="1600" height="700" fill="#f7f2e4"/>
+<rect width="1600" height="700" fill="#efe6d0" opacity="0.35"/>
+<rect width="1600" height="700" filter="url(#grain)" opacity="0.55"/>
+<rect x="34" y="34" width="1532" height="632" fill="none" stroke="#c3b79b" stroke-width="1.6"/>
+<rect x="46" y="46" width="1508" height="608" fill="none" stroke="#c3b79b" stroke-width="0.8" opacity="0.75"/>
+<line x1="34" y1="34" x2="60" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="34" x2="34" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1566" y1="34" x2="1540" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1566" y1="34" x2="1566" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="666" x2="60" y2="666" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="666" x2="34" y2="640" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1566" y1="666" x2="1540" y2="666" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1566" y1="666" x2="1566" y2="640" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<rect x="90" y="230" width="230" height="110" rx="0" fill="#f4e7e0" stroke="#9c4b33" stroke-width="2.4" opacity="1"/>
+<text x="205.0" y="295" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#9c4b33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">巳山见水</text>
+<line x1="320" y1="285" x2="358" y2="285" stroke="#2b2a25" stroke-width="3" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#2b2a25"/>
+<rect x="360" y="230" width="230" height="110" rx="0" fill="#e6eef0" stroke="#2f6076" stroke-width="2.4" opacity="1"/>
+<text x="475.0" y="295" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#2f6076" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">能量叠加</text>
+<line x1="590" y1="285" x2="628" y2="285" stroke="#2b2a25" stroke-width="3" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#2b2a25"/>
+<rect x="630" y="230" width="230" height="110" rx="0" fill="#e6eef0" stroke="#2f6076" stroke-width="2.4" opacity="1"/>
+<text x="745.0" y="295" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#2f6076" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">交给丙火</text>
+<line x1="860" y1="285" x2="898" y2="285" stroke="#2b2a25" stroke-width="3" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#2b2a25"/>
+<rect x="900" y="230" width="230" height="110" rx="0" fill="#e6eef0" stroke="#2f6076" stroke-width="2.4" opacity="1"/>
+<text x="1015.0" y="295" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#2f6076" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">火性上炎</text>
+<line x1="1130" y1="285" x2="1168" y2="285" stroke="#2b2a25" stroke-width="3" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#2b2a25"/>
+<rect x="1170" y="230" width="230" height="110" rx="0" fill="#e6eef0" stroke="#2f6076" stroke-width="2.4" opacity="1"/>
+<text x="1285.0" y="295" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#2f6076" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">发炎</text>
+<line x1="1360" y1="285" x2="1416" y2="285" stroke="#2b2a25" stroke-width="3" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#2b2a25"/>
+<line x1="1416" y1="285" x2="1480" y2="140" stroke="#9c4b33" stroke-width="2.4" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#9c4b33"/>
+<rect x="1480" y="114" width="200" height="52" rx="0" fill="#f4e7e0" stroke="#9c4b33" stroke-width="2" opacity="1"/>
+<text x="1580" y="147" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#9c4b33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">甲亢／甲状腺</text>
+<line x1="1416" y1="285" x2="1480" y2="260" stroke="#9c4b33" stroke-width="2.4" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#9c4b33"/>
+<rect x="1480" y="234" width="200" height="52" rx="0" fill="#f4e7e0" stroke="#9c4b33" stroke-width="2" opacity="1"/>
+<text x="1580" y="267" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#9c4b33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">男痔疮</text>
+<line x1="1416" y1="285" x2="1480" y2="380" stroke="#9c4b33" stroke-width="2.4" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#9c4b33"/>
+<rect x="1480" y="354" width="200" height="52" rx="0" fill="#f4e7e0" stroke="#9c4b33" stroke-width="2" opacity="1"/>
+<text x="1580" y="387" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#9c4b33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">女咽喉</text>
+<path d="M1460,420 C800,560 400,560 210,360" fill="none" stroke="#2f6076" stroke-width="2" stroke-dasharray="8 7"/>
+<line x1="228" y1="385" x2="210" y2="356" stroke="#2f6076" stroke-width="2.4" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#2f6076"/>
+<text x="560" y="590" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="18" fill="#2f6076" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">甲状腺／阑尾：两端论</text>
+<text x="800" y="660" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#a67c33" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">顺箭头一路推到「发炎」，再顺回折弧线认出两端论</text></svg>

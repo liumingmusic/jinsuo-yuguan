@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 700" width="1600" height="700">
+<defs>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="currentColor"/></marker>
+<marker id="dot" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6"><circle cx="4" cy="4" r="3" fill="currentColor"/></marker>
+</defs>
+<rect width="1600" height="700" fill="#f7f2e4"/>
+<rect width="1600" height="700" fill="#efe6d0" opacity="0.35"/>
+<rect width="1600" height="700" filter="url(#grain)" opacity="0.55"/>
+<rect x="34" y="34" width="1532" height="632" fill="none" stroke="#c3b79b" stroke-width="1.6"/>
+<rect x="46" y="46" width="1508" height="608" fill="none" stroke="#c3b79b" stroke-width="0.8" opacity="0.75"/>
+<line x1="34" y1="34" x2="60" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="34" x2="34" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1566" y1="34" x2="1540" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1566" y1="34" x2="1566" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="666" x2="60" y2="666" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="666" x2="34" y2="640" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1566" y1="666" x2="1540" y2="666" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1566" y1="666" x2="1566" y2="640" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="800" y1="130" x2="800" y2="560" stroke="#a67c33" stroke-width="2.2" opacity="1" stroke-linecap="round"/>
+<text x="800" y="110" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="21" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">砂水是能量指标</text>
+<rect x="120" y="180" width="620" height="340" rx="0" fill="#fbf7ea" stroke="#c3b79b" stroke-width="2.4" opacity="1"/>
+<rect x="180" y="300" width="110" height="90" rx="0" fill="#fbf7ea" stroke="#2f6076" stroke-width="2.2" opacity="1"/>
+<text x="235" y="352" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="16" fill="#2f6076" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">工位1</text>
+<line x1="290" y1="345" x2="350" y2="345" stroke="#2f6076" stroke-width="2.6" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#2f6076"/>
+<rect x="350" y="300" width="110" height="90" rx="0" fill="#fbf7ea" stroke="#2f6076" stroke-width="2.2" opacity="1"/>
+<text x="405" y="352" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="16" fill="#2f6076" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">工位2</text>
+<line x1="460" y1="345" x2="520" y2="345" stroke="#2f6076" stroke-width="2.6" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#2f6076"/>
+<rect x="520" y="300" width="110" height="90" rx="0" fill="#fbf7ea" stroke="#2f6076" stroke-width="2.2" opacity="1"/>
+<text x="575" y="352" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="16" fill="#2f6076" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">工位3</text>
+<rect x="660" y="300" width="60" height="90" rx="0" fill="#f6efdc" stroke="#a67c33" stroke-width="2.2" opacity="1"/>
+<text x="690" y="352" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="15" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="0" opacity="1">良品</text>
+<line x1="630" y1="345" x2="658" y2="345" stroke="#a67c33" stroke-width="2.6" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#a67c33"/>
+<text x="430" y="580" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#2f6076" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">见水 · 体系有理 · 各司其职 · 环境和谐</text>
+<rect x="880" y="180" width="620" height="340" rx="0" fill="#fbf7ea" stroke="#c3b79b" stroke-width="2.4" opacity="1"/>
+<rect x="940" y="240" width="130" height="110" rx="0" fill="#f4e7e0" stroke="#9c4b33" stroke-width="2.2" opacity="1"/>
+<text x="1005" y="300" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="14" fill="#9c4b33" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">工人坐领导位</text>
+<rect x="1130" y="300" width="90" height="60" rx="0" fill="#fbf7ea" stroke="#2b2a25" stroke-width="2" opacity="1"/>
+<text x="1175" y="336" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="14" fill="#8d8471" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">工位</text>
+<ellipse cx="1090" cy="250" rx="14" ry="9" fill="#f4e7e0" stroke="#9c4b33" stroke-width="1.6"/>
+<ellipse cx="1110" cy="265" rx="14" ry="9" fill="#f4e7e0" stroke="#9c4b33" stroke-width="1.6"/>
+<ellipse cx="1080" cy="270" rx="14" ry="9" fill="#f4e7e0" stroke="#9c4b33" stroke-width="1.6"/>
+<text x="1120" y="240" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="14" fill="#9c4b33" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">零件堆堵通道</text>
+<rect x="1300" y="300" width="60" height="90" rx="0" fill="none" stroke="#9c4b33" stroke-width="2.2" opacity="1"/>
+<text x="1330" y="352" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="14" fill="#9c4b33" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">残次品</text>
+<text x="1330" y="420" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="14" fill="#9c4b33" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">鼻炎 · 结节 · 肠胃肝病</text>
+<line x1="1440" y1="200" x2="1440" y2="260" stroke="#9c4b33" stroke-width="3" opacity="1" stroke-linecap="round"/>
+<line x1="1440" y1="200" x2="1480" y2="200" stroke="#9c4b33" stroke-width="3" opacity="1" stroke-linecap="round"/>
+<text x="1460" y="190" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="13" fill="#9c4b33" text-anchor="end" font-weight="400" letter-spacing="0" opacity="1">乾位缺角</text>
+<text x="1190" y="580" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#9c4b33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">见砂 · 体系畸形 · 角色混乱 · 无规矩无原则</text>
+<text x="800" y="650" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#a67c33" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">两座工坊设备一样，差别只在人各归其位还是角色错位——体系的理与畸形，一眼可见</text></svg>

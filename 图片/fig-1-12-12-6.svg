@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 1000" width="1300" height="1000">
+<defs>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="currentColor"/></marker>
+<marker id="dot" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6"><circle cx="4" cy="4" r="3" fill="currentColor"/></marker>
+</defs>
+<rect width="1300" height="1000" fill="#f7f2e4"/>
+<rect width="1300" height="1000" fill="#efe6d0" opacity="0.35"/>
+<rect width="1300" height="1000" filter="url(#grain)" opacity="0.55"/>
+<rect x="34" y="34" width="1232" height="932" fill="none" stroke="#c3b79b" stroke-width="1.6"/>
+<rect x="46" y="46" width="1208" height="908" fill="none" stroke="#c3b79b" stroke-width="0.8" opacity="0.75"/>
+<line x1="34" y1="34" x2="60" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="34" x2="34" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="34" x2="1240" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="34" x2="1266" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="966" x2="60" y2="966" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="966" x2="34" y2="940" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="966" x2="1240" y2="966" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="966" x2="1266" y2="940" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<text x="1238" y="948" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="16" fill="#8d8471" text-anchor="end" font-weight="400" letter-spacing="1" opacity="1">方位：上南下北</text>
+<rect x="370" y="180" width="560" height="560" rx="0" fill="#fbf7ea" stroke="#c3b79b" stroke-width="2.6" opacity="1"/>
+<polygon points="650,210 870,670 430,670 400,460" fill="none" stroke="#2b2a25" stroke-width="1.6" opacity="1"/>
+<rect x="600" y="410" width="100" height="70" rx="0" fill="#f6efdc" stroke="#a67c33" stroke-width="2" opacity="1"/>
+<text x="650" y="452" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="18" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">为官四问</text>
+<circle cx="650" cy="210" r="30" fill="#f6efdc" stroke="#a67c33" stroke-width="2" opacity="1"/><text x="650" y="218.4" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="24" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">离</text>
+<circle cx="400" cy="460" r="30" fill="#f6efdc" stroke="#a67c33" stroke-width="2" opacity="1"/><text x="400" y="468.4" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="24" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">震</text>
+<circle cx="430" cy="670" r="30" fill="#f6efdc" stroke="#a67c33" stroke-width="2" opacity="1"/><text x="430" y="678.4" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="24" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">艮</text>
+<circle cx="870" cy="670" r="30" fill="#f6efdc" stroke="#a67c33" stroke-width="2" opacity="1"/><text x="870" y="678.4" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="24" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">乾</text>
+<line x1="650" y1="210" x2="650" y2="445" stroke="#2b2a25" stroke-width="1.4" opacity="1" stroke-linecap="round"/>
+<line x1="400" y1="460" x2="600" y2="445" stroke="#2b2a25" stroke-width="1.4" opacity="1" stroke-linecap="round"/>
+<line x1="430" y1="670" x2="620" y2="480" stroke="#2b2a25" stroke-width="1.4" opacity="1" stroke-linecap="round"/>
+<line x1="870" y1="670" x2="700" y2="480" stroke="#2b2a25" stroke-width="1.4" opacity="1" stroke-linecap="round"/>
+<rect x="530" y="60" width="240" height="78" rx="0" fill="#fbf7ea" stroke="#c3b79b" stroke-width="1.6" opacity="1"/><text x="650.0" y="87" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#2b2a25" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">名气、开明与眼光</text>
+<rect x="60" y="408" width="230" height="78" rx="0" fill="#fbf7ea" stroke="#c3b79b" stroke-width="1.6" opacity="1"/><text x="175.0" y="435" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#2b2a25" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">执行力与实权</text>
+<rect x="60" y="700" width="260" height="78" rx="0" fill="#fbf7ea" stroke="#c3b79b" stroke-width="1.6" opacity="1"/><text x="190.0" y="727" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#2b2a25" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">群众基础与下属</text>
+<rect x="990" y="700" width="260" height="78" rx="0" fill="#fbf7ea" stroke="#c3b79b" stroke-width="1.6" opacity="1"/><text x="1120.0" y="727" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#2b2a25" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">作风与领导支持</text>
+<circle cx="415" cy="565" r="17" fill="none" stroke="#a67c33" stroke-width="2.4" opacity="1"/>
+<circle cx="415" cy="565" r="9" fill="none" stroke="#a67c33" stroke-width="1.8" opacity="1"/>
+<text x="385" y="625" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="16" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="0" opacity="1">震与艮</text>
+<text x="385" y="649" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="16" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="0" opacity="1">最容易混</text>
+<text x="650" y="950" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#a67c33" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">按四问挨个过：上面支不支持、自己干不干得动、下面配不配合、名声眼光行不行</text></svg>

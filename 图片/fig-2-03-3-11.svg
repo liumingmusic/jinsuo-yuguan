@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1300" width="1000" height="1300">
+<defs>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="currentColor"/></marker>
+<marker id="dot" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6"><circle cx="4" cy="4" r="3" fill="currentColor"/></marker>
+</defs>
+<rect width="1000" height="1300" fill="#f7f2e4"/>
+<rect width="1000" height="1300" fill="#efe6d0" opacity="0.35"/>
+<rect width="1000" height="1300" filter="url(#grain)" opacity="0.55"/>
+<rect x="34" y="34" width="932" height="1232" fill="none" stroke="#c3b79b" stroke-width="1.6"/>
+<rect x="46" y="46" width="908" height="1208" fill="none" stroke="#c3b79b" stroke-width="0.8" opacity="0.75"/>
+<line x1="34" y1="34" x2="60" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="34" x2="34" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="966" y1="34" x2="940" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="966" y1="34" x2="966" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="1266" x2="60" y2="1266" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="1266" x2="34" y2="1240" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="966" y1="1266" x2="940" y2="1266" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="966" y1="1266" x2="966" y2="1240" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<rect x="180" y="240" width="380" height="90" rx="0" fill="#fbf7ea" stroke="#2b2a25" stroke-width="2.2" opacity="1"/>
+<text x="370" y="280" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#2b2a25" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">震卦没劲</text>
+<line x1="180" y1="330" x2="180" y2="390" stroke="#2b2a25" stroke-width="1.6" opacity="1" stroke-linecap="round"/>
+<line x1="180" y1="360" x2="310" y2="400" stroke="#2b2a25" stroke-width="2.2" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#2b2a25"/>
+<rect x="330" y="430" width="380" height="90" rx="0" fill="#f4e7e0" stroke="#9c4b33" stroke-width="2.2" opacity="1"/>
+<text x="520" y="470" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#9c4b33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">乙山见水尤重</text>
+<line x1="330" y1="520" x2="330" y2="580" stroke="#2b2a25" stroke-width="1.6" opacity="1" stroke-linecap="round"/>
+<line x1="330" y1="550" x2="460" y2="590" stroke="#2b2a25" stroke-width="2.2" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#2b2a25"/>
+<rect x="480" y="620" width="380" height="90" rx="0" fill="#f4e7e0" stroke="#9c4b33" stroke-width="2.2" opacity="1"/>
+<text x="670" y="660" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#9c4b33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">空虚、闲出屁来</text>
+<line x1="480" y1="710" x2="480" y2="770" stroke="#2b2a25" stroke-width="1.6" opacity="1" stroke-linecap="round"/>
+<line x1="480" y1="740" x2="610" y2="780" stroke="#2b2a25" stroke-width="2.2" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#2b2a25"/>
+<rect x="630" y="810" width="380" height="90" rx="0" fill="#f4e7e0" stroke="#9c4b33" stroke-width="2.2" opacity="1"/>
+<text x="820" y="850" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#9c4b33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">欲望不用在高端处，</text>
+<text x="820" y="880" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#9c4b33" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">就往低端走</text>
+<line x1="630" y1="900" x2="630" y2="960" stroke="#2b2a25" stroke-width="1.6" opacity="1" stroke-linecap="round"/>
+<line x1="630" y1="930" x2="760" y2="970" stroke="#2b2a25" stroke-width="2.2" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#2b2a25"/>
+<rect x="260" y="870" width="80" height="60" rx="0" fill="#fbf7ea" stroke="#c3b79b" stroke-width="1.8" opacity="1"/>
+<text x="300" y="908" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#8d8471" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">浪漫</text>
+<rect x="440" y="900" width="80" height="60" rx="0" fill="#fbf7ea" stroke="#c3b79b" stroke-width="1.8" opacity="1"/>
+<text x="480" y="938" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#8d8471" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">情怀</text>
+<rect x="610" y="870" width="80" height="60" rx="0" fill="#fbf7ea" stroke="#c3b79b" stroke-width="1.8" opacity="1"/>
+<text x="650" y="908" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#8d8471" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">远方</text>
+<rect x="180" y="1060" width="620" height="110" rx="0" fill="#f6efdc" stroke="#a67c33" stroke-width="2.6" opacity="1"/>
+<text x="490" y="1128" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="26" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">伪文艺青年</text>
+<text x="490" y="1250" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="18" fill="#a67c33" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">从最上头「没劲」看起——滑到底就是伪文艺，不是懒是闲</text></svg>

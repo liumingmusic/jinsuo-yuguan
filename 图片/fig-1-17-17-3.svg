@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 900" width="1500" height="900">
+<defs>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="currentColor"/></marker>
+<marker id="dot" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6"><circle cx="4" cy="4" r="3" fill="currentColor"/></marker>
+</defs>
+<rect width="1500" height="900" fill="#f7f2e4"/>
+<rect width="1500" height="900" fill="#efe6d0" opacity="0.35"/>
+<rect width="1500" height="900" filter="url(#grain)" opacity="0.55"/>
+<rect x="34" y="34" width="1432" height="832" fill="none" stroke="#c3b79b" stroke-width="1.6"/>
+<rect x="46" y="46" width="1408" height="808" fill="none" stroke="#c3b79b" stroke-width="0.8" opacity="0.75"/>
+<line x1="34" y1="34" x2="60" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="34" x2="34" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1466" y1="34" x2="1440" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1466" y1="34" x2="1466" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="866" x2="60" y2="866" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="866" x2="34" y2="840" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1466" y1="866" x2="1440" y2="866" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1466" y1="866" x2="1466" y2="840" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="750" y1="110" x2="750" y2="800" stroke="#c3b79b" stroke-width="2" opacity="1" stroke-linecap="round"/>
+<text x="750" y="96" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="21" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">戌山见水</text>
+<text x="750" y="832" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">压力由谁承接</text>
+<rect x="190" y="660" width="150" height="30" rx="0" fill="#fbf7ea" stroke="#2b2a25" stroke-width="2.2" opacity="1"/>
+<rect x="320" y="560" width="150" height="30" rx="0" fill="#fbf7ea" stroke="#2b2a25" stroke-width="2.2" opacity="1"/>
+<rect x="450" y="460" width="150" height="30" rx="0" fill="#fbf7ea" stroke="#2b2a25" stroke-width="2.2" opacity="1"/>
+<rect x="360" y="588" width="44" height="34" rx="0" fill="#f6efdc" stroke="#a67c33" stroke-width="2.2" opacity="1"/>
+<circle cx="560" cy="359.6" r="13.7" fill="none" stroke="#2b2a25" stroke-width="2.3"/><line x1="560" y1="373.25" x2="560" y2="412.1" stroke="#2b2a25" stroke-width="2.625" opacity="1" stroke-linecap="round"/><line x1="560" y1="382.7" x2="536.9" y2="416.3" stroke="#2b2a25" stroke-width="2.3100000000000005" opacity="1" stroke-linecap="round"/><line x1="560" y1="382.7" x2="583.1" y2="416.3" stroke="#2b2a25" stroke-width="2.3100000000000005" opacity="1" stroke-linecap="round"/><line x1="560" y1="412.1" x2="541.1" y2="452" stroke="#2b2a25" stroke-width="2.625" opacity="1" stroke-linecap="round"/><line x1="560" y1="412.1" x2="578.9" y2="452" stroke="#2b2a25" stroke-width="2.625" opacity="1" stroke-linecap="round"/>
+<text x="300" y="240" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="21" fill="#2f6076" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">沟通上位者</text>
+<text x="300" y="276" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="18" fill="#8d8471" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">时代红利</text>
+<text x="300" y="308" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="18" fill="#8d8471" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">红顶商人</text>
+<line x1="330" y1="330" x2="430" y2="430" stroke="#2f6076" stroke-width="2.6" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#2f6076"/>
+<rect x="950" y="560" width="240" height="26" rx="0" fill="#fbf7ea" stroke="#2b2a25" stroke-width="2.4" opacity="1"/>
+<line x1="980" y1="586" x2="980" y2="660" stroke="#2b2a25" stroke-width="3" opacity="1" stroke-linecap="round"/>
+<line x1="1160" y1="586" x2="1160" y2="660" stroke="#2b2a25" stroke-width="3" opacity="1" stroke-linecap="round"/>
+<circle cx="1010" cy="548" r="16" fill="none" stroke="#2b2a25" stroke-width="2" opacity="1"/>
+<circle cx="1100" cy="548" r="16" fill="none" stroke="#2b2a25" stroke-width="2" opacity="1"/>
+<circle cx="1250" cy="625.2" r="11.0" fill="none" stroke="#2b2a25" stroke-width="1.9"/><line x1="1250" y1="636.25" x2="1250" y2="667.7" stroke="#2b2a25" stroke-width="2.125" opacity="1" stroke-linecap="round"/><line x1="1250" y1="643.9" x2="1231.3" y2="671.1" stroke="#2b2a25" stroke-width="1.87" opacity="1" stroke-linecap="round"/><line x1="1250" y1="643.9" x2="1268.7" y2="671.1" stroke="#2b2a25" stroke-width="1.87" opacity="1" stroke-linecap="round"/><line x1="1250" y1="667.7" x2="1234.7" y2="700" stroke="#2b2a25" stroke-width="2.125" opacity="1" stroke-linecap="round"/><line x1="1250" y1="667.7" x2="1265.3" y2="700" stroke="#2b2a25" stroke-width="2.125" opacity="1" stroke-linecap="round"/>
+<circle cx="1218" cy="620" r="14" fill="none" stroke="#2b2a25" stroke-width="2" opacity="1"/>
+<path d="M1050,470 C1090,430 1180,430 1220,470" fill="none" stroke="#2f6076" stroke-width="2.6" marker-end="url(#ar)" style="color:#2f6076"/>
+<text x="1140" y="300" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="21" fill="#9c4b33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">六亲缘浅</text>
+<text x="1140" y="336" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="18" fill="#9c4b33" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">刀子嘴豆腐心</text>
+<text x="880" y="520" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">压力</text>
+<text x="750" y="870" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="18" fill="#a67c33" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">左看这股水把人接到哪一层，右看同一股压力落到家里成了什么——两点合起来才是戌水完整的象</text></svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 1000" width="1300" height="1000">
+<defs>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="currentColor"/></marker>
+<marker id="dot" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6"><circle cx="4" cy="4" r="3" fill="currentColor"/></marker>
+</defs>
+<rect width="1300" height="1000" fill="#f7f2e4"/>
+<rect width="1300" height="1000" fill="#efe6d0" opacity="0.35"/>
+<rect width="1300" height="1000" filter="url(#grain)" opacity="0.55"/>
+<rect x="34" y="34" width="1232" height="932" fill="none" stroke="#c3b79b" stroke-width="1.6"/>
+<rect x="46" y="46" width="1208" height="908" fill="none" stroke="#c3b79b" stroke-width="0.8" opacity="0.75"/>
+<line x1="34" y1="34" x2="60" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="34" x2="34" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="34" x2="1240" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="34" x2="1266" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="966" x2="60" y2="966" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="966" x2="34" y2="940" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="966" x2="1240" y2="966" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="966" x2="1266" y2="940" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<text x="1238" y="948" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="16" fill="#8d8471" text-anchor="end" font-weight="400" letter-spacing="1" opacity="1">方位：正北偏西十五度（上南下北）</text>
+<circle cx="650" cy="560" r="330" fill="#fbf7ea" stroke="#c3b79b" stroke-width="2" opacity="1"/>
+<path d="M650,560 L776.3,864.9 A330,330 0 0 1 693.1,887.2 Z" fill="#e6eef0" stroke="#2f6076" stroke-width="2.4" opacity="1" stroke-linejoin="round"/>
+<text x="650" y="916" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#a67c33" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">337.5°–352.5° · 正北偏西</text>
+<text x="696.9756566861075" y="747.3155374714659" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="40" fill="#2b2a25" text-anchor="middle" font-weight="500" letter-spacing="3" opacity="1">壬</text>
+<circle cx="673.9148797674729" cy="628.7" r="8.1" fill="none" stroke="#9c4b33" stroke-width="1.4"/><line x1="673.9148797674729" y1="636.75154634911" x2="673.9148797674729" y2="659.69154634911" stroke="#9c4b33" stroke-width="1.55" opacity="1" stroke-linecap="round"/><line x1="673.9148797674729" y1="642.33154634911" x2="655.3148797674729" y2="655.97154634911" stroke="#9c4b33" stroke-width="1.364" opacity="1" stroke-linecap="round"/><line x1="673.9148797674729" y1="642.33154634911" x2="692.514879767473" y2="654.73154634911" stroke="#9c4b33" stroke-width="1.364" opacity="1" stroke-linecap="round"/><line x1="673.9148797674729" y1="659.69154634911" x2="662.754879767473" y2="683.25154634911" stroke="#9c4b33" stroke-width="1.55" opacity="1" stroke-linecap="round"/><line x1="673.9148797674729" y1="659.69154634911" x2="685.0748797674729" y2="683.25154634911" stroke="#9c4b33" stroke-width="1.55" opacity="1" stroke-linecap="round"/>
+<text x="673.9148797674729" y="707.25154634911" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="15" fill="#9c4b33" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">藏精神与资本</text>
+<path d="M702.3282279070654,815.0 Q726.3,791.0 744.3,811.0 Q728.3,831.0 702.3,815.0 Z" fill="#e6eef0" stroke="#2f6076" stroke-width="2"/>
+<text x="718.3282279070654" y="845.0044181403141" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="15" fill="#2f6076" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">流动</text>
+<rect x="880" y="200" width="300" height="250" rx="0" fill="#fbf7ea" stroke="#c3b79b" stroke-width="1.6" opacity="1"/><text x="1030.0" y="232" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="22" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">壬山类象</text><text x="1030.0" y="252.0" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#2b2a25" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">阳水</text><text x="1030.0" y="282.0" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#2b2a25" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">肾阳</text><text x="1030.0" y="312.0" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#2b2a25" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">房份</text><text x="1030.0" y="342.0" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#2b2a25" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">中男（老二）</text>
+<text x="880" y="486" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">字义：流动而蕴藏</text>
+<text x="650" y="960" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="21" fill="#2b2a25" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">人形挺立是阳气足，水珠斜出是气在流动</text></svg>

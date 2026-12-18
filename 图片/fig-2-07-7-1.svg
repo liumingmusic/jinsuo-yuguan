@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 1000" width="1300" height="1000">
+<defs>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="currentColor"/></marker>
+<marker id="dot" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6"><circle cx="4" cy="4" r="3" fill="currentColor"/></marker>
+</defs>
+<rect width="1300" height="1000" fill="#f7f2e4"/>
+<rect width="1300" height="1000" fill="#efe6d0" opacity="0.35"/>
+<rect width="1300" height="1000" filter="url(#grain)" opacity="0.55"/>
+<rect x="34" y="34" width="1232" height="932" fill="none" stroke="#c3b79b" stroke-width="1.6"/>
+<rect x="46" y="46" width="1208" height="908" fill="none" stroke="#c3b79b" stroke-width="0.8" opacity="0.75"/>
+<line x1="34" y1="34" x2="60" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="34" x2="34" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="34" x2="1240" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="34" x2="1266" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="966" x2="60" y2="966" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="966" x2="34" y2="940" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="966" x2="1240" y2="966" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="966" x2="1266" y2="940" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<text x="1238" y="948" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="16" fill="#8d8471" text-anchor="end" font-weight="400" letter-spacing="1" opacity="1">方位：上南下北（东左 · 南上 · 西右 · 北下）</text>
+<circle cx="650" cy="490" r="310" fill="#fbf7ea" stroke="#c3b79b" stroke-width="2.6" opacity="1"/>
+<text x="420" y="498" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="22" fill="#8d8471" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">东</text>
+<text x="880" y="498" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="22" fill="#8d8471" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">西</text>
+<text x="650" y="254" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="22" fill="#8d8471" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">南</text>
+<text x="650" y="736" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="22" fill="#8d8471" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">北</text>
+<path d="M650,490 L536.0,765.3 A298,298 0 0 1 468.6,726.4 Z" fill="#e6eef0" stroke="#2b2a25" stroke-width="2" opacity="1" stroke-linejoin="round"/>
+<text x="556.9999999999999" y="643.0807251039055" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="26" fill="#2b2a25" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">丑山</text>
+<text x="556.9999999999999" y="677.0807251039055" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="16" fill="#a67c33" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">22.5°–37.5°</text>
+<path d="M650,490 L468.6,726.4 A298,298 0 0 1 413.6,671.4 Z" fill="#f4e7e0" stroke="#2b2a25" stroke-width="2" opacity="1" stroke-linejoin="round"/>
+<text x="518.4781386993021" y="613.5218613006978" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="26" fill="#2b2a25" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">艮山</text>
+<text x="518.4781386993021" y="647.5218613006978" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="16" fill="#a67c33" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">37.5°–52.5°</text>
+<path d="M650,490 L413.6,671.4 A298,298 0 0 1 374.7,604.0 Z" fill="#e6eef0" stroke="#2b2a25" stroke-width="2" opacity="1" stroke-linejoin="round"/>
+<text x="488.9192748960944" y="575.0" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="26" fill="#2b2a25" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">寅山</text>
+<text x="488.9192748960944" y="609.0" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="16" fill="#a67c33" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">52.5°–67.5°</text>
+<line x1="535.9603371552033" y1="765.3161006883635" x2="519.8876329958696" y2="804.1190410538375" stroke="#2b2a25" stroke-width="2.2" opacity="1" stroke-linecap="round"/>
+<line x1="519.8876329958696" y1="804.1190410538375" x2="506.8763962954565" y2="835.5309451592212" stroke="#a67c33" stroke-width="2.2" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#a67c33"/>
+<text x="500.37077794525004" y="859.2368972119131" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">坎</text>
+<line x1="374.68389931163654" y1="604.0396628447967" x2="335.8809589461625" y2="620.1123670041304" stroke="#2b2a25" stroke-width="2.2" opacity="1" stroke-linecap="round"/>
+<line x1="335.8809589461625" y1="620.1123670041304" x2="304.4690548407787" y2="633.1236037045435" stroke="#a67c33" stroke-width="2.2" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#a67c33"/>
+<text x="288.7631027880868" y="647.62922205475" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">震</text>
+<text x="650" y="490" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#8d8471" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">每山十五度</text>
+<text x="650" y="520" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="15" fill="#8d8471" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">三山连成一段</text>
+<text x="650" y="950" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#a67c33" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">先找中轴那一段，再往两侧各切十五度——三山不是三个点，是连着的一段</text></svg>

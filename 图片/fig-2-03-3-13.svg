@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 900" width="1500" height="900">
+<defs>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="currentColor"/></marker>
+<marker id="dot" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6"><circle cx="4" cy="4" r="3" fill="currentColor"/></marker>
+</defs>
+<rect width="1500" height="900" fill="#f7f2e4"/>
+<rect width="1500" height="900" fill="#efe6d0" opacity="0.35"/>
+<rect width="1500" height="900" filter="url(#grain)" opacity="0.55"/>
+<rect x="34" y="34" width="1432" height="832" fill="none" stroke="#c3b79b" stroke-width="1.6"/>
+<rect x="46" y="46" width="1408" height="808" fill="none" stroke="#c3b79b" stroke-width="0.8" opacity="0.75"/>
+<line x1="34" y1="34" x2="60" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="34" x2="34" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1466" y1="34" x2="1440" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1466" y1="34" x2="1466" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="866" x2="60" y2="866" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="866" x2="34" y2="840" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1466" y1="866" x2="1440" y2="866" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1466" y1="866" x2="1466" y2="840" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="750" y1="120" x2="750" y2="790" stroke="#c3b79b" stroke-width="2" opacity="1" stroke-linecap="round"/>
+<path d="M280.0,560.0 Q332.8,461.0 371.2,380.0 Q400.0,448.4 438.4,401.6 Q481.6,484.4 520.0,560.0 Z" fill="#f4e7e0" stroke="#9c4b33" stroke-width="2.4" opacity="1"/>
+<text x="400" y="480" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="21" fill="#9c4b33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">单见辰砂</text>
+<line x1="430.7818128993102" y1="375.42766412926824" x2="451.30302149885034" y2="319.04610688211375" stroke="#9c4b33" stroke-width="2" opacity="1" stroke-linecap="round"/>
+<circle cx="451.30302149885034" cy="319.04610688211375" r="7" fill="none" stroke="#9c4b33" stroke-width="1.6" opacity="1"/>
+<line x1="484.57233587073176" y1="429.2181871006898" x2="550.3508193257453" y2="405.276777067893" stroke="#9c4b33" stroke-width="2" opacity="1" stroke-linecap="round"/>
+<circle cx="550.3508193257453" cy="405.276777067893" r="7" fill="none" stroke="#9c4b33" stroke-width="1.6" opacity="1"/>
+<line x1="484.57233587073176" y1="490.7818128993102" x2="546.5920488426017" y2="513.3551423588043" stroke="#9c4b33" stroke-width="2" opacity="1" stroke-linecap="round"/>
+<circle cx="546.5920488426017" cy="513.3551423588043" r="7" fill="none" stroke="#9c4b33" stroke-width="1.6" opacity="1"/>
+<line x1="430.7818128993102" y1="544.5723358707318" x2="451.30302149885034" y2="600.9538931178863" stroke="#9c4b33" stroke-width="2" opacity="1" stroke-linecap="round"/>
+<circle cx="451.30302149885034" cy="600.9538931178863" r="7" fill="none" stroke="#9c4b33" stroke-width="1.6" opacity="1"/>
+<text x="400" y="640" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#9c4b33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">抢夺 · 垄断</text><text x="400" y="670" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#9c4b33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">土豪</text>
+<path d="M930.0,560.0 Q969.6,477.5 998.4,410.0 Q1020.0,467.0 1048.8,428.0 Q1081.2,497.0 1110.0,560.0 Z" fill="#f4e7e0" stroke="#9c4b33" stroke-width="2.4" opacity="1"/>
+<text x="1020" y="500" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="21" fill="#9c4b33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">乙砂</text>
+<path d="M1170.0,560.0 Q1209.6,477.5 1238.4,410.0 Q1260.0,467.0 1288.8,428.0 Q1321.2,497.0 1350.0,560.0 Z" fill="#f4e7e0" stroke="#9c4b33" stroke-width="2.4" opacity="1"/>
+<text x="1260" y="500" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="21" fill="#9c4b33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">庚砂</text>
+<line x1="1090" y1="480" x2="1190" y2="480" stroke="#a67c33" stroke-width="3.4" opacity="1" stroke-linecap="round"/>
+<text x="1140" y="440" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">两砂相合</text>
+<text x="1140" y="640" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#2b2a25" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">文化影响、教化、吸引</text><text x="1140" y="670" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#2b2a25" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">企业文化、家族内训、品牌</text>
+<text x="750" y="860" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#a67c33" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">先数砂是一座还是两座——单砂一条路走到黑，两砂才转成内发</text></svg>

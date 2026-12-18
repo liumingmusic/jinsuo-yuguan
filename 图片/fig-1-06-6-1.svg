@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 1000" width="1300" height="1000">
+<defs>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="currentColor"/></marker>
+<marker id="dot" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6"><circle cx="4" cy="4" r="3" fill="currentColor"/></marker>
+</defs>
+<rect width="1300" height="1000" fill="#f7f2e4"/>
+<rect width="1300" height="1000" fill="#efe6d0" opacity="0.35"/>
+<rect width="1300" height="1000" filter="url(#grain)" opacity="0.55"/>
+<rect x="34" y="34" width="1232" height="932" fill="none" stroke="#c3b79b" stroke-width="1.6"/>
+<rect x="46" y="46" width="1208" height="908" fill="none" stroke="#c3b79b" stroke-width="0.8" opacity="0.75"/>
+<line x1="34" y1="34" x2="60" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="34" x2="34" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="34" x2="1240" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="34" x2="1266" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="966" x2="60" y2="966" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="966" x2="34" y2="940" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="966" x2="1240" y2="966" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="966" x2="1266" y2="940" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<text x="1238" y="948" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="16" fill="#8d8471" text-anchor="end" font-weight="400" letter-spacing="1" opacity="1">方位：上南下北 · 南在上</text>
+<text x="650" y="130" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="26" fill="#2b2a25" text-anchor="middle" font-weight="500" letter-spacing="3" opacity="1">大金锁 · 地形推演</text>
+<path d="M770.0,700.0 Q796.4,650.5 815.6,610.0 Q830.0,644.2 849.2,620.8 Q870.8,662.2 890.0,700.0 Z" fill="#f4e7e0" stroke="#9c4b33" stroke-width="2" opacity="1"/>
+<text x="830" y="586" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="16" fill="#9c4b33" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">昆仑山</text>
+<path d="M900.0,700.0 Q926.4,643.9 945.6,598.0 Q960.0,636.8 979.2,610.2 Q1000.8,657.2 1020.0,700.0 Z" fill="#f4e7e0" stroke="#9c4b33" stroke-width="2" opacity="1"/>
+<text x="960" y="574" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="16" fill="#9c4b33" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">青藏高原</text>
+<path d="M1030.0,700.0 Q1056.4,637.3 1075.6,586.0 Q1090.0,629.3 1109.2,599.7 Q1130.8,652.1 1150.0,700.0 Z" fill="#f4e7e0" stroke="#9c4b33" stroke-width="2" opacity="1"/>
+<text x="1090" y="562" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="16" fill="#9c4b33" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">祁连山</text>
+<path d="M1160.0,700.0 Q1186.4,630.7 1205.6,574.0 Q1220.0,621.9 1239.2,589.1 Q1260.8,647.1 1280.0,700.0 Z" fill="#f4e7e0" stroke="#9c4b33" stroke-width="2" opacity="1"/>
+<text x="1220" y="550" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="16" fill="#9c4b33" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">阴山</text>
+<text x="320" y="585" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#9c4b33" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">长白山</text>
+<path d="M265.0,690.0 Q289.2,642.7 306.8,604.0 Q320.0,636.7 337.6,614.3 Q357.4,653.9 375.0,690.0 Z" fill="#f4e7e0" stroke="#9c4b33" stroke-width="2" opacity="1"/>
+<line x1="1140" y1="620" x2="780" y2="520" stroke="#2f6076" stroke-width="3" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#2f6076"/>
+<line x1="1180" y1="540" x2="800" y2="470" stroke="#2f6076" stroke-width="3" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#2f6076"/>
+<line x1="400" y1="620" x2="560" y2="500" stroke="#2f6076" stroke-width="3" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#2f6076"/>
+<text x="500" y="580" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#2f6076" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">陆龙</text>
+<circle cx="500" cy="470" r="26" fill="#f4e7e0" stroke="#9c4b33" stroke-width="2" opacity="1"/><text x="500" y="477.0" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">锁</text>
+<circle cx="820" cy="470" r="26" fill="#f4e7e0" stroke="#9c4b33" stroke-width="2" opacity="1"/><text x="820" y="477.0" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">锁</text>
+<circle cx="660" cy="330" r="26" fill="#f4e7e0" stroke="#9c4b33" stroke-width="2" opacity="1"/><text x="660" y="337.0" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">关</text>
+<path d="M420,220.0 Q535.0,216.2 650.0,220.0 T880.0,220.0" fill="none" stroke="#2f6076" stroke-width="2.6" opacity="1" stroke-linecap="round"/><path d="M420,228.0 Q535.0,224.2 650.0,228.0 T880.0,228.0" fill="none" stroke="#2f6076" stroke-width="2.6" opacity="1" stroke-linecap="round"/><path d="M420,236.0 Q535.0,232.2 650.0,236.0 T880.0,236.0" fill="none" stroke="#2f6076" stroke-width="2.6" opacity="1" stroke-linecap="round"/><path d="M420,244.0 Q535.0,240.2 650.0,244.0 T880.0,244.0" fill="none" stroke="#2f6076" stroke-width="2.6" opacity="1" stroke-linecap="round"/>
+<line x1="1150" y1="400" x2="700" y2="240" stroke="#2f6076" stroke-width="3.4" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#2f6076"/>
+<text x="1150" y="370" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#2f6076" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">水龙</text>
+<text x="300" y="170" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#2f6076" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">印度洋</text>
+<text x="1000" y="170" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#2f6076" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">太平洋</text>
+<rect x="90" y="850" width="300" height="90" rx="0" fill="#fbf7ea" stroke="#c3b79b" stroke-width="1.4" opacity="1"/>
+<text x="240" y="888" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="16" fill="#8d8471" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">离宫开口是</text>
+<text x="240" y="916" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="16" fill="#8d8471" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">地气出口</text>
+<line x1="90" y1="850" x2="390" y2="940" stroke="#a67c33" stroke-width="3" opacity="1" stroke-linecap="round"/>
+<circle cx="240" cy="895" r="160" fill="none" stroke="#a67c33" stroke-width="2" opacity="1"/>
+<text x="650" y="965" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="18" fill="#a67c33" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">正南那一路是水龙灌进来，不是地气出口</text></svg>

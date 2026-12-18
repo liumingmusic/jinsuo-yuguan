@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 1000" width="1300" height="1000">
+<defs>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="currentColor"/></marker>
+<marker id="dot" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6"><circle cx="4" cy="4" r="3" fill="currentColor"/></marker>
+</defs>
+<rect width="1300" height="1000" fill="#f7f2e4"/>
+<rect width="1300" height="1000" fill="#efe6d0" opacity="0.35"/>
+<rect width="1300" height="1000" filter="url(#grain)" opacity="0.55"/>
+<rect x="34" y="34" width="1232" height="932" fill="none" stroke="#c3b79b" stroke-width="1.6"/>
+<rect x="46" y="46" width="1208" height="908" fill="none" stroke="#c3b79b" stroke-width="0.8" opacity="0.75"/>
+<line x1="34" y1="34" x2="60" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="34" x2="34" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="34" x2="1240" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="34" x2="1266" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="966" x2="60" y2="966" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="966" x2="34" y2="940" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="966" x2="1240" y2="966" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="966" x2="1266" y2="940" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<text x="1238" y="948" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="16" fill="#8d8471" text-anchor="end" font-weight="400" letter-spacing="1" opacity="1">方位：正北居中十五度（子在正下方）</text>
+<circle cx="650" cy="520" r="285" fill="#fbf7ea" stroke="#c3b79b" stroke-width="2" opacity="1"/>
+<path d="M650,520 L687.2,802.6 A285,285 0 0 1 612.8,802.6 Z" fill="#e6eef0" stroke="#2f6076" stroke-width="2.4" opacity="1" stroke-linejoin="round"/>
+<text x="650" y="699.55" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="30" fill="#2b2a25" text-anchor="middle" font-weight="500" letter-spacing="2" opacity="1">子</text>
+<text x="650" y="656.8" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="15" fill="#a67c33" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">352.5°–7.5°</text>
+<path d="M620,725.2 Q650.0,765.1 680.0,725.2 Q650.0,679.6 620.0,725.2 Z" fill="#e6eef0" stroke="#2f6076" stroke-width="1.6"/>
+<line x1="527.4999999999999" y1="732.1762239271874" x2="459.99999999999983" y2="849.0896534380865" stroke="#2b2a25" stroke-width="2" opacity="1" stroke-linecap="round"/>
+<rect x="367.99999999999983" y="827.0896534380865" width="184" height="46" rx="0" fill="#fbf7ea" stroke="#c3b79b" stroke-width="1.6" opacity="1"/><text x="459.99999999999983" y="854.0896534380865" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">精气神</text>
+<line x1="405.93229896752234" y1="541.3531569731762" x2="271.4460147251367" y2="553.11918224411" stroke="#2b2a25" stroke-width="2" opacity="1" stroke-linecap="round"/>
+<rect x="179.4460147251367" y="531.11918224411" width="184" height="46" rx="0" fill="#fbf7ea" stroke="#c3b79b" stroke-width="1.6" opacity="1"/><text x="271.4460147251367" y="558.11918224411" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">事业发展的根基</text>
+<line x1="492.51703562679785" y1="332.31911143585035" x2="405.740708319115" y2="228.90311161478837" stroke="#2b2a25" stroke-width="2" opacity="1" stroke-linecap="round"/>
+<rect x="313.740708319115" y="206.90311161478837" width="184" height="46" rx="0" fill="#fbf7ea" stroke="#c3b79b" stroke-width="1.6" opacity="1"/><text x="405.740708319115" y="233.90311161478837" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">夫妻生活的频率</text>
+<line x1="713.4106660501176" y1="283.34817255917824" x2="748.3512371389579" y2="152.94818601015402" stroke="#2b2a25" stroke-width="2" opacity="1" stroke-linecap="round"/>
+<rect x="656.3512371389579" y="130.94818601015402" width="184" height="46" rx="0" fill="#fbf7ea" stroke="#c3b79b" stroke-width="1.6" opacity="1"/><text x="748.3512371389579" y="157.94818601015402" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">逆商、抗压能力</text>
+<line x1="880.2246920925476" y1="436.2050648852112" x2="1007.0831958986453" y2="390.0323455362459" stroke="#a67c33" stroke-width="2" opacity="1" stroke-linecap="round"/>
+<rect x="915.0831958986453" y="368.0323455362459" width="184" height="46" rx="0" fill="#f6efdc" stroke="#a67c33" stroke-width="1.6" opacity="1"/><text x="1007.0831958986453" y="395.0323455362459" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">财库——存款、家底、固定资产</text>
+<line x1="1007.0831958986453" y1="416.0323455362459" x2="1007.0831958986453" y2="462.0323455362459" stroke="#a67c33" stroke-width="2" opacity="1" stroke-linecap="round"/>
+<rect x="981.0831958986453" y="462.0323455362459" width="52" height="42" rx="0" fill="#fbf7ea" stroke="#a67c33" stroke-width="2" opacity="1"/>
+<circle cx="1007.0831958986453" cy="480.0323455362459" r="8" fill="#e6eef0" stroke="#2f6076" stroke-width="1.2" opacity="1"/>
+<text x="1007.0831958986453" y="522.0323455362459" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="15" fill="#a67c33" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">存钱罐</text>
+<line x1="850.692250850803" y1="660.5262269060063" x2="961.277776829817" y2="737.9590458133976" stroke="#2b2a25" stroke-width="2" opacity="1" stroke-linecap="round"/>
+<rect x="869.277776829817" y="715.9590458133976" width="184" height="46" rx="0" fill="#fbf7ea" stroke="#c3b79b" stroke-width="1.6" opacity="1"/><text x="961.277776829817" y="742.9590458133976" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">坎为陷</text></svg>

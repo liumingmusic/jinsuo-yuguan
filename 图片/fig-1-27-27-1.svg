@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 900" width="1500" height="900">
+<defs>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="currentColor"/></marker>
+<marker id="dot" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6"><circle cx="4" cy="4" r="3" fill="currentColor"/></marker>
+</defs>
+<rect width="1500" height="900" fill="#f7f2e4"/>
+<rect width="1500" height="900" fill="#efe6d0" opacity="0.35"/>
+<rect width="1500" height="900" filter="url(#grain)" opacity="0.55"/>
+<rect x="34" y="34" width="1432" height="832" fill="none" stroke="#c3b79b" stroke-width="1.6"/>
+<rect x="46" y="46" width="1408" height="808" fill="none" stroke="#c3b79b" stroke-width="0.8" opacity="0.75"/>
+<line x1="34" y1="34" x2="60" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="34" x2="34" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1466" y1="34" x2="1440" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1466" y1="34" x2="1466" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="866" x2="60" y2="866" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="866" x2="34" y2="840" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1466" y1="866" x2="1440" y2="866" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1466" y1="866" x2="1466" y2="840" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<circle cx="750" cy="240" r="110" fill="#fbf7ea" stroke="#2b2a25" stroke-width="2.6" opacity="1"/>
+<text x="750" y="130" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="24" fill="#2b2a25" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">亥</text>
+<circle cx="710" cy="240" r="20" fill="none" stroke="#2b2a25" stroke-width="2"/>
+<line x1="702" y1="232" x2="708" y2="236" stroke="#2b2a25" stroke-width="1.4" opacity="1" stroke-linecap="round"/>
+<line x1="718" y1="232" x2="712" y2="236" stroke="#2b2a25" stroke-width="1.4" opacity="1" stroke-linecap="round"/>
+<path d="M700,254 Q710,262 720,254" fill="none" stroke="#2f6076" stroke-width="1.4"/>
+<circle cx="790" cy="230" r="22" fill="none" stroke="#2b2a25" stroke-width="2.2" opacity="1" stroke-dasharray="4 4"/>
+<text x="750" y="380" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#9c4b33" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">砂水皆不宜 · 人生初始之痛</text>
+<circle cx="420" cy="600" r="110" fill="#fbf7ea" stroke="#2f6076" stroke-width="2.6" opacity="1"/>
+<text x="420" y="495" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="24" fill="#2f6076" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">巽</text>
+<line x1="395" y1="600" x2="395" y2="650" stroke="#2b2a25" stroke-width="3" opacity="1" stroke-linecap="round"/>
+<polygon points="380,650 412,650 406,620 386,620,380,650" fill="#f4e7e0" stroke="#9c4b33" stroke-width="2" opacity="1"/>
+<polygon points="440,590 510,590 495,550 455,550,440,590" fill="#fbf7ea" stroke="#2b2a25" stroke-width="2" opacity="1"/>
+<text x="420" y="740" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#8d8471" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">认知世界的渠道</text>
+<circle cx="1080" cy="600" r="110" fill="#fbf7ea" stroke="#a67c33" stroke-width="2.6" opacity="1"/>
+<text x="1080" y="495" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="24" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">寅</text>
+<path d="M1050,600 C1030,570 1070,545 1085,575 C1100,545 1140,570 1120,600 C1105,620 1080,630 1080,630 C1080,630 1065,620 1050,600" fill="#f6efdc" stroke="#a67c33" stroke-width="2"/>
+<path d="M1120,560 Q1140,530 1155,555 Q1170,530 1160,565" fill="none" stroke="#2f6076" stroke-width="1.8"/>
+<text x="1080" y="740" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#a67c33" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">汲取信息后的精神内核 · 平凡且幸福</text>
+<line x1="530" y1="600" x2="970" y2="600" stroke="#c3b79b" stroke-width="2.4" opacity="1" stroke-linecap="round" stroke-dasharray="9 8"/>
+<line x1="700" y1="590" x2="780" y2="590" stroke="#a67c33" stroke-width="3" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#a67c33"/>
+<line x1="780" y1="615" x2="700" y2="615" stroke="#a67c33" stroke-width="3" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#a67c33"/>
+<text x="750" y="560" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">对宫相照</text>
+<text x="750" y="660" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#a67c33" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">有渠道，更要有干净的心</text>
+<text x="750" y="860" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#a67c33" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">巽是渠道、寅是内核——书读得再多，没有一颗宁静致远的心，也照不明白世界</text></svg>

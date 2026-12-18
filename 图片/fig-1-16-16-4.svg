@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 1000" width="1300" height="1000">
+<defs>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="currentColor"/></marker>
+<marker id="dot" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6"><circle cx="4" cy="4" r="3" fill="currentColor"/></marker>
+</defs>
+<rect width="1300" height="1000" fill="#f7f2e4"/>
+<rect width="1300" height="1000" fill="#efe6d0" opacity="0.35"/>
+<rect width="1300" height="1000" filter="url(#grain)" opacity="0.55"/>
+<rect x="34" y="34" width="1232" height="932" fill="none" stroke="#c3b79b" stroke-width="1.6"/>
+<rect x="46" y="46" width="1208" height="908" fill="none" stroke="#c3b79b" stroke-width="0.8" opacity="0.75"/>
+<line x1="34" y1="34" x2="60" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="34" x2="34" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="34" x2="1240" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="34" x2="1266" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="966" x2="60" y2="966" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="966" x2="34" y2="940" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="966" x2="1240" y2="966" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="966" x2="1266" y2="940" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<text x="1238" y="948" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="16" fill="#8d8471" text-anchor="end" font-weight="400" letter-spacing="1" opacity="1">标「中心」与「边缘」两端</text>
+<rect x="230" y="200" width="620" height="540" rx="0" fill="#fbf7ea" stroke="#c3b79b" stroke-width="2.6" opacity="1"/>
+<text x="520" y="250" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="18" fill="#8d8471" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">边缘</text>
+<text x="520" y="720" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="15" fill="#8d8471" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">中心一侧</text>
+<path d="M455.0,481.5 A190,190 0 0 1 585.0,481.5 L567.9,528.4 A140,140 0 0 0 472.1,528.4 Z" fill="none" stroke="#2f6076" stroke-width="2.4" opacity="1" stroke-linejoin="round"/>
+<path d="M472.1,528.4 A140,140 0 0 1 567.9,528.4 L552.5,570.7 A95,95 0 0 0 487.5,570.7 Z" fill="#f4e7e0" stroke="#9c4b33" stroke-width="2.4" opacity="1" stroke-linejoin="round"/>
+<path d="M487.5,570.7 A95,95 0 0 1 552.5,570.7 L537.1,613.0 A50,50 0 0 0 502.9,613.0 Z" fill="none" stroke="#a67c33" stroke-width="2.4" opacity="1" stroke-linejoin="round"/>
+<rect x="430" y="840" width="180" height="80" rx="0" fill="#e6eef0" stroke="#2f6076" stroke-width="2.4" opacity="1"/>
+<text x="520" y="888" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#2f6076" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">卫生间</text>
+<ellipse cx="494" cy="812" rx="17" ry="9" fill="#fbf7ea" stroke="#2f6076" stroke-width="1.6"/>
+<ellipse cx="546" cy="812" rx="17" ry="9" fill="#fbf7ea" stroke="#2f6076" stroke-width="1.6"/>
+<rect x="486" y="762" width="24" height="34" rx="0" fill="#f6efdc" stroke="#a67c33" stroke-width="2" opacity="1"/>
+<path d="M498,762 C492,748 504,748 498,762" fill="#f6efdc" stroke="#a67c33" stroke-width="1.6"/>
+<rect x="532" y="764" width="22" height="32" rx="0" fill="none" stroke="#a67c33" stroke-width="2" opacity="1"/>
+<text x="543" y="786" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="12" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="0" opacity="1">镇</text>
+<line x1="505" y1="685" x2="535" y2="715" stroke="#a67c33" stroke-width="3.4" opacity="1" stroke-linecap="round"/><line x1="505" y1="715" x2="535" y2="685" stroke="#a67c33" stroke-width="3.4" opacity="1" stroke-linecap="round"/>
+<circle cx="520" cy="660" r="26" fill="#f6efdc" stroke="#a67c33" stroke-width="3" opacity="1"/>
+<text x="520" y="668" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="15" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="0" opacity="1">能量中转</text>
+<circle cx="520" cy="660" r="42" fill="none" stroke="#a67c33" stroke-width="2" opacity="1"/>
+<line x1="476" y1="616" x2="564" y2="704" stroke="#9c4b33" stroke-width="3" opacity="1" stroke-linecap="round"/>
+<text x="586" y="700" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#9c4b33" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">逼压宫</text>
+<text x="920" y="700" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#2f6076" text-anchor="start" font-weight="500" letter-spacing="1" opacity="1">起始位 · 必须干净</text>
+<text x="920" y="760" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#9c4b33" text-anchor="start" font-weight="500" letter-spacing="1" opacity="1">路径 · 做挡</text>
+<text x="920" y="820" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#a67c33" text-anchor="start" font-weight="500" letter-spacing="1" opacity="1">天心位 · 不许压</text>
+<line x1="908" y1="694" x2="830" y2="806" stroke="#2f6076" stroke-width="1.4" opacity="1" stroke-linecap="round" stroke-dasharray="5 5"/>
+<line x1="908" y1="754" x2="850" y2="782" stroke="#9c4b33" stroke-width="1.4" opacity="1" stroke-linecap="round" stroke-dasharray="5 5"/>
+<line x1="908" y1="814" x2="660" y2="706" stroke="#a67c33" stroke-width="1.4" opacity="1" stroke-linecap="round" stroke-dasharray="5 5"/>
+<text x="650" y="950" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="18" fill="#a67c33" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">从边缘往中心数三段：第一段只管干净，第二段才放器具，第三步压住天心位全屋气口就堵了</text></svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 700" width="1600" height="700">
+<defs>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="currentColor"/></marker>
+<marker id="dot" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6"><circle cx="4" cy="4" r="3" fill="currentColor"/></marker>
+</defs>
+<rect width="1600" height="700" fill="#f7f2e4"/>
+<rect width="1600" height="700" fill="#efe6d0" opacity="0.35"/>
+<rect width="1600" height="700" filter="url(#grain)" opacity="0.55"/>
+<rect x="34" y="34" width="1532" height="632" fill="none" stroke="#c3b79b" stroke-width="1.6"/>
+<rect x="46" y="46" width="1508" height="608" fill="none" stroke="#c3b79b" stroke-width="0.8" opacity="0.75"/>
+<line x1="34" y1="34" x2="60" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="34" x2="34" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1566" y1="34" x2="1540" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1566" y1="34" x2="1566" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="666" x2="60" y2="666" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="666" x2="34" y2="640" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1566" y1="666" x2="1540" y2="666" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1566" y1="666" x2="1566" y2="640" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<text x="1538" y="648" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="16" fill="#8d8471" text-anchor="end" font-weight="400" letter-spacing="1" opacity="1">横向三段：认现象→认延展→认布局</text>
+<rect x="80" y="200" width="440" height="300" rx="0" fill="#fbf7ea" stroke="#2b2a25" stroke-width="2" opacity="1"/>
+<text x="300" y="300" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="24" fill="#2b2a25" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">坎卦</text><text x="300" y="360" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="24" fill="#2b2a25" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">见水</text>
+<rect x="80" y="520" width="440" height="50" rx="0" fill="#f6efdc" stroke="#a67c33" stroke-width="1.6" opacity="1"/>
+<text x="300" y="554" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="18" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="0" opacity="1">经文一·本卦·认现象</text>
+<rect x="580" y="200" width="440" height="300" rx="0" fill="#fbf7ea" stroke="#2b2a25" stroke-width="2" opacity="1"/>
+<text x="800" y="300" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="24" fill="#2f6076" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">葫芦样</text><text x="800" y="360" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="24" fill="#2f6076" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">四季澄清蓄</text>
+<rect x="580" y="520" width="440" height="50" rx="0" fill="#f6efdc" stroke="#a67c33" stroke-width="1.6" opacity="1"/>
+<text x="800" y="554" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="18" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="0" opacity="1">经文二·先天卦·认延展</text>
+<rect x="1080" y="200" width="440" height="300" rx="0" fill="#fbf7ea" stroke="#2b2a25" stroke-width="2" opacity="1"/>
+<text x="1300" y="300" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="24" fill="#9c4b33" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">对宫</text><text x="1300" y="360" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="24" fill="#9c4b33" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">兼亥山</text>
+<rect x="1080" y="520" width="440" height="50" rx="0" fill="#f6efdc" stroke="#a67c33" stroke-width="1.6" opacity="1"/>
+<text x="1300" y="554" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="18" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="0" opacity="1">经文三·认布局</text>
+<line x1="550" y1="180" x2="550" y2="580" stroke="#c3b79b" stroke-width="1.4" opacity="1" stroke-linecap="round" stroke-dasharray="6 6"/>
+<line x1="1050" y1="180" x2="1050" y2="580" stroke="#c3b79b" stroke-width="1.4" opacity="1" stroke-linecap="round" stroke-dasharray="6 6"/>
+<text x="800" y="120" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="24" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="2" opacity="1">三版不能并读</text>
+<rect x="1180" y="260" width="120" height="60" rx="0" fill="#e6eef0" stroke="#2f6076" stroke-width="2.4" opacity="1"/>
+<text x="1240" y="300" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#2f6076" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">放大</text></svg>

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 900" width="1500" height="900">
+<defs>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="currentColor"/></marker>
+<marker id="dot" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6"><circle cx="4" cy="4" r="3" fill="currentColor"/></marker>
+</defs>
+<rect width="1500" height="900" fill="#f7f2e4"/>
+<rect width="1500" height="900" fill="#efe6d0" opacity="0.35"/>
+<rect width="1500" height="900" filter="url(#grain)" opacity="0.55"/>
+<rect x="34" y="34" width="1432" height="832" fill="none" stroke="#c3b79b" stroke-width="1.6"/>
+<rect x="46" y="46" width="1408" height="808" fill="none" stroke="#c3b79b" stroke-width="0.8" opacity="0.75"/>
+<line x1="34" y1="34" x2="60" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="34" x2="34" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1466" y1="34" x2="1440" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1466" y1="34" x2="1466" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="866" x2="60" y2="866" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="866" x2="34" y2="840" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1466" y1="866" x2="1440" y2="866" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1466" y1="866" x2="1466" y2="840" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<text x="1438" y="848" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="16" fill="#8d8471" text-anchor="end" font-weight="400" letter-spacing="1" opacity="1">方位：上南下北（艮左下 · 坤右上 · 离上 · 坎下 · 震左 · 兑右）</text>
+<rect x="300" y="130" width="900" height="500" rx="0" fill="#fbf7ea" stroke="#c3b79b" stroke-width="2.6" opacity="1"/>
+<circle cx="750" cy="150" r="28" fill="#f6efdc" stroke="#a67c33" stroke-width="2" opacity="1"/><text x="750" y="157.0" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">离</text>
+<circle cx="1180" cy="380" r="28" fill="#f6efdc" stroke="#a67c33" stroke-width="2" opacity="1"/><text x="1180" y="387.0" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">兑</text>
+<circle cx="1070" cy="220" r="28" fill="#f6efdc" stroke="#a67c33" stroke-width="2" opacity="1"/><text x="1070" y="227.0" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">坤</text>
+<circle cx="1070" cy="540" r="28" fill="#f6efdc" stroke="#a67c33" stroke-width="2" opacity="1"/><text x="1070" y="547.0" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">乾</text>
+<circle cx="750" cy="600" r="28" fill="#f6efdc" stroke="#a67c33" stroke-width="2" opacity="1"/><text x="750" y="607.0" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">坎</text>
+<circle cx="430" cy="540" r="28" fill="#f6efdc" stroke="#a67c33" stroke-width="2" opacity="1"/><text x="430" y="547.0" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">艮</text>
+<circle cx="330" cy="380" r="28" fill="#f6efdc" stroke="#a67c33" stroke-width="2" opacity="1"/><text x="330" y="387.0" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">震</text>
+<circle cx="430" cy="220" r="28" fill="#f6efdc" stroke="#a67c33" stroke-width="2" opacity="1"/><text x="430" y="227.0" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">巽</text>
+<ellipse cx="430" cy="545" rx="110" ry="48" fill="#e6eef0" stroke="#2f6076" stroke-width="3"/>
+<path d="M340,538.0 Q385.0,536.4 430.0,538.0 T520.0,538.0" fill="none" stroke="#2f6076" stroke-width="2.4" opacity="1" stroke-linecap="round"/><path d="M340,548.0 Q385.0,546.4 430.0,548.0 T520.0,548.0" fill="none" stroke="#2f6076" stroke-width="2.4" opacity="1" stroke-linecap="round"/>
+<text x="430" y="470" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#2f6076" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">艮水汪汪 · 各司其职</text>
+<path d="M480,510 C600,380 680,260 730,175" fill="none" stroke="#2f6076" stroke-width="4.5"/>
+<line x1="722" y1="190" x2="738" y2="170" stroke="#2f6076" stroke-width="4" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#2f6076"/>
+<path d="M520,520 C780,440 950,400 1130,385" fill="none" stroke="#2f6076" stroke-width="4.5"/>
+<line x1="1110" y1="385" x2="1140" y2="383" stroke="#2f6076" stroke-width="4" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#2f6076"/>
+<path d="M690,190 Q676,166 698,158 Q720,164 710,190 Q700,200 690,190" fill="#f6efdc" stroke="#a67c33" stroke-width="1.8"/>
+<rect x="1180" y="430" width="110" height="18" rx="0" fill="#fbf7ea" stroke="#2b2a25" stroke-width="2" opacity="1"/>
+<line x1="1195" y1="448" x2="1195" y2="478" stroke="#2b2a25" stroke-width="2" opacity="1" stroke-linecap="round"/>
+<line x1="1275" y1="448" x2="1275" y2="478" stroke="#2b2a25" stroke-width="2" opacity="1" stroke-linecap="round"/>
+<text x="850" y="130" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="18" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">通午与流兑 · 发福均至强</text>
+<path d="M330,510 C300,470 290,430 300,390" fill="none" stroke="#2f6076" stroke-width="3" stroke-dasharray="9 7"/>
+<line x1="298" y1="410" x2="302" y2="395" stroke="#2f6076" stroke-width="2.6" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#2f6076"/>
+<path d="M400,590 C550,620 650,610 720,600" fill="none" stroke="#2f6076" stroke-width="3" stroke-dasharray="9 7"/>
+<line x1="700" y1="602" x2="728" y2="598" stroke="#2f6076" stroke-width="2.6" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#2f6076"/>
+<line x1="240" y1="300" x2="320" y2="300" stroke="#9c4b33" stroke-width="3" opacity="1" stroke-linecap="round"/>
+<line x1="340" y1="300" x2="420" y2="300" stroke="#9c4b33" stroke-width="3" opacity="1" stroke-linecap="round"/>
+<path d="M320,300 L332,288 L338,312 Z" fill="#9c4b33"/>
+<path d="M640,600 L660,588 L654,612 Z" fill="#9c4b33"/>
+<text x="250" y="150" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="18" fill="#9c4b33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">流坎并流巽 · 一点不为良</text>
+<path d="M1005.0,280.0 Q1033.6,241.5 1054.4,210.0 Q1070.0,236.6 1090.8,218.4 Q1114.2,250.6 1135.0,280.0 Z" fill="#f4e7e0" stroke="#9c4b33" stroke-width="2.4" opacity="1"/>
+<circle cx="1150" cy="232.8" r="8.5" fill="none" stroke="#2b2a25" stroke-width="1.4"/><line x1="1150" y1="241.25" x2="1150" y2="265.3" stroke="#2b2a25" stroke-width="1.625" opacity="1" stroke-linecap="round"/><line x1="1150" y1="247.1" x2="1130.5" y2="261.4" stroke="#2b2a25" stroke-width="1.4300000000000002" opacity="1" stroke-linecap="round"/><line x1="1150" y1="247.1" x2="1169.5" y2="260.1" stroke="#2b2a25" stroke-width="1.4300000000000002" opacity="1" stroke-linecap="round"/><line x1="1150" y1="265.3" x2="1138.3" y2="290" stroke="#2b2a25" stroke-width="1.625" opacity="1" stroke-linecap="round"/><line x1="1150" y1="265.3" x2="1161.7" y2="290" stroke="#2b2a25" stroke-width="1.625" opacity="1" stroke-linecap="round"/>
+<text x="1070" y="160" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="18" fill="#9c4b33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">坤砂 · 家和万事兴</text>
+<text x="430" y="660" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="16" fill="#8d8471" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">砂水是能量指标，不是物件</text>
+<text x="750" y="860" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#a67c33" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">同一汪艮水，往离兑流是福，往坎巽流是祸——水从哪儿起、往哪儿去，比水有多大更要紧</text></svg>

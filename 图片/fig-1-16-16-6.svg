@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 700" width="1600" height="700">
+<defs>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="currentColor"/></marker>
+<marker id="dot" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6"><circle cx="4" cy="4" r="3" fill="currentColor"/></marker>
+</defs>
+<rect width="1600" height="700" fill="#f7f2e4"/>
+<rect width="1600" height="700" fill="#efe6d0" opacity="0.35"/>
+<rect width="1600" height="700" filter="url(#grain)" opacity="0.55"/>
+<rect x="34" y="34" width="1532" height="632" fill="none" stroke="#c3b79b" stroke-width="1.6"/>
+<rect x="46" y="46" width="1508" height="608" fill="none" stroke="#c3b79b" stroke-width="0.8" opacity="0.75"/>
+<line x1="34" y1="34" x2="60" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="34" x2="34" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1566" y1="34" x2="1540" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1566" y1="34" x2="1566" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="666" x2="60" y2="666" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="666" x2="34" y2="640" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1566" y1="666" x2="1540" y2="666" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1566" y1="666" x2="1566" y2="640" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<rect x="100" y="300" width="186" height="130" rx="0" fill="#fbf7ea" stroke="#2f6076" stroke-width="2.2" opacity="1"/>
+<text x="193.0" y="270" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#2f6076" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">系统诊断</text>
+<circle cx="193.0" cy="365" r="34" fill="none" stroke="#2b2a25" stroke-width="2" opacity="1"/>
+<line x1="193.0" y1="399.0" x2="193.0" y2="377.0" stroke="#2b2a25" stroke-width="1.6" opacity="1" stroke-linecap="round"/>
+<line x1="168.9583694396574" y1="389.04163056034264" x2="184.51471862576142" y2="373.4852813742386" stroke="#2b2a25" stroke-width="1.6" opacity="1" stroke-linecap="round"/>
+<line x1="159.0" y1="365.0" x2="181.0" y2="365.0" stroke="#2b2a25" stroke-width="1.6" opacity="1" stroke-linecap="round"/>
+<line x1="168.9583694396574" y1="340.95836943965736" x2="184.51471862576142" y2="356.5147186257614" stroke="#2b2a25" stroke-width="1.6" opacity="1" stroke-linecap="round"/>
+<line x1="193.0" y1="331.0" x2="193.0" y2="353.0" stroke="#2b2a25" stroke-width="1.6" opacity="1" stroke-linecap="round"/>
+<line x1="217.0416305603426" y1="340.95836943965736" x2="201.48528137423858" y2="356.5147186257614" stroke="#2b2a25" stroke-width="1.6" opacity="1" stroke-linecap="round"/>
+<line x1="227.0" y1="365.0" x2="205.0" y2="365.0" stroke="#2b2a25" stroke-width="1.6" opacity="1" stroke-linecap="round"/>
+<line x1="217.0416305603426" y1="389.04163056034264" x2="201.48528137423858" y2="373.4852813742386" stroke="#2b2a25" stroke-width="1.6" opacity="1" stroke-linecap="round"/>
+<line x1="286" y1="340" x2="296" y2="340" stroke="#c3b79b" stroke-width="2" opacity="1" stroke-linecap="round"/>
+<rect x="296" y="300" width="186" height="130" rx="0" fill="#fbf7ea" stroke="#2f6076" stroke-width="2.2" opacity="1"/>
+<text x="389.0" y="270" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#2f6076" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">定用神</text>
+<circle cx="389.0" cy="365" r="30" fill="none" stroke="#2b2a25" stroke-width="2" opacity="1"/>
+<circle cx="389.0" cy="365" r="16" fill="none" stroke="#2b2a25" stroke-width="1.6" opacity="1"/>
+<circle cx="389.0" cy="365" r="5" fill="#9c4b33" opacity="1"/>
+<line x1="337.0" y1="318" x2="381.0" y2="352" stroke="#9c4b33" stroke-width="2.4" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#9c4b33"/>
+<line x1="482" y1="340" x2="492" y2="340" stroke="#c3b79b" stroke-width="2" opacity="1" stroke-linecap="round"/>
+<rect x="492" y="300" width="186" height="130" rx="0" fill="#fbf7ea" stroke="#2f6076" stroke-width="2.2" opacity="1"/>
+<text x="585.0" y="270" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#2f6076" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">判后劲</text>
+<rect x="549.0" y="340" width="30" height="50" rx="0" fill="none" stroke="#2b2a25" stroke-width="2" opacity="1"/>
+<line x1="549.0" y1="352" x2="579.0" y2="352" stroke="#2b2a25" stroke-width="1.4" opacity="1" stroke-linecap="round"/>
+<path d="M599.0,344 C589.0,368 615.0,368 605.0,344 C611.0,336 593.0,336 599.0,344" fill="none" stroke="#2b2a25" stroke-width="2"/>
+<line x1="678" y1="340" x2="688" y2="340" stroke="#c3b79b" stroke-width="2" opacity="1" stroke-linecap="round"/>
+<rect x="688" y="300" width="186" height="130" rx="0" fill="#fbf7ea" stroke="#2f6076" stroke-width="2.2" opacity="1"/>
+<text x="781.0" y="270" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#2f6076" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">选路</text>
+<line x1="781.0" y1="396" x2="781.0" y2="360" stroke="#2b2a25" stroke-width="2.6" opacity="1" stroke-linecap="round"/>
+<line x1="781.0" y1="360" x2="755.0" y2="336" stroke="#2b2a25" stroke-width="2.6" opacity="1" stroke-linecap="round"/>
+<line x1="781.0" y1="360" x2="807.0" y2="336" stroke="#2b2a25" stroke-width="2.6" opacity="1" stroke-linecap="round"/>
+<line x1="874" y1="340" x2="884" y2="340" stroke="#c3b79b" stroke-width="2" opacity="1" stroke-linecap="round"/>
+<rect x="884" y="300" width="186" height="130" rx="0" fill="#fbf7ea" stroke="#2f6076" stroke-width="2.2" opacity="1"/>
+<text x="977.0" y="270" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#2f6076" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">上器</text>
+<rect x="943.0" y="348" width="22" height="38" rx="0" fill="#f6efdc" stroke="#a67c33" stroke-width="2" opacity="1"/>
+<rect x="979.0" y="340" width="44" height="46" rx="0" fill="none" stroke="#2f6076" stroke-width="2" opacity="1"/>
+<path d="M985.0,366.0 Q993.0,364.7 1001.0,366.0 T1017.0,366.0" fill="none" stroke="#2f6076" stroke-width="1.6" opacity="1" stroke-linecap="round"/><path d="M985.0,374.0 Q993.0,372.7 1001.0,374.0 T1017.0,374.0" fill="none" stroke="#2f6076" stroke-width="1.6" opacity="1" stroke-linecap="round"/>
+<line x1="1070" y1="340" x2="1080" y2="340" stroke="#c3b79b" stroke-width="2" opacity="1" stroke-linecap="round"/>
+<rect x="1080" y="300" width="186" height="130" rx="0" fill="#fbf7ea" stroke="#2f6076" stroke-width="2.2" opacity="1"/>
+<text x="1173.0" y="270" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#2f6076" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">补辅助山</text>
+<rect x="1143.0" y="348" width="26" height="30" rx="0" fill="none" stroke="#2b2a25" stroke-width="2" opacity="1"/>
+<rect x="1177.0" y="352" width="26" height="30" rx="0" fill="none" stroke="#2b2a25" stroke-width="2" opacity="1"/>
+<line x1="1266" y1="340" x2="1276" y2="340" stroke="#c3b79b" stroke-width="2" opacity="1" stroke-linecap="round"/>
+<rect x="1276" y="300" width="186" height="130" rx="0" fill="#fbf7ea" stroke="#9c4b33" stroke-width="2.2" opacity="1"/>
+<text x="1369.0" y="270" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#9c4b33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">查边界</text>
+<path d="M1343.0,390 L1391.0,390 L1391.0,340 L1363.0,340" fill="none" stroke="#9c4b33" stroke-width="3" marker-end="url(#ar)" style="color:#9c4b33"/>
+<path d="M1476,296 C1300,190 300,190 116,290" fill="none" stroke="#a67c33" stroke-width="2.4" marker-end="url(#ar)" style="color:#a67c33"/>
+<text x="800" y="205" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">摆完复查</text>
+<text x="800" y="640" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#a67c33" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">从左到右走七格，卡在第几格就停在第几格——多数人直接跳到第五格买东西，漏了第三格和第七格</text></svg>

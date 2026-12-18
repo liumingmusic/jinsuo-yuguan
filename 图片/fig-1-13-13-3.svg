@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 1000" width="1300" height="1000">
+<defs>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="currentColor"/></marker>
+<marker id="dot" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6"><circle cx="4" cy="4" r="3" fill="currentColor"/></marker>
+</defs>
+<rect width="1300" height="1000" fill="#f7f2e4"/>
+<rect width="1300" height="1000" fill="#efe6d0" opacity="0.35"/>
+<rect width="1300" height="1000" filter="url(#grain)" opacity="0.55"/>
+<rect x="34" y="34" width="1232" height="932" fill="none" stroke="#c3b79b" stroke-width="1.6"/>
+<rect x="46" y="46" width="1208" height="908" fill="none" stroke="#c3b79b" stroke-width="0.8" opacity="0.75"/>
+<line x1="34" y1="34" x2="60" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="34" x2="34" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="34" x2="1240" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="34" x2="1266" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="966" x2="60" y2="966" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="966" x2="34" y2="940" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="966" x2="1240" y2="966" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="966" x2="1266" y2="940" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<text x="170" y="170" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="24" fill="#a67c33" text-anchor="start" font-weight="500" letter-spacing="1" opacity="1">见水</text>
+<text x="170" y="205" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#2b2a25" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">被抢</text>
+<text x="170" y="240" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#8d8471" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">不好意思拒绝</text>
+<text x="170" y="272" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#8d8471" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">守不住</text>
+<circle cx="420" cy="243.2" r="14.3" fill="none" stroke="#2b2a25" stroke-width="2.4"/><line x1="420" y1="257.5" x2="420" y2="298.2" stroke="#2b2a25" stroke-width="2.75" opacity="1" stroke-linecap="round"/><line x1="420" y1="267.4" x2="395.8" y2="302.6" stroke="#2b2a25" stroke-width="2.4200000000000004" opacity="1" stroke-linecap="round"/><line x1="420" y1="267.4" x2="444.2" y2="302.6" stroke="#2b2a25" stroke-width="2.4200000000000004" opacity="1" stroke-linecap="round"/><line x1="420" y1="298.2" x2="400.2" y2="340" stroke="#2b2a25" stroke-width="2.75" opacity="1" stroke-linecap="round"/><line x1="420" y1="298.2" x2="439.8" y2="340" stroke="#2b2a25" stroke-width="2.75" opacity="1" stroke-linecap="round"/>
+<circle cx="420" cy="300" r="13" fill="none" stroke="#2b2a25" stroke-width="2.2" opacity="1" stroke-dasharray="4 4"/>
+<line x1="400" y1="370" x2="398" y2="400" stroke="#2f6076" stroke-width="1.6" opacity="1" stroke-linecap="round"/>
+<line x1="440" y1="370" x2="442" y2="396" stroke="#2f6076" stroke-width="1.6" opacity="1" stroke-linecap="round"/>
+<circle cx="720" cy="234.0" r="9.8" fill="none" stroke="#2b2a25" stroke-width="1.7"/><line x1="720" y1="243.75" x2="720" y2="271.5" stroke="#2b2a25" stroke-width="1.875" opacity="1" stroke-linecap="round"/><line x1="720" y1="250.5" x2="703.5" y2="274.5" stroke="#2b2a25" stroke-width="1.6500000000000001" opacity="1" stroke-linecap="round"/><line x1="720" y1="250.5" x2="736.5" y2="274.5" stroke="#2b2a25" stroke-width="1.6500000000000001" opacity="1" stroke-linecap="round"/><line x1="720" y1="271.5" x2="706.5" y2="300" stroke="#2b2a25" stroke-width="1.875" opacity="1" stroke-linecap="round"/><line x1="720" y1="271.5" x2="733.5" y2="300" stroke="#2b2a25" stroke-width="1.875" opacity="1" stroke-linecap="round"/>
+<circle cx="760" cy="258" r="16" fill="#f4e7e0" stroke="#9c4b33" stroke-width="2" opacity="1"/>
+<line x1="738" y1="268" x2="752" y2="282" stroke="#9c4b33" stroke-width="2" opacity="1" stroke-linecap="round"/>
+<line x1="480" y1="250" x2="660" y2="250" stroke="#8d8471" stroke-width="1.8" opacity="1" stroke-linecap="round" stroke-dasharray="6 6" marker-end="url(#ar)" style="color:#8d8471"/>
+<line x1="900" y1="462" x2="380" y2="462" stroke="#8d8471" stroke-width="1.6" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#8d8471"/>
+<line x1="400" y1="512" x2="900" y2="512" stroke="#2b2a25" stroke-width="4.4" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#2b2a25"/>
+<path d="M420,540 L436,528 L428,546 L446,534" fill="none" stroke="#a67c33" stroke-width="2.2"/>
+<text x="330" y="556" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="22" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">反噬</text>
+<text x="170" y="620" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="24" fill="#a67c33" text-anchor="start" font-weight="500" letter-spacing="1" opacity="1">见砂</text>
+<text x="170" y="655" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#2b2a25" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">自己抢</text>
+<text x="170" y="690" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="16" fill="#9c4b33" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">搞垄断、搞排他、做出头鸟</text>
+<text x="170" y="722" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="16" fill="#9c4b33" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">能发富，但不义之财</text>
+<circle cx="420" cy="778.8" r="14.9" fill="none" stroke="#2b2a25" stroke-width="2.5"/><line x1="420" y1="793.75" x2="420" y2="836.3" stroke="#2b2a25" stroke-width="2.875" opacity="1" stroke-linecap="round"/><line x1="420" y1="804.1" x2="385.5" y2="829.4" stroke="#2b2a25" stroke-width="2.53" opacity="1" stroke-linecap="round"/><line x1="420" y1="804.1" x2="454.5" y2="827.1" stroke="#2b2a25" stroke-width="2.53" opacity="1" stroke-linecap="round"/><line x1="420" y1="836.3" x2="399.3" y2="880" stroke="#2b2a25" stroke-width="2.875" opacity="1" stroke-linecap="round"/><line x1="420" y1="836.3" x2="440.7" y2="880" stroke="#2b2a25" stroke-width="2.875" opacity="1" stroke-linecap="round"/>
+<circle cx="340" cy="800" r="20" fill="#f4e7e0" stroke="#9c4b33" stroke-width="2.2" opacity="1"/>
+<line x1="336" y1="780" x2="344" y2="780" stroke="#9c4b33" stroke-width="3" opacity="1" stroke-linecap="round"/>
+<circle cx="460" cy="796" r="22" fill="#f4e7e0" stroke="#9c4b33" stroke-width="2.2" opacity="1"/>
+<line x1="455" y1="774" x2="465" y2="774" stroke="#9c4b33" stroke-width="3" opacity="1" stroke-linecap="round"/>
+<text x="400" y="916" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="15" fill="#8d8471" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">抱住钱物</text>
+<circle cx="700" cy="809.6" r="10.4" fill="none" stroke="#2b2a25" stroke-width="1.8"/><line x1="700" y1="820.0" x2="700" y2="849.6" stroke="#2b2a25" stroke-width="2.0" opacity="1" stroke-linecap="round"/><line x1="700" y1="827.2" x2="682.4" y2="852.8" stroke="#2b2a25" stroke-width="1.7600000000000002" opacity="1" stroke-linecap="round"/><line x1="700" y1="827.2" x2="717.6" y2="852.8" stroke="#2b2a25" stroke-width="1.7600000000000002" opacity="1" stroke-linecap="round"/><line x1="700" y1="849.6" x2="685.6" y2="880" stroke="#2b2a25" stroke-width="2.0" opacity="1" stroke-linecap="round"/><line x1="700" y1="849.6" x2="714.4" y2="880" stroke="#2b2a25" stroke-width="2.0" opacity="1" stroke-linecap="round"/>
+<line x1="672" y1="830" x2="690" y2="790" stroke="#9c4b33" stroke-width="3" opacity="1" stroke-linecap="round"/>
+<text x="900" y="760" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="16" fill="#8d8471" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">身后追来举刀人影</text>
+<text x="650" y="962" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="18" fill="#a67c33" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">箭头只在下排一端裂开——反噬只落在抢得太狠那一侧</text></svg>

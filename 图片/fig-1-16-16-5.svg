@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 1000" width="1300" height="1000">
+<defs>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="currentColor"/></marker>
+<marker id="dot" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6"><circle cx="4" cy="4" r="3" fill="currentColor"/></marker>
+</defs>
+<rect width="1300" height="1000" fill="#f7f2e4"/>
+<rect width="1300" height="1000" fill="#efe6d0" opacity="0.35"/>
+<rect width="1300" height="1000" filter="url(#grain)" opacity="0.55"/>
+<rect x="34" y="34" width="1232" height="932" fill="none" stroke="#c3b79b" stroke-width="1.6"/>
+<rect x="46" y="46" width="1208" height="908" fill="none" stroke="#c3b79b" stroke-width="0.8" opacity="0.75"/>
+<line x1="34" y1="34" x2="60" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="34" x2="34" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="34" x2="1240" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="34" x2="1266" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="966" x2="60" y2="966" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="966" x2="34" y2="940" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="966" x2="1240" y2="966" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="966" x2="1266" y2="940" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<text x="1238" y="948" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="16" fill="#8d8471" text-anchor="end" font-weight="400" letter-spacing="1" opacity="1">标「门外」与「门内」</text>
+<rect x="600" y="240" width="70" height="520" rx="0" fill="#fbf7ea" stroke="#2b2a25" stroke-width="3" opacity="1"/>
+<text x="635" y="220" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#2b2a25" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">门</text>
+<rect x="170" y="420" width="220" height="150" rx="0" fill="#e6eef0" stroke="#2f6076" stroke-width="2.6" opacity="1"/>
+<path d="M200,490.0 Q240.0,487.8 280.0,490.0 T360.0,490.0" fill="none" stroke="#2f6076" stroke-width="2.4" opacity="1" stroke-linecap="round"/><path d="M200,497.0 Q240.0,494.8 280.0,497.0 T360.0,497.0" fill="none" stroke="#2f6076" stroke-width="2.4" opacity="1" stroke-linecap="round"/><path d="M200,504.0 Q240.0,501.8 280.0,504.0 T360.0,504.0" fill="none" stroke="#2f6076" stroke-width="2.4" opacity="1" stroke-linecap="round"/>
+<text x="280" y="600" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="21" fill="#2f6076" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">水汽 · 水</text>
+<text x="260" y="250" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#8d8471" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">门外</text>
+<text x="1010" y="250" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#8d8471" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">门内</text>
+<path d="M390,490 C480,470 540,470 610,470" fill="none" stroke="#2f6076" stroke-width="6"/>
+<path d="M670,470 C760,470 830,460 910,480" fill="none" stroke="#9c4b33" stroke-width="6"/>
+<line x1="900" y1="478" x2="950" y2="486" stroke="#9c4b33" stroke-width="6" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#9c4b33"/>
+<rect x="706" y="390" width="24" height="40" rx="0" fill="#f6efdc" stroke="#a67c33" stroke-width="2" opacity="1"/>
+<path d="M718,390 C712,374 724,374 718,390" fill="#f6efdc" stroke="#a67c33" stroke-width="1.6"/>
+<rect x="706" y="560" width="24" height="40" rx="0" fill="#f6efdc" stroke="#a67c33" stroke-width="2" opacity="1"/>
+<path d="M718,560 C712,544 724,544 718,560" fill="#f6efdc" stroke="#a67c33" stroke-width="1.6"/>
+<rect x="618" y="300" width="36" height="52" rx="0" fill="none" stroke="#a67c33" stroke-width="2.4" opacity="1"/>
+<text x="636" y="332" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="16" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="0" opacity="1">镇</text>
+<text x="760" y="320" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#a67c33" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">盐灯各一 · 方正</text>
+<text x="560" y="350" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#a67c33" text-anchor="end" font-weight="400" letter-spacing="0" opacity="1">山海镇 · 转化镇守</text>
+<circle cx="950" cy="500" r="30" fill="#f6efdc" stroke="#a67c33" stroke-width="3" opacity="1"/>
+<text x="950" y="570" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">天心位 · 只反馈不压</text>
+<text x="700" y="440" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="21" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">水转砂</text>
+<text x="650" y="950" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="18" fill="#a67c33" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">水从卫生间出来、在门口被截住转性、再带砂性回中心——关键在「门口」，放进卫生间里就砂水驳杂</text></svg>

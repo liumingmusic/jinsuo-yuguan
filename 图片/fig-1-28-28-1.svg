@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 700" width="1600" height="700">
+<defs>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="currentColor"/></marker>
+<marker id="dot" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6"><circle cx="4" cy="4" r="3" fill="currentColor"/></marker>
+</defs>
+<rect width="1600" height="700" fill="#f7f2e4"/>
+<rect width="1600" height="700" fill="#efe6d0" opacity="0.35"/>
+<rect width="1600" height="700" filter="url(#grain)" opacity="0.55"/>
+<rect x="34" y="34" width="1532" height="632" fill="none" stroke="#c3b79b" stroke-width="1.6"/>
+<rect x="46" y="46" width="1508" height="608" fill="none" stroke="#c3b79b" stroke-width="0.8" opacity="0.75"/>
+<line x1="34" y1="34" x2="60" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="34" x2="34" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1566" y1="34" x2="1540" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1566" y1="34" x2="1566" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="666" x2="60" y2="666" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="666" x2="34" y2="640" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1566" y1="666" x2="1540" y2="666" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1566" y1="666" x2="1566" y2="640" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<path d="M270.0,480.0 Q327.2,408.5 368.8,350.0 Q400.0,399.4 441.6,365.6 Q488.4,425.4 530.0,480.0 Z" fill="#f4e7e0" stroke="#9c4b33" stroke-width="2.4" opacity="1"/>
+<text x="400" y="420" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="26" fill="#2b2a25" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">丑</text>
+<path d="M650.0,480.0 Q716.0,359.0 764.0,260.0 Q800.0,343.6 848.0,286.4 Q902.0,387.6 950.0,480.0 Z" fill="#f4e7e0" stroke="#9c4b33" stroke-width="2.4" opacity="1"/>
+<text x="800" y="340" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="26" fill="#2b2a25" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">艮</text>
+<path d="M1040.0,480.0 Q1101.6,386.5 1146.4,310.0 Q1180.0,374.6 1224.8,330.4 Q1275.2,408.6 1320.0,480.0 Z" fill="#f4e7e0" stroke="#9c4b33" stroke-width="2.4" opacity="1"/>
+<text x="1180" y="380" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="26" fill="#2b2a25" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">寅</text>
+<circle cx="340" cy="460.4" r="5.9" fill="none" stroke="#2b2a25" stroke-width="1.0"/><line x1="340" y1="466.25" x2="340" y2="482.9" stroke="#2b2a25" stroke-width="1.125" opacity="1" stroke-linecap="round"/><line x1="340" y1="470.3" x2="330.1" y2="484.7" stroke="#2b2a25" stroke-width="0.9900000000000001" opacity="1" stroke-linecap="round"/><line x1="340" y1="470.3" x2="349.9" y2="484.7" stroke="#2b2a25" stroke-width="0.9900000000000001" opacity="1" stroke-linecap="round"/><line x1="340" y1="482.9" x2="331.9" y2="500" stroke="#2b2a25" stroke-width="1.125" opacity="1" stroke-linecap="round"/><line x1="340" y1="482.9" x2="348.1" y2="500" stroke="#2b2a25" stroke-width="1.125" opacity="1" stroke-linecap="round"/>
+<circle cx="430" cy="460.4" r="5.9" fill="none" stroke="#2b2a25" stroke-width="1.0"/><line x1="430" y1="466.25" x2="430" y2="482.9" stroke="#2b2a25" stroke-width="1.125" opacity="1" stroke-linecap="round"/><line x1="430" y1="470.3" x2="420.1" y2="484.7" stroke="#2b2a25" stroke-width="0.9900000000000001" opacity="1" stroke-linecap="round"/><line x1="430" y1="470.3" x2="439.9" y2="484.7" stroke="#2b2a25" stroke-width="0.9900000000000001" opacity="1" stroke-linecap="round"/><line x1="430" y1="482.9" x2="421.9" y2="500" stroke="#2b2a25" stroke-width="1.125" opacity="1" stroke-linecap="round"/><line x1="430" y1="482.9" x2="438.1" y2="500" stroke="#2b2a25" stroke-width="1.125" opacity="1" stroke-linecap="round"/>
+<line x1="360" y1="470" x2="410" y2="470" stroke="#9c4b33" stroke-width="2.6" opacity="1" stroke-linecap="round"/>
+<circle cx="385" cy="462" r="8" fill="#f4e7e0" stroke="#9c4b33" stroke-width="1.8" opacity="1"/>
+<line x1="730" y1="400" x2="870" y2="400" stroke="#9c4b33" stroke-width="3.4" opacity="1" stroke-linecap="round"/>
+<circle cx="1160" cy="274.8" r="5.2" fill="none" stroke="#2b2a25" stroke-width="0.9"/><line x1="1160" y1="280.0" x2="1160" y2="294.8" stroke="#2b2a25" stroke-width="1.0" opacity="1" stroke-linecap="round"/><line x1="1160" y1="283.6" x2="1151.2" y2="296.4" stroke="#2b2a25" stroke-width="0.8800000000000001" opacity="1" stroke-linecap="round"/><line x1="1160" y1="283.6" x2="1168.8" y2="296.4" stroke="#2b2a25" stroke-width="0.8800000000000001" opacity="1" stroke-linecap="round"/><line x1="1160" y1="294.8" x2="1152.8" y2="310" stroke="#2b2a25" stroke-width="1.0" opacity="1" stroke-linecap="round"/><line x1="1160" y1="294.8" x2="1167.2" y2="310" stroke="#2b2a25" stroke-width="1.0" opacity="1" stroke-linecap="round"/>
+<path d="M1195,300 Q1188,282 1200,278 Q1212,282 1205,300 Q1200,308 1195,300" fill="#e6eef0" stroke="#2f6076" stroke-width="1.6"/>
+<line x1="120" y1="560" x2="1450" y2="560" stroke="#2b2a25" stroke-width="2.4" opacity="1" stroke-linecap="round"/>
+<text x="760" y="600" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">地 · 天 · 人三才大一统</text>
+<line x1="1440" y1="560" x2="1500" y2="560" stroke="#a67c33" stroke-width="2.6" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#a67c33"/>
+<rect x="1380" y="620" width="260" height="100" rx="0" fill="#f6efdc" stroke="#a67c33" stroke-width="2.2" opacity="1"/>
+<text x="1510" y="650" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="15" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">体系：有人托举才躺赚</text><text x="1510" y="672" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="15" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">内部出问题就被拆台</text>
+<text x="400" y="200" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#2b2a25" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">丑 · 地元龙 · 最直接表现</text>
+<text x="800" y="200" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#2b2a25" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">艮 · 天元龙 · 核心逻辑</text>
+<text x="1180" y="200" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#2b2a25" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">寅 · 人元龙 · 最贴人事</text>
+<text x="760" y="660" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="18" fill="#a67c33" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">三山同属一卦：先是怎么用下属盈利，再是核心逻辑，最后是对子孙的期许</text></svg>

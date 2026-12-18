@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 1000" width="1300" height="1000">
+<defs>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="currentColor"/></marker>
+<marker id="dot" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6"><circle cx="4" cy="4" r="3" fill="currentColor"/></marker>
+</defs>
+<rect width="1300" height="1000" fill="#f7f2e4"/>
+<rect width="1300" height="1000" fill="#efe6d0" opacity="0.35"/>
+<rect width="1300" height="1000" filter="url(#grain)" opacity="0.55"/>
+<rect x="34" y="34" width="1232" height="932" fill="none" stroke="#c3b79b" stroke-width="1.6"/>
+<rect x="46" y="46" width="1208" height="908" fill="none" stroke="#c3b79b" stroke-width="0.8" opacity="0.75"/>
+<line x1="34" y1="34" x2="60" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="34" x2="34" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="34" x2="1240" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="34" x2="1266" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="966" x2="60" y2="966" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="966" x2="34" y2="940" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="966" x2="1240" y2="966" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="966" x2="1266" y2="940" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<polygon points="90,380 470,380 470,760 230,760 230,650 90,650,90,380" fill="#fbf7ea" stroke="#2b2a25" stroke-width="2.4" opacity="1"/>
+<text x="280" y="480" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#2b2a25" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">宅平面</text>
+<circle cx="180" cy="560" r="9" fill="#f6efdc" stroke="#a67c33" stroke-width="2.2" opacity="1"/>
+<text x="204" y="568" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">甲</text>
+<circle cx="410" cy="560" r="9" fill="#f6efdc" stroke="#a67c33" stroke-width="2.2" opacity="1"/>
+<text x="434" y="568" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">兑</text>
+<circle cx="180" cy="690" r="9" fill="#f6efdc" stroke="#a67c33" stroke-width="2.2" opacity="1"/>
+<text x="204" y="698" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">艮</text>
+<text x="160" y="745" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="16" fill="#8d8471" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">艮位缺角</text>
+<line x1="470" y1="520" x2="570" y2="350" stroke="#9c4b33" stroke-width="3" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#9c4b33"/>
+<line x1="470" y1="620" x2="570" y2="760" stroke="#9c4b33" stroke-width="3" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#9c4b33"/>
+<rect x="570" y="120" width="660" height="320" rx="0" fill="none" stroke="#c3b79b" stroke-width="1.6" opacity="1"/>
+<text x="900" y="165" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="24" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">过强增</text>
+<circle cx="650" cy="250" r="26" fill="#e6eef0" stroke="#2f6076" stroke-width="2.4" opacity="1"/>
+<text x="650" y="258" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="18" fill="#2f6076" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">甲</text>
+<path d="M628,236.0 Q639.0,234.1 650.0,236.0 T672.0,236.0" fill="none" stroke="#2f6076" stroke-width="2" opacity="1" stroke-linecap="round"/><path d="M628,248.0 Q639.0,246.1 650.0,248.0 T672.0,248.0" fill="none" stroke="#2f6076" stroke-width="2" opacity="1" stroke-linecap="round"/>
+<circle cx="770" cy="250" r="26" fill="#e6eef0" stroke="#2f6076" stroke-width="2.4" opacity="1"/>
+<text x="770" y="258" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="18" fill="#2f6076" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">兑</text>
+<path d="M748,236.0 Q759.0,234.1 770.0,236.0 T792.0,236.0" fill="none" stroke="#2f6076" stroke-width="2" opacity="1" stroke-linecap="round"/><path d="M748,248.0 Q759.0,246.1 770.0,248.0 T792.0,248.0" fill="none" stroke="#2f6076" stroke-width="2" opacity="1" stroke-linecap="round"/>
+<circle cx="890" cy="250" r="26" fill="#e6eef0" stroke="#2f6076" stroke-width="2.4" opacity="1"/>
+<text x="890" y="258" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="18" fill="#2f6076" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">艮</text>
+<path d="M868,236.0 Q879.0,234.1 890.0,236.0 T912.0,236.0" fill="none" stroke="#2f6076" stroke-width="2" opacity="1" stroke-linecap="round"/><path d="M868,248.0 Q879.0,246.1 890.0,248.0 T912.0,248.0" fill="none" stroke="#2f6076" stroke-width="2" opacity="1" stroke-linecap="round"/>
+<line x1="770" y1="290" x2="1010" y2="340" stroke="#2f6076" stroke-width="2.6" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#2f6076"/>
+<line x1="890" y1="290" x2="1030" y2="360" stroke="#2f6076" stroke-width="2.6" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#2f6076"/>
+<line x1="700" y1="290" x2="990" y2="320" stroke="#2f6076" stroke-width="2.6" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#2f6076"/>
+<circle cx="1080" cy="327.6" r="13.7" fill="none" stroke="#2b2a25" stroke-width="2.3"/><line x1="1080" y1="341.25" x2="1080" y2="380.1" stroke="#2b2a25" stroke-width="2.625" opacity="1" stroke-linecap="round"/><line x1="1080" y1="350.7" x2="1056.9" y2="384.3" stroke="#2b2a25" stroke-width="2.3100000000000005" opacity="1" stroke-linecap="round"/><line x1="1080" y1="350.7" x2="1103.1" y2="384.3" stroke="#2b2a25" stroke-width="2.3100000000000005" opacity="1" stroke-linecap="round"/><line x1="1080" y1="380.1" x2="1061.1" y2="420" stroke="#2b2a25" stroke-width="2.625" opacity="1" stroke-linecap="round"/><line x1="1080" y1="380.1" x2="1098.9" y2="420" stroke="#2b2a25" stroke-width="2.625" opacity="1" stroke-linecap="round"/>
+<text x="1080" y="455" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#9c4b33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">亢奋</text>
+<text x="1160" y="300" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="18" fill="#9c4b33" text-anchor="middle" font-weight="500" letter-spacing="0" opacity="1">身心灵</text>
+<rect x="570" y="600" width="660" height="280" rx="0" fill="none" stroke="#c3b79b" stroke-width="1.6" opacity="1"/>
+<text x="900" y="645" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="24" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">温和补角</text>
+<polygon points="720,860 720,800 800,800 800,860 640,860" fill="#fbf7ea" stroke="#2b2a25" stroke-width="2" opacity="1"/>
+<polygon points="660,830 780,830 780,812 700,812 700,830,660,830" fill="#f4e7e0" stroke="#9c4b33" stroke-width="2" opacity="1"/>
+<text x="740" y="845" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="16" fill="#9c4b33" text-anchor="middle" font-weight="500" letter-spacing="0" opacity="1">药包</text>
+<text x="980" y="800" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#2b2a25" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">七星补角</text>
+<text x="980" y="836" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#2b2a25" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">干湿分离</text>
+<line x1="930" y1="810" x2="860" y2="822" stroke="#2b2a25" stroke-width="1.6" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#2b2a25"/>
+<text x="650" y="950" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#a67c33" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">同一套布局，差别全在火力大小——过猛就把人推向亢奋与虚无</text></svg>

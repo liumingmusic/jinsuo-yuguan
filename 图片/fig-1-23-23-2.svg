@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 900" width="1500" height="900">
+<defs>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="currentColor"/></marker>
+<marker id="dot" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6"><circle cx="4" cy="4" r="3" fill="currentColor"/></marker>
+</defs>
+<rect width="1500" height="900" fill="#f7f2e4"/>
+<rect width="1500" height="900" fill="#efe6d0" opacity="0.35"/>
+<rect width="1500" height="900" filter="url(#grain)" opacity="0.55"/>
+<rect x="34" y="34" width="1432" height="832" fill="none" stroke="#c3b79b" stroke-width="1.6"/>
+<rect x="46" y="46" width="1408" height="808" fill="none" stroke="#c3b79b" stroke-width="0.8" opacity="0.75"/>
+<line x1="34" y1="34" x2="60" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="34" x2="34" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1466" y1="34" x2="1440" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1466" y1="34" x2="1466" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="866" x2="60" y2="866" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="866" x2="34" y2="840" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1466" y1="866" x2="1440" y2="866" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1466" y1="866" x2="1466" y2="840" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<path d="M750,140 C745,260 755,360 750,470 C747,540 752,600 750,650" fill="none" stroke="#2f6076" stroke-width="3"/>
+<text x="750" y="200" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="22" fill="#2f6076" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">辛山见水</text>
+<circle cx="750" cy="680" r="20" fill="#f6efdc" stroke="#a67c33" stroke-width="2.6" opacity="1"/>
+<rect x="740" y="670" width="20" height="20" rx="0" fill="none" stroke="#a67c33" stroke-width="1.8" opacity="1"/>
+<text x="750" y="730" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="18" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">兴隆富贵</text>
+<path d="M210.0,620.0 Q249.6,559.5 278.4,510.0 Q300.0,551.8 328.8,523.2 Q361.2,573.8 390.0,620.0 Z" fill="#f4e7e0" stroke="#9c4b33" stroke-width="2.4" opacity="1"/>
+<line x1="300" y1="510" x2="300" y2="470" stroke="#2f6076" stroke-width="2.4" opacity="1" stroke-linecap="round"/>
+<polygon points="300,496 276,478 296,462,300,496" fill="#e6eef0" stroke="#2f6076" stroke-width="2" opacity="1"/>
+<path d="M230,640 C225,620 250,610 262,630 C274,646 300,640 302,656" fill="#fbf7ea" stroke="#2b2a25" stroke-width="2"/>
+<path d="M340,640 C345,620 320,610 308,630 C296,646 270,640 268,656" fill="#fbf7ea" stroke="#2b2a25" stroke-width="2"/>
+<text x="300" y="200" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="21" fill="#2f6076" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">对宫乙卯砂</text>
+<text x="300" y="236" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#8d8471" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">长媳贤惠孝顺夸</text>
+<path d="M1290,300 C1200,380 1080,460 990,520" fill="none" stroke="#2f6076" stroke-width="3"/>
+<line x1="1010" y1="505" x2="980" y2="525" stroke="#2f6076" stroke-width="3" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#2f6076"/>
+<line x1="1150" y1="520" x2="1150" y2="580" stroke="#2b2a25" stroke-width="3" opacity="1" stroke-linecap="round"/>
+<polygon points="1136,580 1164,580 1158,610 1142,610,1136,580" fill="#f4e7e0" stroke="#9c4b33" stroke-width="2" opacity="1"/>
+<path d="M1220,560 Q1230,540 1246,556 Q1262,540 1268,562 Q1280,580 1256,588 Q1230,596 1220,560" fill="none" stroke="#2b2a25" stroke-width="2.2"/>
+<text x="1210" y="660" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="15" fill="#8d8471" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">笔 · 话筒</text>
+<text x="1200" y="200" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="21" fill="#2f6076" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">兼上戌上水</text>
+<text x="1200" y="236" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#8d8471" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">律师文艺讲台演</text>
+<text x="750" y="560" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#a67c33" text-anchor="middle" font-weight="500" letter-spacing="1" opacity="1">以口为业 · 三七元运</text>
+<text x="750" y="860" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#a67c33" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">两条增益都挂在「水」上：一条给它方向（卯砂），一条给它出口（戌水）</text></svg>

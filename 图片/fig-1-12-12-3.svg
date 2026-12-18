@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 1000" width="1300" height="1000">
+<defs>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer></filter>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="currentColor"/></marker>
+<marker id="dot" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6"><circle cx="4" cy="4" r="3" fill="currentColor"/></marker>
+</defs>
+<rect width="1300" height="1000" fill="#f7f2e4"/>
+<rect width="1300" height="1000" fill="#efe6d0" opacity="0.35"/>
+<rect width="1300" height="1000" filter="url(#grain)" opacity="0.55"/>
+<rect x="34" y="34" width="1232" height="932" fill="none" stroke="#c3b79b" stroke-width="1.6"/>
+<rect x="46" y="46" width="1208" height="908" fill="none" stroke="#c3b79b" stroke-width="0.8" opacity="0.75"/>
+<line x1="34" y1="34" x2="60" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="34" x2="34" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="34" x2="1240" y2="34" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="34" x2="1266" y2="60" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="966" x2="60" y2="966" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="34" y1="966" x2="34" y2="940" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="966" x2="1240" y2="966" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<line x1="1266" y1="966" x2="1266" y2="940" stroke="#a67c33" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
+<rect x="150" y="560" width="420" height="180" rx="0" fill="#fbf7ea" stroke="#c3b79b" stroke-width="2.6" opacity="1"/>
+<line x1="190" y1="740" x2="190" y2="800" stroke="#2b2a25" stroke-width="3" opacity="1" stroke-linecap="round"/>
+<line x1="530" y1="740" x2="530" y2="800" stroke="#2b2a25" stroke-width="3" opacity="1" stroke-linecap="round"/>
+<text x="360" y="665" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="20" fill="#8d8471" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">书桌</text>
+<rect x="150" y="220" width="170" height="100" rx="0" fill="#fbf7ea" stroke="#2b2a25" stroke-width="2" opacity="1"/>
+<text x="235" y="350" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#2b2a25" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">完形填空</text>
+<rect x="350" y="220" width="170" height="100" rx="0" fill="#fbf7ea" stroke="#2b2a25" stroke-width="2" opacity="1"/>
+<text x="435" y="350" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#2b2a25" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">阅读理解</text>
+<rect x="550" y="220" width="170" height="100" rx="0" fill="#fbf7ea" stroke="#2b2a25" stroke-width="2" opacity="1"/>
+<text x="635" y="350" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#2b2a25" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">文言文翻译</text>
+<rect x="170" y="245" width="22" height="18" rx="0" fill="none" stroke="#2b2a25" stroke-width="1.4" opacity="1"/>
+<rect x="200" y="245" width="22" height="18" rx="0" fill="none" stroke="#2b2a25" stroke-width="1.4" opacity="1"/>
+<rect x="230" y="245" width="22" height="18" rx="0" fill="none" stroke="#2b2a25" stroke-width="1.4" opacity="1"/>
+<line x1="175" y1="285" x2="300" y2="285" stroke="#2b2a25" stroke-width="1.2" opacity="1" stroke-linecap="round"/>
+<line x1="380" y1="255" x2="500" y2="255" stroke="#2b2a25" stroke-width="1.4" opacity="1" stroke-linecap="round"/>
+<line x1="380" y1="275" x2="480" y2="275" stroke="#2b2a25" stroke-width="1.4" opacity="1" stroke-linecap="round"/>
+<line x1="380" y1="295" x2="490" y2="295" stroke="#2b2a25" stroke-width="1.4" opacity="1" stroke-linecap="round"/>
+<line x1="575" y1="250" x2="575" y2="300" stroke="#2b2a25" stroke-width="1.4" opacity="1" stroke-linecap="round"/>
+<line x1="600" y1="250" x2="600" y2="300" stroke="#2b2a25" stroke-width="1.4" opacity="1" stroke-linecap="round"/>
+<line x1="625" y1="250" x2="625" y2="300" stroke="#2b2a25" stroke-width="1.4" opacity="1" stroke-linecap="round"/>
+<rect x="470" y="610" width="110" height="84" rx="0" fill="#f6efdc" stroke="#a67c33" stroke-width="2" opacity="1"/>
+<line x1="486" y1="610" x2="486" y2="694" stroke="#a67c33" stroke-width="1.6" opacity="1" stroke-linecap="round"/>
+<circle cx="486" cy="628" r="3" fill="#2b2a25" opacity="1"/>
+<circle cx="486" cy="652" r="3" fill="#2b2a25" opacity="1"/>
+<circle cx="486" cy="676" r="3" fill="#2b2a25" opacity="1"/>
+<line x1="340" y1="556" x2="340" y2="336" stroke="#2b2a25" stroke-width="2.6" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#2b2a25"/>
+<text x="300" y="450" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="18" fill="#a67c33" text-anchor="end" font-weight="500" letter-spacing="1" opacity="1">文科才接</text>
+<rect x="860" y="700" width="190" height="120" rx="0" fill="none" stroke="#2b2a25" stroke-width="2.4" opacity="1"/>
+<line x1="935" y1="740" x2="975" y2="780" stroke="#9c4b33" stroke-width="3" opacity="1" stroke-linecap="round"/><line x1="935" y1="780" x2="975" y2="740" stroke="#9c4b33" stroke-width="3" opacity="1" stroke-linecap="round"/>
+<text x="955" y="850" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#2b2a25" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">数理逻辑</text>
+<line x1="570" y1="660" x2="856" y2="730" stroke="#8d8471" stroke-width="2.2" opacity="1" stroke-linecap="round" stroke-dasharray="7 6" marker-end="url(#ar)" style="color:#8d8471"/>
+<text x="700" y="700" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="18" fill="#8d8471" text-anchor="middle" font-weight="400" letter-spacing="0" opacity="1">理科不接</text>
+<path d="M570,585 C760,545 900,430 1020,265" fill="none" stroke="#2f6076" stroke-width="3"/>
+<line x1="1012" y1="278" x2="1044" y2="240" stroke="#2f6076" stroke-width="3" opacity="1" stroke-linecap="round" marker-end="url(#ar)" style="color:#2f6076"/>
+<circle cx="1060" cy="225" r="9" fill="#f6efdc" stroke="#a67c33" stroke-width="2" opacity="1"/>
+<circle cx="1086" cy="207" r="6" fill="#f6efdc" stroke="#a67c33" stroke-width="2" opacity="1"/>
+<circle cx="1038" cy="203" r="5" fill="#f6efdc" stroke="#a67c33" stroke-width="2" opacity="1"/>
+<text x="1140" y="240" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="21" fill="#2f6076" text-anchor="start" font-weight="500" letter-spacing="1" opacity="1">辛水照</text>
+<text x="1140" y="272" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="17" fill="#8d8471" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">酉、兑</text>
+<text x="1140" y="316" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="18" fill="#a67c33" text-anchor="start" font-weight="400" letter-spacing="0" opacity="1">对宫相催，不是克</text>
+<text x="650" y="950" font-family="'Songti SC','Noto Serif CJK SC','Source Han Serif SC',serif" font-size="19" fill="#a67c33" text-anchor="middle" font-weight="400" letter-spacing="1" opacity="1">先看落在哪一边：文科才接，理科不接；辛水那一路是送后劲，不是主导</text></svg>
